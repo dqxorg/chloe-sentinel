@@ -11,7 +11,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/dqxorg/Chloe Sentinel/db"
+	"github.com/dqxorg/chloe-sentinel/db"
 )
 
 // lockedBuffer is a bytes.Buffer that goroutines still logging in the
