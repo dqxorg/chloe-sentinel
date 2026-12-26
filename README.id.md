@@ -862,8 +862,7 @@ Untuk menjalankan Chloe Sentinel terhadap server PostgreSQL eksternal dengan Doc
 
 ```yaml
 services:
-  chloe-sentinel:
-    image: ghcr.io/dqxorg/chloe-sentinel:latest
+  chloe-sentinel: image: ghcr.io/dqxorg/chloe-sentinel:latest
     security_opt:
       - "no-new-privileges:true"
     environment:

@@ -45,8 +45,8 @@ const (
 	// the import limit.
 	DefaultHARMaxExportJSONBytes int64 = 31 << 20
 
-	maxHARImportErrors = 50
-	maxChloeSentinelIDLen      = 128
+	maxHARImportErrors    = 50
+	maxChloeSentinelIDLen = 128
 )
 
 // ErrInvalidHAR marks a malformed or unsupported HAR document (mapped to HTTP 400).

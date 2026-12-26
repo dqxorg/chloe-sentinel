@@ -928,8 +928,7 @@ service, the `depends_on` block, and the `pgdata` volume from `docker-compose.ym
 
 ```yaml
 services:
-  chloe-sentinel:
-    image: ghcr.io/dqxorg/chloe-sentinel:latest
+  chloe-sentinel: image: ghcr.io/dqxorg/chloe-sentinel:latest
     security_opt:
       - "no-new-privileges:true"
     environment:

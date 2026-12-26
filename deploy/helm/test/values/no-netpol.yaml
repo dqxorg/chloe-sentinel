@@ -1,7 +1,7 @@
 # kind-like ranges, a per-image tag, existing claims, two DNS pod labels and
 # networkPolicy.enabled=false (the runner and task policies stay).
 images:
-  chloe-sentinel: {repository: ghcr.io/dqxorg/chloe-sentinel, tag: "0.8.0"}
+  panel: {repository: ghcr.io/dqxorg/chloe-sentinel, tag: "0.8.0"}
   runner: {repository: ghcr.io/dqxorg/chloe-sentinel-runner, tag: "0.8.0"}
   worker: {repository: ghcr.io/dqxorg/chloe-sentinel-worker, tag: "0.8.0"}
   egressProxy: {repository: ghcr.io/dqxorg/chloe-sentinel-egress-proxy, tag: "0.8.0"}
