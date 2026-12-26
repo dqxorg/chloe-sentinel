@@ -427,7 +427,7 @@ if [ -z "${POSTGRES_USER+x}" ]; then
     PGUSER_NAME=""
   fi
 fi
-PGUSER_NAME="${PGUSER_NAME:-chloe-sentinel}"
+PGUSER_NAME="${PGUSER_NAME:-chloe_sentinel}"
 
 PGDATABASE_NAME="${POSTGRES_DB:-}"
 if [ -z "${POSTGRES_DB+x}" ]; then
@@ -442,7 +442,7 @@ if [ -z "${POSTGRES_DB+x}" ]; then
     PGDATABASE_NAME=""
   fi
 fi
-PGDATABASE_NAME="${PGDATABASE_NAME:-chloe-sentinel}"
+PGDATABASE_NAME="${PGDATABASE_NAME:-chloe_sentinel}"
 
 mkdir -p "$OUTPUT_DIR"
 TS=$(date -u +%Y%m%dT%H%M%SZ)

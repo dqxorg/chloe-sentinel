@@ -53,7 +53,7 @@ chmod +x "$STUB"
 
 status=0
 ROTATE_LOG="$TMP_ROOT/d2-stub.log" STUB_EXIT=2 \
-  CHLOE_SENTINEL_PG_HOST="pg.internal" CHLOE_SENTINEL_PG_USER="chloe-sentinel" CHLOE_SENTINEL_PG_DBNAME="chloe-sentinel" \
+  CHLOE_SENTINEL_PG_HOST="pg.internal" CHLOE_SENTINEL_PG_USER="chloe_sentinel" CHLOE_SENTINEL_PG_DBNAME="chloe_sentinel" \
   bash scripts/rotate-secrets.sh --key-dir "$D2" --chloe-sentinel-bin "$STUB" > "$TMP_ROOT/d2.log" 2>&1 || status=$?
 if [ "$status" -eq 0 ]; then
   echo "FAIL: expected failure when DB rotation exits non-zero" >&2
@@ -72,7 +72,7 @@ fi
 D3="$TMP_ROOT/d3"
 make_key_dir "$D3"
 ROTATE_LOG="$TMP_ROOT/d3-stub.log" STUB_EXIT=0 \
-  CHLOE_SENTINEL_PG_HOST="pg.internal" CHLOE_SENTINEL_PG_USER="chloe-sentinel" CHLOE_SENTINEL_PG_DBNAME="chloe-sentinel" \
+  CHLOE_SENTINEL_PG_HOST="pg.internal" CHLOE_SENTINEL_PG_USER="chloe_sentinel" CHLOE_SENTINEL_PG_DBNAME="chloe_sentinel" \
   bash scripts/rotate-secrets.sh --key-dir "$D3" --chloe-sentinel-bin "$STUB"
 if [ "$(cat "$D3/secret.key")" = "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=" ]; then
   echo "FAIL: secret.key did not rotate after successful DB rotation" >&2

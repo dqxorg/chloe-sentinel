@@ -27,7 +27,7 @@ cat > "$TMP_ROOT/.env" <<'ENV'
 UNRELATED_CMD=$(touch pwned)
 UNRELATED_SPACE=hello world
 UNRELATED_VAR=$MISSING_ENV_VAR
-POSTGRES_USER=chloe_sentinel$$user"
+POSTGRES_USER="chloe_sentinel$$user"
 export POSTGRES_DB=chloe_sentinel$$db # inline comment
 ENV
 
@@ -41,7 +41,7 @@ if [ -e "$TMP_ROOT/pwned" ]; then
   exit 1
 fi
 got1=$(cat "$TMP_ROOT/args1")
-want1='compose exec -T postgres pg_dump -U chloe-sentinel$user chloe-sentinel$db'
+want1='compose exec -T postgres pg_dump -U chloe_sentinel$user chloe_sentinel$db'
 if [ "$got1" != "$want1" ]; then
   echo "FAIL: unexpected docker args: got [$got1], want [$want1]" >&2
   exit 1
@@ -156,7 +156,7 @@ env -u POSTGRES_USER -u POSTGRES_DB -u UNSET_VAR -u EMPTY_VAR \
   DOCKER_ARGS_LOG="$TMP_ROOT/args8" \
   bash "$TMP_ROOT/scripts/backup.sh" --output-dir "$TMP_ROOT/out8"
 got8=$(cat "$TMP_ROOT/args8")
-want8='compose exec -T postgres pg_dump -U chloe-sentinel nesteddb'
+want8='compose exec -T postgres pg_dump -U chloe_sentinel nesteddb'
 if [ "$got8" != "$want8" ]; then
   echo "FAIL: unset-only/nested default mismatch: got [$got8], want [$want8]" >&2
   exit 1
@@ -280,7 +280,7 @@ env -u POSTGRES_USER -u POSTGRES_DB -u EMPTY_DB \
   DOCKER_ARGS_LOG="$TMP_ROOT/args14c" \
   bash "$TMP_ROOT/scripts/backup.sh" --output-dir "$TMP_ROOT/out14c"
 got14c=$(cat "$TMP_ROOT/args14c")
-want14c='compose exec -T postgres pg_dump -U appuser chloe-sentinel'
+want14c='compose exec -T postgres pg_dump -U appuser chloe_sentinel'
 if [ "$got14c" != "$want14c" ]; then
   echo "FAIL: set empty \? mismatch: got [$got14c], want [$want14c]" >&2
   exit 1

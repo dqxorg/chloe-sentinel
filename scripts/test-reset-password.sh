@@ -338,8 +338,8 @@ expect "DSN with an @ in the query" \
   'args=postgres://dsn.internal:5432/chloe_sentinel?user=u@srv -v ON_ERROR_STOP=1 -q'
 
 # 27. A DSN whose password cannot be told apart is refused without printing it.
-for dsn in 'postgres://u:s3cret/x@dsn.internal/chloe-sentinel' 'postgres://u:12/s3cret@dsn.internal/chloe-sentinel' \
-  'postgres://u:s3cret?x@dsn.internal/chloe_sentinel' 'postgresql+asyncpg://u:s3cret@dsn.internal/chloe-sentinel' \
+for dsn in 'postgres://u:s3cret/x@dsn.internal/chloe_sentinel' 'postgres://u:12/s3cret@dsn.internal/chloe_sentinel' \
+  'postgres://u:s3cret?x@dsn.internal/chloe_sentinel' 'postgresql+asyncpg://u:s3cret@dsn.internal/chloe_sentinel' \
   'postgres://u@dsn.internal/chloe_sentinel?password=s3cret&password=other' \
   'host=dsn.internal password=s3cret user=u password=other' \
   "host=dsn.internal user=u password='s3cret x"; do
