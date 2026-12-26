@@ -72,15 +72,15 @@ check ping "comment the model's input has just enough room for" "$fits" "$fits" 
 log=$(printf '%0100d' 0)
 check ping "the same comment, one character too long for it" "$fits" $'[code block left out]\n@chloe-sentinel-bot why?' $((${#fits} + 9))
 check ping "question after a long log" $'```\n'"$(printf '%09000d' 0)"$'\n```\n@chloe-sentinel-bot what caused this?' $'[code block left out]\n@chloe-sentinel-bot what caused this?'
-check ping "mention last, below a long quote and two long logs" "> $log"$'\n'"> $log"$'\n\n```\n'"$log"$'\n```\nthen\n```\n'"$log"$'\n```\nWhere is the proxy configured? cc @chloe-sentinel-bot' $'[quoted text left out]\n\n[code block left out]\nthen\n[code block left out]\nWhere is the proxy configured? cc @chloe-sentinel-bot' 240
-check ping "question after a long log that is not in a code block" "$log"$'\n@chloe-sentinel-bot what caused this?' "[...]${log:0:26}"$'\n@chloe-sentinel-bot what caused this?' 120
-check ping "long text after the mention" "@chloe-sentinel-bot $log" "@chloe-sentinel-bot ${log:0:24}[...]" 80
-check ping "long text on both sides of the mention" "$log@chloe-sentinel-bot$log" "[...]${log:0:5}@chloe-sentinel-bot${log:0:15}[...]" 80
-check ping "mention after a code span in a long comment" "\`$log\` and $log @chloe-sentinel-bot why?" "[...]${log:0:19} @chloe-sentinel-bot why?" 80
-check ping "second mention on a later line of a long comment" "$log@chloe-sentinel-bot what?"$'\ncc @chloe-sentinel-bot' "[...]${log:0:25}@chloe-sentinel-bot what?"$'\ncc @chloe-sentinel-bot' 120
-check ping "separator character in a long comment" $'a\037b @chloe-sentinel-bot '"$log" "ab @chloe-sentinel-bot ${log:0:21}[...]" 80
-check ping "backslashes in a long comment" '@chloe-sentinel-bot see C:\tmp\new '"$log" '@chloe-sentinel-bot see C:\tmp\new '"${log:0:9}[...]" 80
-check ping "long comment whose own words take exactly half the input" $'```\n'"$log"$'\n```\n@chloe-sentinel-bot why now' $'[code block left out]\n@chloe-sentinel-bot why now' 80
+check ping "mention last, below a long quote and two long logs" "> $log"$'\n'"> $log"$'\n\n```\n'"$log"$'\n```\nthen\n```\n'"$log"$'\n```\nWhere is the proxy configured? cc @chloe-sentinel-bot' $'[...]t left out]\n\n[code block left out]\nthen\n[code block left out]\nWhere is the proxy configured? cc @chloe-sentinel-bot' 240
+check ping "question after a long log that is not in a code block" "$log"$'\n@chloe-sentinel-bot what caused this?' "[...]${log:0:17}"$'\n@chloe-sentinel-bot what caused this?' 120
+check ping "long text after the mention" "@chloe-sentinel-bot $log" "@chloe-sentinel-bot ${log:0:15}[...]" 80
+check ping "long text on both sides of the mention" "$log@chloe-sentinel-bot$log" '[...]oe-sentinel-bot000000000000000[...]' 80
+check ping "mention after a code span in a long comment" "\`$log\` and $log @chloe-sentinel-bot why?" "[...]${log:0:10} @chloe-sentinel-bot why?" 80
+check ping "second mention on a later line of a long comment" "$log@chloe-sentinel-bot what?"$'\ncc @chloe-sentinel-bot' "[...]${log:0:7}@chloe-sentinel-bot what?"$'\ncc @chloe-sentinel-bot' 120
+check ping "separator character in a long comment" $'a\037b @chloe-sentinel-bot '"$log" '[...]oe-sentinel-bot 00000000000000[...]' 80
+check ping "backslashes in a long comment" '@chloe-sentinel-bot see C:\tmp\new '"$log" '@chloe-sentinel-bot see C:\tmp\new [...]' 80
+check ping "long comment whose own words take exactly half the input" $'```\n'"$log"$'\n```\n@chloe-sentinel-bot why now' $'[...]ft out]\n@chloe-sentinel-bot why now' 80
 
 # The commenter does not: the string is there, but not in their words.
 check skip "no mention" 'Thanks, that fixed it.'

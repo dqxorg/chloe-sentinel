@@ -22,7 +22,7 @@ images:
   # have no Kubernetes backend. A tag or digest per image overrides it.
   tag: ""
   # Panel (web UI, API and agent engine).
-  "chloe-sentinel":
+  panel:
     repository: ghcr.io/dqxorg/chloe-sentinel
     tag: ""
     # sha256:... pulls the image by digest instead of tag.

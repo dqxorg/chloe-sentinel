@@ -72,7 +72,7 @@ spec:
         # replaces a link there instead of writing through it, and chown -h
         # changes links, not what they point to.
         - name: volume-permissions
-          image: {{ include "chloe-sentinel.image" (list . index .Values.images "chloe-sentinel") | quote }}
+          image: {{ include "chloe-sentinel.image" (list . .Values.images.panel) | quote }}
           imagePullPolicy: {{ .Values.images.pullPolicy }}
           command:
             - sh
@@ -109,7 +109,7 @@ spec:
               mountPath: /skills
       containers:
         - name: chloe-sentinel
-          image: {{ include "chloe-sentinel.image" (list . index .Values.images "chloe-sentinel") | quote }}
+          image: {{ include "chloe-sentinel.image" (list . .Values.images.panel) | quote }}
           imagePullPolicy: {{ .Values.images.pullPolicy }}
           # The recording proxy stays on loopback unless recordingProxy.enabled.
           args: ["-addr", ":8787", "-proxy", {{ ternary ":8788" "127.0.0.1:8788" .Values.panel.recordingProxy.enabled | quote }}]
