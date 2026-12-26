@@ -264,9 +264,9 @@ func TestIsolationSelfTestDetectsPasswordlessDatabaseAsRoot(t *testing.T) {
 	f := newIsolationRootFixture(t)
 	host, port := fakeTrustPG(t)
 	tg := f.targets()
-	tg.DSN = "postgres://chloe_sentinel:server-password@" + host + ":" + strconv.Itoa(int(port)) + "/chloe-sentinel"
+	tg.DSN = "postgres://chloe_sentinel:server-password@" + host + ":" + strconv.Itoa(int(port)) + "/chloe_sentinel"
 	err := IsolationSelfTest(f.priv, tg)
-	if err == nil || !strings.Contains(err.Error(), `database session as "chloe-sentinel"`) {
+	if err == nil || !strings.Contains(err.Error(), `database session as "chloe_sentinel"`) {
 		t.Fatalf("self-test against a passwordless database: %v", err)
 	}
 }

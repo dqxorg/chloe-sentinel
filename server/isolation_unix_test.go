@@ -100,7 +100,7 @@ func TestCheckIsolationReportsEachExposure(t *testing.T) {
 		"Bash opened " + secret + " for reading (mode=-rw-------",
 		"Bash can create files in " + dir,
 		"CHLOE_SENTINEL_ISOLATION_CANARY reached Bash",
-		`database session as "chloe-sentinel"`,
+		`database session as "chloe_sentinel"`,
 	} {
 		if !hasFailure(failures, want) {
 			t.Errorf("no failure %q in %q", want, failures)

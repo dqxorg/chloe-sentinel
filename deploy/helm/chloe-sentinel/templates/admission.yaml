@@ -59,7 +59,7 @@ esac; done; echo chloe-sentinel-probe:blocked` }}
 {{- $proxyCaptureEnv := concat $proxyEnv (list "CHLOE_SENTINEL_CAPTURE_UPSTREAM" "CHLOE_SENTINEL_CAPTURE_TOKEN" "CHLOE_SENTINEL_CAPTURE_DIRECT_PORT") }}
 {{- $panelSel := dict "app.kubernetes.io/name" .Chart.Name "app.kubernetes.io/instance" .Release.Name "app.kubernetes.io/component" "panel" }}
 {{- $defaultToleration := "has(t.key) && t.key in ['node.kubernetes.io/not-ready', 'node.kubernetes.io/unreachable'] && has(t.effect) && t.effect == 'NoExecute'" }}
-{{- $taskLabels := "{'chloe-sentinel.managed_by': 'chloe-sentinel-runner', 'chloe-sentinel.task_hash': %s.substring(8, 40), 'chloe-sentinel.component': %s.startsWith('chloe-sentinel-w-') ? 'worker' : 'egress-proxy'}" }}
+{{- $taskLabels := "{'chloe-sentinel.managed_by': 'chloe-sentinel-runner', 'chloe-sentinel.task_hash': %s.substring(17, 49), 'chloe-sentinel.component': %s.startsWith('chloe-sentinel-w-') ? 'worker' : 'egress-proxy'}" }}
 apiVersion: admissionregistration.k8s.io/v1
 kind: ValidatingAdmissionPolicy
 metadata:
@@ -232,7 +232,7 @@ spec:
       message: the runner may only touch its own task pods, proxy services and task policies
     # DELETE and UPDATE: the object carries the runner's labels for the task in
     # its name, as owned() in sandbox/kube.go checks.
-    - expression: "!(request.operation in ['DELETE', 'UPDATE']) || (has(oldObject.metadata.labels) && 'chloe-sentinel.managed_by' in oldObject.metadata.labels && oldObject.metadata.labels['chloe-sentinel.managed_by'] == 'chloe-sentinel-runner' && 'chloe-sentinel.task_hash' in oldObject.metadata.labels && oldObject.metadata.labels['chloe-sentinel.task_hash'] == request.name.substring(8, 40))"
+    - expression: "!(request.operation in ['DELETE', 'UPDATE']) || (has(oldObject.metadata.labels) && 'chloe-sentinel.managed_by' in oldObject.metadata.labels && oldObject.metadata.labels['chloe-sentinel.managed_by'] == 'chloe-sentinel-runner' && 'chloe-sentinel.task_hash' in oldObject.metadata.labels && oldObject.metadata.labels['chloe-sentinel.task_hash'] == request.name.substring(17, 49))"
       message: the runner deletes or replaces only objects labelled as its own for that task
     - expression: {{ printf "!(request.operation in ['CREATE', 'UPDATE']) || request.resource.resource == 'pods' || (has(object.metadata.labels) && object.metadata.labels == %s && has(object.metadata.annotations) && object.metadata.annotations.all(k, k == 'chloe-sentinel.task') && !has(object.metadata.ownerReferences) && !has(object.metadata.finalizers))" (printf $taskLabels "request.name" "request.name") | quote }}
       message: proxy services and task policies carry exactly the labels of their task, the chloe-sentinel.task annotation, and no owner references or finalizers
@@ -286,9 +286,9 @@ spec:
     - name: isWorker
       expression: "object.metadata.name.startsWith('chloe-sentinel-w-')"
     - name: workerSel
-      expression: "{'chloe-sentinel.managed_by': 'chloe-sentinel-runner', 'chloe-sentinel.task_hash': object.metadata.name.substring(8, 40), 'chloe-sentinel.component': 'worker'}"
+      expression: "{'chloe-sentinel.managed_by': 'chloe-sentinel-runner', 'chloe-sentinel.task_hash': object.metadata.name.substring(17, 49), 'chloe-sentinel.component': 'worker'}"
     - name: proxySel
-      expression: "{'chloe-sentinel.managed_by': 'chloe-sentinel-runner', 'chloe-sentinel.task_hash': object.metadata.name.substring(8, 40), 'chloe-sentinel.component': 'egress-proxy'}"
+      expression: "{'chloe-sentinel.managed_by': 'chloe-sentinel-runner', 'chloe-sentinel.task_hash': object.metadata.name.substring(17, 49), 'chloe-sentinel.component': 'egress-proxy'}"
     - name: proxyPorts
       expression: "[3128, 1080]"
     - name: dns
