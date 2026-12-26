@@ -10,7 +10,7 @@ import (
 	"strings"
 	"unicode/utf8"
 
-	"github.com/dqxorg/ARTEX/db"
+	"github.com/dqxorg/chloe-sentinel/db"
 )
 
 const maxChatMentions = 10

@@ -5,7 +5,7 @@ import (
 	"errors"
 
 	"github.com/Autumn-27/norma/llm"
-	"github.com/dqxorg/ARTEX/telemetry"
+	"github.com/dqxorg/chloe-sentinel/telemetry"
 	"go.opentelemetry.io/otel/attribute"
 	"go.opentelemetry.io/otel/codes"
 	"go.opentelemetry.io/otel/trace"
@@ -59,7 +59,7 @@ func captureContent(span trace.Span) bool {
 }
 
 // captureReasoning reports whether span will carry the model's reasoning as
-// well as its reply: that needs ARTEX_OTEL_CAPTURE_REASONING on top of content
+// well as its reply: that needs CHLOE_SENTINEL_OTEL_CAPTURE_REASONING on top of content
 // capture.
 func captureReasoning(span trace.Span) bool {
 	return captureContent(span) && telemetry.CaptureReasoning()

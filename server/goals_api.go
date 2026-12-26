@@ -9,7 +9,7 @@ import (
 	"unicode"
 	"unicode/utf8"
 
-	"github.com/dqxorg/ARTEX/db"
+	"github.com/dqxorg/chloe-sentinel/db"
 )
 
 // maxWaiverReasonRunes caps an operator sign-off reason. The reason is stored in

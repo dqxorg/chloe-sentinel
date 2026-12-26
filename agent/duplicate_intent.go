@@ -5,7 +5,7 @@ import (
 	"fmt"
 	"log/slog"
 
-	"github.com/dqxorg/ARTEX/db"
+	"github.com/dqxorg/chloe-sentinel/db"
 )
 
 // in-flight intent states: work that is queued, executing, or resumable.

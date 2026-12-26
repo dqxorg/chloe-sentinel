@@ -11,7 +11,7 @@ import (
 	"strings"
 	"syscall"
 
-	"github.com/dqxorg/ARTEX/traffic"
+	"github.com/dqxorg/chloe-sentinel/traffic"
 )
 
 // LockDownPrivateDataDirs keeps the traffic index, transcripts and noa

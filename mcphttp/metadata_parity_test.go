@@ -4,7 +4,7 @@ import (
 	"net"
 	"testing"
 
-	"github.com/dqxorg/ARTEX/internal/managementnet"
+	"github.com/dqxorg/chloe-sentinel/internal/managementnet"
 )
 
 // TestEveryCanonicalMetadataEndpointIsBlocked keeps this transport in parity

@@ -17,7 +17,7 @@ import (
 	"github.com/Autumn-27/norma/llm"
 	"github.com/Autumn-27/norma/permission"
 	actool "github.com/Autumn-27/norma/tool"
-	"github.com/dqxorg/ARTEX/db"
+	"github.com/dqxorg/chloe-sentinel/db"
 )
 
 // These tests run the real harness loop with a scripted model and stub tools:

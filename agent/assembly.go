@@ -9,7 +9,7 @@ import (
 	"sync"
 
 	actool "github.com/Autumn-27/norma/tool"
-	"github.com/dqxorg/ARTEX/intercept"
+	"github.com/dqxorg/chloe-sentinel/intercept"
 )
 
 // DeferredInfo carries the deferred-tools wiring an agent needs to build its

@@ -9,8 +9,8 @@ import (
 	"sync/atomic"
 	"testing"
 
-	"github.com/dqxorg/ARTEX/agent"
-	"github.com/dqxorg/ARTEX/notify"
+	"github.com/dqxorg/chloe-sentinel/agent"
+	"github.com/dqxorg/chloe-sentinel/notify"
 )
 
 func TestFixedHTTPOrigin(t *testing.T) {

@@ -8,8 +8,8 @@ import (
 	"strings"
 	"time"
 
-	"github.com/dqxorg/ARTEX/chatbridge"
-	"github.com/dqxorg/ARTEX/db"
+	"github.com/dqxorg/chloe-sentinel/chatbridge"
+	"github.com/dqxorg/chloe-sentinel/db"
 )
 
 // HTTP API of the inbound chat bridges. Mounted behind requireAuth like the

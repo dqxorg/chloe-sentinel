@@ -5,7 +5,7 @@ import (
 	"net/http"
 	"strconv"
 
-	"github.com/dqxorg/ARTEX/agent"
+	"github.com/dqxorg/chloe-sentinel/agent"
 )
 
 type dreamerSourceDTO struct {

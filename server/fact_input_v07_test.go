@@ -6,7 +6,7 @@ import (
 	"encoding/json"
 	"testing"
 
-	"github.com/dqxorg/ARTEX/agent"
+	"github.com/dqxorg/chloe-sentinel/agent"
 )
 
 // The facts-only record_fact texts seeded by v0.7.0 and v0.7.1 asked for the

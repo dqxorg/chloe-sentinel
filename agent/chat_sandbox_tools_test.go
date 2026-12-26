@@ -9,7 +9,7 @@ import (
 	"testing"
 
 	"github.com/Autumn-27/norma/llm"
-	"github.com/dqxorg/ARTEX/sandbox"
+	"github.com/dqxorg/chloe-sentinel/sandbox"
 )
 
 // requestProbe records the system prompt and tool names of each request.

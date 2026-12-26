@@ -30,27 +30,27 @@ import (
 	"github.com/Autumn-27/norma/llm"
 	actool "github.com/Autumn-27/norma/tool"
 	"github.com/Autumn-27/norma/transcript"
-	"github.com/dqxorg/ARTEX/agent"
-	"github.com/dqxorg/ARTEX/archivestore"
-	"github.com/dqxorg/ARTEX/cvss"
-	"github.com/dqxorg/ARTEX/db"
-	"github.com/dqxorg/ARTEX/egress"
-	"github.com/dqxorg/ARTEX/intercept"
-	"github.com/dqxorg/ARTEX/llmpolicy"
-	"github.com/dqxorg/ARTEX/llmpool"
-	"github.com/dqxorg/ARTEX/llmrec"
-	"github.com/dqxorg/ARTEX/report"
-	"github.com/dqxorg/ARTEX/server/perm"
-	"github.com/dqxorg/ARTEX/traffic"
+	"github.com/dqxorg/chloe-sentinel/agent"
+	"github.com/dqxorg/chloe-sentinel/archivestore"
+	"github.com/dqxorg/chloe-sentinel/cvss"
+	"github.com/dqxorg/chloe-sentinel/db"
+	"github.com/dqxorg/chloe-sentinel/egress"
+	"github.com/dqxorg/chloe-sentinel/intercept"
+	"github.com/dqxorg/chloe-sentinel/llmpolicy"
+	"github.com/dqxorg/chloe-sentinel/llmpool"
+	"github.com/dqxorg/chloe-sentinel/llmrec"
+	"github.com/dqxorg/chloe-sentinel/report"
+	"github.com/dqxorg/chloe-sentinel/server/perm"
+	"github.com/dqxorg/chloe-sentinel/traffic"
 	"golang.org/x/net/publicsuffix"
 )
 
-// BuildVersion is the backend application version, injected from cmd/artex at
+// BuildVersion is the backend application version, injected from cmd/chloe-sentinel at
 // startup (which in turn gets it from -ldflags "-X main.version=<tag>").
 // Defaults to "dev" for local builds. Exposed to the frontend via GET /api/health.
 var BuildVersion = "dev"
 
-// Server exposes the ARTEX backend over a JSON HTTP API for the shadcn/ui
+// Server exposes the Chloe Sentinel backend over a JSON HTTP API for the shadcn/ui
 // frontend.
 type Server struct {
 	dreamer       *dreamerService
@@ -66,7 +66,7 @@ type Server struct {
 	skillDir string // root directory for skill subdirectories
 	jwtKey   []byte // HS256 signing key loaded from / generated into keyDir/jwt.key
 
-	scrubSecrets bool // drop ARTEX_PG_DSN and the API keys from the environment once read (binary only)
+	scrubSecrets bool // drop CHLOE_SENTINEL_PG_DSN and the API keys from the environment once read (binary only)
 
 	execPriv      ExecPrivilege // identity agent processes run under; zero keeps the server's own
 	isolation     IsolationStatus
@@ -101,7 +101,7 @@ type Server struct {
 
 	// Test-only seams for the model URL guard (pgListModels, testLLM). All remain zero/nil in
 	// production (strict public-only default; only exact host:port entries in
-	// ARTEX_LLM_PRIVATE_ENDPOINTS may resolve to private addresses).
+	// CHLOE_SENTINEL_LLM_PRIVATE_ENDPOINTS may resolve to private addresses).
 	allowLoopbackModels bool
 	modelLookupIP       func(ctx context.Context, host string) ([]netip.Addr, error)
 	modelDialContext    func(ctx context.Context, network, addr string) (net.Conn, error)
@@ -116,8 +116,8 @@ type Server struct {
 
 	loginLimit     *loginLimiter  // per-IP attempt limit on POST /api/auth/login
 	pwdLimit       *loginLimiter  // attempt limit on POST /api/auth/change-password (IP + session token)
-	trustedProxies []netip.Prefix // ARTEX_TRUSTED_PROXIES; see clientIP
-	frameAncestors string         // ARTEX_FRAME_ANCESTORS; empty keeps 'self' / SAMEORIGIN
+	trustedProxies []netip.Prefix // CHLOE_SENTINEL_TRUSTED_PROXIES; see clientIP
+	frameAncestors string         // CHLOE_SENTINEL_FRAME_ANCESTORS; empty keeps 'self' / SAMEORIGIN
 
 	// concMu serializes concurrency-cap decisions (admission + reconcile) so a
 	// scheduler tick and an HTTP settings change / task creation can't both count
@@ -417,7 +417,7 @@ func New(ctx context.Context, m *Manager, skillDir string, dataDir string, keyDi
 		// Vulnerability IM push delivery engine. Sits beside the Scheduler but independent: push latency demands (3s)
 		// differ from the triggers' business cadence, and neither's failures drag the other down — a stuck push must not affect agent triggers.
 		go newNotifier(s).Run(s.ctx)
-		// Inbound chat bridges: an operator drives ARTEX from a chat app. Off until a bridge is enabled,
+		// Inbound chat bridges: an operator drives Chloe Sentinel from a chat app. Off until a bridge is enabled,
 		// and only allowlisted chats are served; long polling only, so no inbound port is opened.
 		s.chatBridges = newChatBridgeRunner(m.pg)
 		s.chatBridges.handlers = s.chatBridgeHandlers
@@ -1455,7 +1455,7 @@ func (s *Server) apiRoutes() *apiMux {
 	s.handle(mux, "POST /api/proxy-pool/{id}/activate", perm.Authenticated, s.proxyPoolActivate)
 	s.handle(mux, "POST /api/proxy-pool/{id}/check", perm.Authenticated, s.proxyPoolCheck)
 
-	// capture-proxy constrained Go tampering hooks (P4.2, operator-only, opt-in via ARTEX_TAMPER_HOOKS_ENABLED)
+	// capture-proxy constrained Go tampering hooks (P4.2, operator-only, opt-in via CHLOE_SENTINEL_TAMPER_HOOKS_ENABLED)
 	s.handle(mux, "GET /api/traffic/hooks", perm.Authenticated, s.tamperListHooks)
 	s.handle(mux, "POST /api/traffic/hooks", perm.Authenticated, s.tamperCreateHook)
 	s.handle(mux, "PUT /api/traffic/hooks/{id}", perm.Authenticated, s.tamperUpdateHook)
@@ -1538,12 +1538,12 @@ func (s *Server) health(w http.ResponseWriter, r *http.Request) {
 		writeJSON(w, 200, map[string]any{"ok": true})
 		return
 	}
-	out := map[string]any{"ok": true, "service": "artex", "version": BuildVersion, "build": currentBuildInfo(BuildVersion, BuildCommit)}
+	out := map[string]any{"ok": true, "service": "chloe-sentinel", "version": BuildVersion, "build": currentBuildInfo(BuildVersion, BuildCommit)}
 	// The web UI shows a banner on every page for a degraded isolation (isolation.go).
 	if s.isolation.Mode != "" {
 		out["isolation"] = s.isolation
 	}
-	// Opt-in only (ARTEX_UPDATE_CHECK); off, this returns "" without any request.
+	// Opt-in only (CHLOE_SENTINEL_UPDATE_CHECK); off, this returns "" without any request.
 	if latest := updates.newerVersion(r.Context(), time.Now(), BuildVersion); latest != "" {
 		out["latest_version"] = latest
 	}
@@ -2219,7 +2219,7 @@ func (s *Server) testLLM(w http.ResponseWriter, r *http.Request) {
 	// The test sends a real request to the base URL and proxy the form names and
 	// returns the reply or the error text. Same guard as POST /api/llm/models:
 	// both URLs are validated before anything is sent (only public addresses,
-	// or an exact host:port listed in ARTEX_LLM_PRIVATE_ENDPOINTS), and every
+	// or an exact host:port listed in CHLOE_SENTINEL_LLM_PRIVATE_ENDPOINTS), and every
 	// connection and redirect goes through it, so the button cannot reach
 	// loopback, private or instance-metadata addresses.
 	guard := newModelURLGuard(s)
@@ -2292,7 +2292,7 @@ type createTaskReq struct {
 	CompanyIDs           []int64  `json:"company_ids,omitempty"`     // links the company scope and snapshots its current assets; does not copy assets or force intent generation
 	TimeoutSeconds       int      `json:"timeout_seconds"`
 	LLMRotate            *bool    `json:"llm_rotate"`                  // distribute worker intents across the ordered profiles
-	PlanHeartbeatSeconds int      `json:"plan_heartbeat_seconds"`      // planner heartbeat interval (seconds); 0/omitted = default 600 (10min); lower values are raised to the floor, ARTEX_MIN_PLAN_HEARTBEAT_S (default 600, at least 60)
+	PlanHeartbeatSeconds int      `json:"plan_heartbeat_seconds"`      // planner heartbeat interval (seconds); 0/omitted = default 600 (10min); lower values are raised to the floor, CHLOE_SENTINEL_MIN_PLAN_HEARTBEAT_S (default 600, at least 60)
 	PlanQuietMode        *bool    `json:"plan_quiet_mode,omitempty"`   // planner quiet-mode switch (#86); omitted = default on (off in ctf mode); false = edge rounds always plan
 	TargetGate           *bool    `json:"target_gate,omitempty"`       // approval gate for asset targets; omitted/null defaults ON for scoped tasks (company_ids or intercept_rules) and OFF otherwise; pass false to explicitly opt out
 	Turbo                *bool    `json:"turbo,omitempty"`             // Turbo mode: approval requests of the task are accepted automatically and recorded as decided by turbo; omitted/null/true = on, false = off. It does not change target_gate, block rules or sandbox egress.
@@ -2303,7 +2303,7 @@ type createTaskReq struct {
 	// the model call that decomposes it. Omitted = false (true in ctf mode).
 	SkipGoalDecomposition *bool `json:"skip_goal_decomposition,omitempty"`
 	// EscalationLLMProfileID: the LLM profile that takes over the task's workers, and single
-	// planning rounds, after repeated dead ends (stall escalation). Omitted = ARTEX_ESCALATION_LLM_PROFILE, 0 = off.
+	// planning rounds, after repeated dead ends (stall escalation). Omitted = CHLOE_SENTINEL_ESCALATION_LLM_PROFILE, 0 = off.
 	EscalationLLMProfileID *int64 `json:"escalation_llm_profile_id,omitempty"`
 	// BootstrapGraceSeconds: how long the seed intent works alone before its own writes
 	// wake the planner, 0 (default) to 600. It has no effect without seed_first_intent.
@@ -3073,7 +3073,7 @@ func scopeApprovalTarget(ts db.TaskScope) string {
 }
 
 // taskPathScopeList returns the task's filesystem grant requests and approvals.
-// Approved rows are what artex-runner forwards to the worker's Landlock policy.
+// Approved rows are what chloe-sentinel-runner forwards to the worker's Landlock policy.
 func (s *Server) taskPathScopeList(w http.ResponseWriter, r *http.Request) {
 	t, ok := s.m.Task(r.PathValue("id"))
 	if !ok {
@@ -3463,7 +3463,7 @@ func (s *Server) findingsExport(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 
-	stage, err := os.MkdirTemp("", "artex-finding-export-")
+	stage, err := os.MkdirTemp("", "chloe-sentinel-finding-export-")
 	if err != nil {
 		writeErr(w, 500, err.Error())
 		return
@@ -4975,7 +4975,7 @@ func (s *Server) settingsPayload() map[string]any {
 		// Render limits of IM messages; 0 = no truncation.
 		"notify_summary_max_runes": limits.SummaryRunes,
 		"notify_assets_max_shown":  limits.AssetsShown,
-		// Effective target noise profile (off by default): the stored setting, else ARTEX_NOISE_PROFILE.
+		// Effective target noise profile (off by default): the stored setting, else CHLOE_SENTINEL_NOISE_PROFILE.
 		"noise_profile": egress.CurrentProfile().Name,
 	}
 }

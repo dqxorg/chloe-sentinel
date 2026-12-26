@@ -18,7 +18,7 @@ import (
 	"syscall"
 	"time"
 
-	"github.com/dqxorg/ARTEX/internal/proxyguard"
+	"github.com/dqxorg/chloe-sentinel/internal/proxyguard"
 )
 
 // clientIdleTimeout closes a keep-alive client connection of the HTTP proxy

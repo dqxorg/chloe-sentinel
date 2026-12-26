@@ -10,8 +10,8 @@ import (
 	"testing"
 	"time"
 
-	"github.com/dqxorg/ARTEX/agent"
-	"github.com/dqxorg/ARTEX/db"
+	"github.com/dqxorg/chloe-sentinel/agent"
+	"github.com/dqxorg/chloe-sentinel/db"
 )
 
 // Company egress is promoted into task_scope_egress only from company_scope

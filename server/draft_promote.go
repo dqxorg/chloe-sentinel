@@ -10,7 +10,7 @@ import (
 	"sort"
 	"strings"
 
-	"github.com/dqxorg/ARTEX/agent"
+	"github.com/dqxorg/chloe-sentinel/agent"
 )
 
 // stagedUploadDir matches the directory part of a pre-task staging path in a

@@ -9,7 +9,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/dqxorg/ARTEX/db"
+	"github.com/dqxorg/chloe-sentinel/db"
 )
 
 // improvingRecorder is a recorder that can compare a duplicate with the finding.

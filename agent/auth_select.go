@@ -8,7 +8,7 @@ import (
 	"slices"
 	"strings"
 
-	"github.com/dqxorg/ARTEX/db"
+	"github.com/dqxorg/chloe-sentinel/db"
 )
 
 // Selection integrity of what the planner reads from the graph (the idea of

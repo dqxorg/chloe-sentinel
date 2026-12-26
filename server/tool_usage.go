@@ -7,9 +7,9 @@ import (
 
 	actool "github.com/Autumn-27/norma/tool"
 
-	"github.com/dqxorg/ARTEX/agent"
-	"github.com/dqxorg/ARTEX/db"
-	"github.com/dqxorg/ARTEX/telemetry"
+	"github.com/dqxorg/chloe-sentinel/agent"
+	"github.com/dqxorg/chloe-sentinel/db"
+	"github.com/dqxorg/chloe-sentinel/telemetry"
 )
 
 type toolUsageRecorder interface {

@@ -10,8 +10,8 @@ import (
 	"strings"
 	"time"
 
-	"github.com/dqxorg/ARTEX/db"
-	"github.com/dqxorg/ARTEX/traffic/rewrite"
+	"github.com/dqxorg/chloe-sentinel/db"
+	"github.com/dqxorg/chloe-sentinel/traffic/rewrite"
 )
 
 // maxObservedBody is how much of each decoded body an observer is handed.

@@ -16,10 +16,10 @@ import (
 
 	"github.com/Autumn-27/norma/llm"
 	"github.com/Autumn-27/norma/transcript"
-	"github.com/dqxorg/ARTEX/agent"
-	"github.com/dqxorg/ARTEX/db"
-	"github.com/dqxorg/ARTEX/intercept"
-	"github.com/dqxorg/ARTEX/sandbox"
+	"github.com/dqxorg/chloe-sentinel/agent"
+	"github.com/dqxorg/chloe-sentinel/db"
+	"github.com/dqxorg/chloe-sentinel/intercept"
+	"github.com/dqxorg/chloe-sentinel/sandbox"
 )
 
 func newSandboxRetestServer(t *testing.T) (*Server, int64, *stubSandboxClient) {

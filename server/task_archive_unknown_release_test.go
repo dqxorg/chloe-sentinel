@@ -7,8 +7,8 @@ import (
 	"testing"
 	"time"
 
-	pgdb "github.com/dqxorg/ARTEX/db"
-	"github.com/dqxorg/ARTEX/traffic"
+	pgdb "github.com/dqxorg/chloe-sentinel/db"
+	"github.com/dqxorg/chloe-sentinel/traffic"
 )
 
 // An archive whose outcome cannot be proved must not keep the task's in-memory

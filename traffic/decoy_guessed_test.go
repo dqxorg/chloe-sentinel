@@ -11,7 +11,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/dqxorg/ARTEX/db"
+	"github.com/dqxorg/chloe-sentinel/db"
 )
 
 const guessedFakeBody = `{"status":"ok","backup":"2024-11-02","items":["users.sql","orders.sql"],"next":null}`

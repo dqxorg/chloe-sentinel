@@ -5,7 +5,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/dqxorg/ARTEX/db"
+	"github.com/dqxorg/chloe-sentinel/db"
 )
 
 // Unit proof (no PostgreSQL needed) that a non-string cvss_vector is

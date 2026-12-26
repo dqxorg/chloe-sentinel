@@ -8,8 +8,8 @@ import (
 	"testing"
 	"time"
 
-	"github.com/dqxorg/ARTEX/db"
-	"github.com/dqxorg/ARTEX/evidence"
+	"github.com/dqxorg/chloe-sentinel/db"
+	"github.com/dqxorg/chloe-sentinel/evidence"
 )
 
 func TestCoverageSurfaceMatchesRequests(t *testing.T) {

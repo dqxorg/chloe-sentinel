@@ -14,8 +14,8 @@ import (
 	"testing"
 	"time"
 
-	"github.com/dqxorg/ARTEX/db"
-	"github.com/dqxorg/ARTEX/evidence/exportverify"
+	"github.com/dqxorg/chloe-sentinel/db"
+	"github.com/dqxorg/chloe-sentinel/evidence/exportverify"
 )
 
 // These tests hold evidence/exportverify to the real export writer. They need

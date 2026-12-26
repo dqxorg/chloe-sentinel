@@ -5,7 +5,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/dqxorg/ARTEX/jepa"
+	"github.com/dqxorg/chloe-sentinel/jepa"
 )
 
 // jepaTestDB opens the test database and closes it after the cleanups that

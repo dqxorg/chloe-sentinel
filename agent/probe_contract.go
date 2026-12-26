@@ -10,7 +10,7 @@ import (
 	"strings"
 
 	actool "github.com/Autumn-27/norma/tool"
-	"github.com/dqxorg/ARTEX/traffic"
+	"github.com/dqxorg/chloe-sentinel/traffic"
 )
 
 const (

@@ -8,7 +8,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/dqxorg/ARTEX/traffic/rewrite"
+	"github.com/dqxorg/chloe-sentinel/traffic/rewrite"
 )
 
 func exchangeCount(t *testing.T, tr *Traffic) int {

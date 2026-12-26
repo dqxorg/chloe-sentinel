@@ -4,7 +4,7 @@ import (
 	"context"
 	"encoding/json"
 	actool "github.com/Autumn-27/norma/tool"
-	"github.com/dqxorg/ARTEX/db"
+	"github.com/dqxorg/chloe-sentinel/db"
 )
 
 func compactPlanningContinuation(n *db.Node) map[string]any {

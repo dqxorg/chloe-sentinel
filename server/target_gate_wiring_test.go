@@ -11,9 +11,9 @@ import (
 	"time"
 
 	actool "github.com/Autumn-27/norma/tool"
-	"github.com/dqxorg/ARTEX/db"
-	"github.com/dqxorg/ARTEX/intercept"
-	"github.com/dqxorg/ARTEX/traffic"
+	"github.com/dqxorg/chloe-sentinel/db"
+	"github.com/dqxorg/chloe-sentinel/intercept"
+	"github.com/dqxorg/chloe-sentinel/traffic"
 )
 
 // The gate wired into the server: the exemption API, the exemptions derived
@@ -111,7 +111,7 @@ func TestTargetGateExemptionsAPI(t *testing.T) {
 		t.Fatalf("history: %d %v", code, body)
 	}
 	last, _ := changes[0].(map[string]any)
-	if last["changed_by"] != "ARTEX" || last["digest"] != digest || len(exemptionsOf(t, last, "after")) != 3 || !slices.Equal(exemptionsOf(t, last, "before"), original) {
+	if last["changed_by"] != "Chloe Sentinel" || last["digest"] != digest || len(exemptionsOf(t, last, "after")) != 3 || !slices.Equal(exemptionsOf(t, last, "before"), original) {
 		t.Fatalf("last change = %v", last)
 	}
 
@@ -309,7 +309,7 @@ WHERE task_id=$1 AND status='pending' AND target_key='203.0.113.7:8080'`, task.I
 		t.Fatalf("decide: %d", code)
 	}
 	if pins, err := pg.ListTargetPins(scope); err != nil || len(pins) != 1 || pins[0].Host != "203.0.113.7" || pins[0].Port != 8080 ||
-		!slices.Equal(pins[0].PinnedIPs, []string{"203.0.113.7"}) || pins[0].DecidedBy != "ARTEX" {
+		!slices.Equal(pins[0].PinnedIPs, []string{"203.0.113.7"}) || pins[0].DecidedBy != "Chloe Sentinel" {
 		t.Fatalf("pins = %+v, %v", pins, err)
 	}
 	ring := len(task.TargetGuard.Audit())

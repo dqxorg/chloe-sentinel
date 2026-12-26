@@ -6,7 +6,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/dqxorg/ARTEX/db"
+	"github.com/dqxorg/chloe-sentinel/db"
 )
 
 // The declared forms of a call decide first: the URL block rules on the URLs

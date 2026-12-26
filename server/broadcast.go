@@ -3,7 +3,7 @@ package server
 import (
 	"sync"
 
-	"github.com/dqxorg/ARTEX/db"
+	"github.com/dqxorg/chloe-sentinel/db"
 )
 
 // Broadcaster is a per-task in-process pub/sub for live activity events. The

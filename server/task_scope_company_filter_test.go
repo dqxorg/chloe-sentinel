@@ -11,7 +11,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/dqxorg/ARTEX/db"
+	"github.com/dqxorg/chloe-sentinel/db"
 )
 
 // Task company scope edits must reach the live task handle: GET

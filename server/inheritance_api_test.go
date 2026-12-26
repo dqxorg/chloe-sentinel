@@ -9,7 +9,7 @@ import (
 	"os"
 	"testing"
 
-	"github.com/dqxorg/ARTEX/db"
+	"github.com/dqxorg/chloe-sentinel/db"
 )
 
 func TestInheritedActivityDetailAndRelationDeletion(t *testing.T) {

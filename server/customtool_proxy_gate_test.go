@@ -4,8 +4,8 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/dqxorg/ARTEX/agent"
-	"github.com/dqxorg/ARTEX/db"
+	"github.com/dqxorg/chloe-sentinel/agent"
+	"github.com/dqxorg/chloe-sentinel/db"
 )
 
 // Gate on: the tool's own proxy is a target. An approved target URL does not
@@ -108,7 +108,7 @@ func TestCustomHTTPOwnProxyGateOffUnchanged(t *testing.T) {
 	}
 }
 
-// ARTEX_SANDBOX=required with the gate on: a proxy outside the task's egress
+// CHLOE_SENTINEL_SANDBOX=required with the gate on: a proxy outside the task's egress
 // scope is refused by the sandbox before the target gate sees the call, so it
 // opens no approval request, on the proxy or on the target.
 func TestSandboxHTTPToolOutOfScopeOwnProxyOpensNoRequest(t *testing.T) {
@@ -137,7 +137,7 @@ func TestSandboxHTTPToolOutOfScopeOwnProxyOpensNoRequest(t *testing.T) {
 	}
 }
 
-// ARTEX_SANDBOX=required with the gate on: an in-scope socks5 proxy passes the
+// CHLOE_SENTINEL_SANDBOX=required with the gate on: an in-scope socks5 proxy passes the
 // sandbox scope check (which accepts web schemes only) and goes on to the gate.
 func TestSandboxHTTPToolInScopeSOCKSOwnProxyGated(t *testing.T) {
 	g := newGateServer(t)
@@ -162,7 +162,7 @@ func TestSandboxHTTPToolInScopeSOCKSOwnProxyGated(t *testing.T) {
 	}
 }
 
-// ARTEX_SANDBOX=required with the gate on: an in-scope proxy still needs target
+// CHLOE_SENTINEL_SANDBOX=required with the gate on: an in-scope proxy still needs target
 // approval. Once approved, the sandbox and target-gate checks both permit it.
 func TestSandboxHTTPToolGatesOwnProxy(t *testing.T) {
 	g := newGateServer(t)

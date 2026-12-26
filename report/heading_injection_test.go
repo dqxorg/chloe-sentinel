@@ -5,7 +5,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/dqxorg/ARTEX/db"
+	"github.com/dqxorg/chloe-sentinel/db"
 )
 
 // TestFindingsMarkdownNeutralizesHeadingInjection covers a finding name that

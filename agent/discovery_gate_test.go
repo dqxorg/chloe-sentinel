@@ -7,7 +7,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/dqxorg/ARTEX/db"
+	"github.com/dqxorg/chloe-sentinel/db"
 )
 
 func TestDiscoveryQualityGateTableDriven(t *testing.T) {

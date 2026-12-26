@@ -8,7 +8,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/dqxorg/ARTEX/notify"
+	"github.com/dqxorg/chloe-sentinel/notify"
 )
 
 // PatchFinding is all or nothing: an error in its last step must also undo the

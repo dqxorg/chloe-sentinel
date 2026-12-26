@@ -12,7 +12,7 @@ import (
 	"unicode/utf8"
 
 	"github.com/Autumn-27/norma/llm"
-	"github.com/dqxorg/ARTEX/llmpolicy"
+	"github.com/dqxorg/chloe-sentinel/llmpolicy"
 )
 
 // Memory is independent of the main snapshot. Through is a persisted ordinal,

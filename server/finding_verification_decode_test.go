@@ -18,8 +18,8 @@ import (
 	"testing/iotest"
 
 	"github.com/andybalholm/brotli"
-	"github.com/dqxorg/ARTEX/db"
-	"github.com/dqxorg/ARTEX/evidence"
+	"github.com/dqxorg/chloe-sentinel/db"
+	"github.com/dqxorg/chloe-sentinel/evidence"
 )
 
 const (

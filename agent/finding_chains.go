@@ -7,7 +7,7 @@ import (
 	"slices"
 	"strings"
 
-	"github.com/dqxorg/ARTEX/db"
+	"github.com/dqxorg/chloe-sentinel/db"
 )
 
 // findingPower says what a class of confirmed finding usually gives, in the verbs

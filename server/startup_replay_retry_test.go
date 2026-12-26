@@ -5,7 +5,7 @@ import (
 	"testing"
 	"time"
 
-	pgdb "github.com/dqxorg/ARTEX/db"
+	pgdb "github.com/dqxorg/chloe-sentinel/db"
 )
 
 // A startup replay that timed out because a row was contended must still store

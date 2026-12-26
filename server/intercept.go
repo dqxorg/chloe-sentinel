@@ -14,11 +14,11 @@ import (
 	"strings"
 
 	"github.com/Autumn-27/norma/llm"
-	"github.com/dqxorg/ARTEX/db"
-	"github.com/dqxorg/ARTEX/guard"
-	"github.com/dqxorg/ARTEX/intercept"
-	"github.com/dqxorg/ARTEX/llmrec"
-	"github.com/dqxorg/ARTEX/sandbox"
+	"github.com/dqxorg/chloe-sentinel/db"
+	"github.com/dqxorg/chloe-sentinel/guard"
+	"github.com/dqxorg/chloe-sentinel/intercept"
+	"github.com/dqxorg/chloe-sentinel/llmrec"
+	"github.com/dqxorg/chloe-sentinel/sandbox"
 )
 
 // judgeWorkerLane is the usage-ledger "worker" label for intercept fallback-judge
@@ -475,7 +475,7 @@ func (s *Server) interceptDecide(w http.ResponseWriter, r *http.Request) {
 
 // maxBatchDecide bounds one batch decision request.
 
-const sandboxGateApprovalNote = "Target-gate approval clears the tool approval gate only; in ARTEX_SANDBOX=required mode, worker egress still requires an operator-approved Task Scope entry (POST /api/tasks/{id}/scope) or task allow rule."
+const sandboxGateApprovalNote = "Target-gate approval clears the tool approval gate only; in CHLOE_SENTINEL_SANDBOX=required mode, worker egress still requires an operator-approved Task Scope entry (POST /api/tasks/{id}/scope) or task allow rule."
 
 const maxBatchDecide = 100
 

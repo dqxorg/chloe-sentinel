@@ -14,8 +14,8 @@ import (
 	"strings"
 	"time"
 
-	"github.com/dqxorg/ARTEX/cvss"
-	"github.com/dqxorg/ARTEX/notify"
+	"github.com/dqxorg/chloe-sentinel/cvss"
+	"github.com/dqxorg/chloe-sentinel/notify"
 )
 
 var (

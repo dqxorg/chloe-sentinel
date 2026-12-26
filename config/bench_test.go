@@ -3,7 +3,7 @@ package config
 import "testing"
 
 func BenchmarkRedactCleanURL(b *testing.B) {
-	dsn := "postgres://artex:secretpass@127.0.0.1:5432/artex?sslmode=disable"
+	dsn := "postgres://chloe_sentinel:secretpass@127.0.0.1:5432/chloe_sentinel?sslmode=disable"
 	b.ReportAllocs()
 	b.ResetTimer()
 	for b.Loop() {
@@ -14,7 +14,7 @@ func BenchmarkRedactCleanURL(b *testing.B) {
 }
 
 func BenchmarkRedactTokenQuery(b *testing.B) {
-	dsn := "postgres://artex:secretpass@127.0.0.1:5432/artex?sslmode=disable&token=abc123&api_key=xyz"
+	dsn := "postgres://chloe_sentinel:secretpass@127.0.0.1:5432/chloe_sentinel?sslmode=disable&token=abc123&api_key=xyz"
 	b.ReportAllocs()
 	b.ResetTimer()
 	for b.Loop() {
@@ -25,7 +25,7 @@ func BenchmarkRedactTokenQuery(b *testing.B) {
 }
 
 func BenchmarkRedactLibpq(b *testing.B) {
-	dsn := "host=127.0.0.1 port=5432 user=artex password=secretpass dbname=artex sslmode=disable"
+	dsn := "host=127.0.0.1 port=5432 user=chloe-sentinel password=secretpass dbname=chloe_sentinel sslmode=disable"
 	b.ReportAllocs()
 	b.ResetTimer()
 	for b.Loop() {

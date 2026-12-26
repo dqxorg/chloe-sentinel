@@ -12,7 +12,7 @@ import (
 	"testing"
 
 	actool "github.com/Autumn-27/norma/tool"
-	"github.com/dqxorg/ARTEX/db"
+	"github.com/dqxorg/chloe-sentinel/db"
 )
 
 var (
@@ -22,11 +22,11 @@ var (
 
 func ensureTestSecrets(t *testing.T, d *db.DB) {
 	t.Helper()
-	if os.Getenv("ARTEX_SECRET_KEY") == "" {
-		t.Setenv("ARTEX_SECRET_KEY", "0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef")
+	if os.Getenv("CHLOE_SENTINEL_SECRET_KEY") == "" {
+		t.Setenv("CHLOE_SENTINEL_SECRET_KEY", "0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef")
 	}
 	testSecretsOnce.Do(func() {
-		dir := filepath.Join(os.TempDir(), "artex-agent-test-secrets")
+		dir := filepath.Join(os.TempDir(), "chloe-sentinel-agent-test-secrets")
 		_ = os.MkdirAll(dir, 0o700)
 		testSecretsDir = dir
 	})

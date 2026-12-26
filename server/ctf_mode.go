@@ -1,6 +1,6 @@
 package server
 
-import "github.com/dqxorg/ARTEX/db"
+import "github.com/dqxorg/chloe-sentinel/db"
 
 // ctf reports whether the task runs in ctf mode. The mode is fixed at creation.
 func (t *Task) ctf() bool { return t != nil && t.TaskMode == db.TaskModeCTF }

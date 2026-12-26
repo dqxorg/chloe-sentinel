@@ -8,7 +8,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/dqxorg/ARTEX/db"
+	"github.com/dqxorg/chloe-sentinel/db"
 )
 
 // TestTaskCategoryBatchRoute pins the contract of the batch move endpoint: it is

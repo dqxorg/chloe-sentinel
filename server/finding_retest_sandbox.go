@@ -9,9 +9,9 @@ import (
 	"strconv"
 	"time"
 
-	"github.com/dqxorg/ARTEX/agent"
-	"github.com/dqxorg/ARTEX/db"
-	"github.com/dqxorg/ARTEX/sandbox"
+	"github.com/dqxorg/chloe-sentinel/agent"
+	"github.com/dqxorg/chloe-sentinel/db"
+	"github.com/dqxorg/chloe-sentinel/sandbox"
 )
 
 // retestSandboxContext gives a running retest its own runner identity and

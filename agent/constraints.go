@@ -3,7 +3,7 @@ package agent
 import (
 	"strings"
 
-	"github.com/dqxorg/ARTEX/db"
+	"github.com/dqxorg/chloe-sentinel/db"
 )
 
 // constraintBlock renders this task's operation constraints (task_constraints) as a

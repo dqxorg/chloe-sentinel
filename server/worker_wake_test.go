@@ -8,8 +8,8 @@ import (
 	"time"
 
 	"github.com/Autumn-27/norma/llm"
-	"github.com/dqxorg/ARTEX/agent"
-	"github.com/dqxorg/ARTEX/db"
+	"github.com/dqxorg/chloe-sentinel/agent"
+	"github.com/dqxorg/chloe-sentinel/db"
 )
 
 // idleWorkers runs n worker loops of f's task, which look again after poll when no

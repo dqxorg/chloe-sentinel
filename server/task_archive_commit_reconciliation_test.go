@@ -7,7 +7,7 @@ import (
 	"os"
 	"testing"
 
-	pgdb "github.com/dqxorg/ARTEX/db"
+	pgdb "github.com/dqxorg/chloe-sentinel/db"
 )
 
 var errArchiveReplyLost = errors.New("lost archive commit reply")

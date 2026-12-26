@@ -5,7 +5,7 @@ import (
 	"slices"
 	"testing"
 
-	"github.com/dqxorg/ARTEX/db"
+	"github.com/dqxorg/chloe-sentinel/db"
 )
 
 func TestArgvAllowDenylist(t *testing.T) {

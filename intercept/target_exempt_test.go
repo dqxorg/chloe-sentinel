@@ -5,7 +5,7 @@ import (
 	"slices"
 	"testing"
 
-	"github.com/dqxorg/ARTEX/db"
+	"github.com/dqxorg/chloe-sentinel/db"
 )
 
 // An operator may exempt a private unicast IP literal, never a loopback,

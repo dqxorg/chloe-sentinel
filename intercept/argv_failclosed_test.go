@@ -5,7 +5,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/dqxorg/ARTEX/db"
+	"github.com/dqxorg/chloe-sentinel/db"
 )
 
 // Every form below runs nmap, or may run it: a deny or ask argv rule on nmap

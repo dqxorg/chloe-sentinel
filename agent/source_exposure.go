@@ -13,7 +13,7 @@ import (
 	"sync"
 	"time"
 
-	"github.com/dqxorg/ARTEX/sourceintel"
+	"github.com/dqxorg/chloe-sentinel/sourceintel"
 )
 
 // Source exposure: how much of the application's own source the agents of a task

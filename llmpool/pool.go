@@ -11,7 +11,7 @@ import (
 	"unicode/utf8"
 
 	"github.com/Autumn-27/norma/llm"
-	"github.com/dqxorg/ARTEX/llmpolicy"
+	"github.com/dqxorg/chloe-sentinel/llmpolicy"
 )
 
 // Member is one LLM profile in the chain, already built into a provider (wrapped

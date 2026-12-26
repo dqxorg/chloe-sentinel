@@ -13,9 +13,9 @@ import (
 	"testing"
 	"time"
 
-	"github.com/dqxorg/ARTEX/agent"
-	pgdb "github.com/dqxorg/ARTEX/db"
-	"github.com/dqxorg/ARTEX/sandbox"
+	"github.com/dqxorg/chloe-sentinel/agent"
+	pgdb "github.com/dqxorg/chloe-sentinel/db"
+	"github.com/dqxorg/chloe-sentinel/sandbox"
 )
 
 // Root tests of the run-directory layout: no agent working directory is an ancestor
@@ -196,7 +196,7 @@ func TestRunDirSandboxWorkspaceWritableAsRoot(t *testing.T) {
 		return string(out), err
 	}
 
-	// The state artex-runner leaves when it starts the containers of the task.
+	// The state chloe-sentinel-runner leaves when it starts the containers of the task.
 	if err := os.Chown(task, sandbox.WorkerUID, sandbox.WorkerGID); err != nil {
 		t.Fatal(err)
 	}

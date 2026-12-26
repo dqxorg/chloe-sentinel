@@ -3,8 +3,8 @@ package db_test
 import (
 	"testing"
 
-	"github.com/dqxorg/ARTEX/db"
-	"github.com/dqxorg/ARTEX/intercept"
+	"github.com/dqxorg/chloe-sentinel/db"
+	"github.com/dqxorg/chloe-sentinel/intercept"
 )
 
 // The judge writer (package intercept) and the decision_source readers (package

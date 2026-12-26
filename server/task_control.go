@@ -9,8 +9,8 @@ import (
 	"net/http"
 	"strings"
 
-	"github.com/dqxorg/ARTEX/agent"
-	"github.com/dqxorg/ARTEX/db"
+	"github.com/dqxorg/chloe-sentinel/agent"
+	"github.com/dqxorg/chloe-sentinel/db"
 )
 
 const maxBatchControlIDs = 100

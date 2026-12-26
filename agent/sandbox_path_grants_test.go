@@ -5,7 +5,7 @@ import (
 	"errors"
 	"testing"
 
-	"github.com/dqxorg/ARTEX/sandbox"
+	"github.com/dqxorg/chloe-sentinel/sandbox"
 )
 
 func TestExecInSandboxRefreshesPathGrants(t *testing.T) {

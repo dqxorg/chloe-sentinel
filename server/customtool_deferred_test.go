@@ -6,8 +6,8 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/dqxorg/ARTEX/agent"
-	"github.com/dqxorg/ARTEX/db"
+	"github.com/dqxorg/chloe-sentinel/agent"
+	"github.com/dqxorg/chloe-sentinel/db"
 )
 
 // The custom tools of a run and the list of its deferred ones come from one read

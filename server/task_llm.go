@@ -16,11 +16,11 @@ import (
 
 	"github.com/Autumn-27/norma/llm"
 	"github.com/Autumn-27/norma/transcript"
-	"github.com/dqxorg/ARTEX/agent"
-	"github.com/dqxorg/ARTEX/db"
-	"github.com/dqxorg/ARTEX/llmpolicy"
-	"github.com/dqxorg/ARTEX/llmpool"
-	"github.com/dqxorg/ARTEX/llmrec"
+	"github.com/dqxorg/chloe-sentinel/agent"
+	"github.com/dqxorg/chloe-sentinel/db"
+	"github.com/dqxorg/chloe-sentinel/llmpolicy"
+	"github.com/dqxorg/chloe-sentinel/llmpool"
+	"github.com/dqxorg/chloe-sentinel/llmrec"
 )
 
 type taskAgentBundle struct {

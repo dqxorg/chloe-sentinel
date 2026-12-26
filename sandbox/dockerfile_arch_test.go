@@ -7,7 +7,7 @@ import (
 	"testing"
 )
 
-// The published linux/arm64 artex-runner and artex-egress-proxy images in
+// The published linux/arm64 chloe-sentinel-runner and chloe-sentinel-egress-proxy images in
 // 0.7.1 contained x86-64 binaries, so both failed at container start with
 // exec format error (#1458). The build stage cross-compiles on the build
 // platform, so it must use the target architecture BuildKit supplies, fail
@@ -18,15 +18,15 @@ func TestSandboxImagesFailClosedOnArchitectureMismatch(t *testing.T) {
 		dockerfile string
 		binaries   []string
 	}{
-		{"Dockerfile.runner", []string{"/usr/local/bin/artex-runner"}},
-		{"Dockerfile.egress-proxy", []string{"/usr/local/bin/artex-egress-proxy"}},
+		{"Dockerfile.runner", []string{"/usr/local/bin/chloe-sentinel-runner"}},
+		{"Dockerfile.egress-proxy", []string{"/usr/local/bin/chloe-sentinel-egress-proxy"}},
 		{"Dockerfile.worker", []string{
-			"/usr/local/bin/artex-exec-wrap",
+			"/usr/local/bin/chloe-sentinel-exec-wrap",
 			"/usr/local/bin/nmap",
-			"/usr/local/bin/artex-adb-relay",
-			"/usr/local/bin/artex-adb-broker",
+			"/usr/local/bin/chloe-sentinel-adb-relay",
+			"/usr/local/bin/chloe-sentinel-adb-broker",
 			"/usr/local/bin/adb",
-			"/usr/local/bin/artex-android-surface",
+			"/usr/local/bin/chloe-sentinel-android-surface",
 			"/usr/local/bin/ffuf",
 		}},
 	}

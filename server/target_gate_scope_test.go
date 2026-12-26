@@ -10,10 +10,10 @@ import (
 	"time"
 
 	"github.com/Autumn-27/norma/llm"
-	"github.com/dqxorg/ARTEX/agent"
-	"github.com/dqxorg/ARTEX/db"
-	"github.com/dqxorg/ARTEX/guard"
-	"github.com/dqxorg/ARTEX/intercept"
+	"github.com/dqxorg/chloe-sentinel/agent"
+	"github.com/dqxorg/chloe-sentinel/db"
+	"github.com/dqxorg/chloe-sentinel/guard"
+	"github.com/dqxorg/chloe-sentinel/intercept"
 )
 
 // Target-gate wiring: every platform-owned session starts on a context that
@@ -409,7 +409,7 @@ func TestTargetGateSeamAllowsWithoutDBWrite(t *testing.T) {
 	if err := ic.SetEnabledTools([]string{"Bash"}); err != nil {
 		t.Fatal(err)
 	}
-	const sentinel = "ARTEX_TARGET_SEAM_PROBE"
+	const sentinel = "CHLOE_SENTINEL_TARGET_SEAM_PROBE"
 	rule, err := f.m.pg.CreateInterceptRule("target seam probe", "tool_input", "string", sentinel, "deny", "", 1000000, true, false, 0, "deny")
 	if err != nil {
 		t.Fatal(err)

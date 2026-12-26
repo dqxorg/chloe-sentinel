@@ -19,7 +19,7 @@ import (
 
 	"github.com/Autumn-27/norma/llm"
 	"github.com/Autumn-27/norma/transcript"
-	"github.com/dqxorg/ARTEX/llmpolicy"
+	"github.com/dqxorg/chloe-sentinel/llmpolicy"
 	"github.com/google/uuid"
 )
 
@@ -91,7 +91,7 @@ func (t *affinityTransport) rotate(key, previous string) string {
 		}
 		delete(t.routes, oldest)
 	}
-	id := "artex-" + uuid.NewString()
+	id := "chloe-sentinel-" + uuid.NewString()
 	t.routes[key] = routeBinding{id, time.Now().Add(affinityIdleTTL)}
 	return id
 }

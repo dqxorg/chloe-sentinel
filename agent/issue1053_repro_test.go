@@ -6,7 +6,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/dqxorg/ARTEX/db"
+	"github.com/dqxorg/chloe-sentinel/db"
 )
 
 // Issue #1053. These tests drive the real record_fact and prove_goal handlers

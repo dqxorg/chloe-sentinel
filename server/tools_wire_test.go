@@ -7,8 +7,8 @@ import (
 	"testing"
 
 	actool "github.com/Autumn-27/norma/tool"
-	"github.com/dqxorg/ARTEX/agent"
-	"github.com/dqxorg/ARTEX/db"
+	"github.com/dqxorg/chloe-sentinel/agent"
+	"github.com/dqxorg/chloe-sentinel/db"
 )
 
 func names(tools []actool.CoreTool) map[string]actool.CoreTool {
@@ -128,7 +128,7 @@ func TestWireToolsKeepsUnconfiguredGhidraToolsOut(t *testing.T) {
 		url  string
 		want int
 	}{{"", 0}, {"http://127.0.0.1:9090", 12}} {
-		t.Setenv("ARTEX_GHIDRA_URL", tc.url)
+		t.Setenv("CHLOE_SENTINEL_GHIDRA_URL", tc.url)
 		ts := agent.NewToolSet(nil, "")
 		wireTools(pg, domainRegistryFromTools(ts.AllDomainTools()))
 		n := 0

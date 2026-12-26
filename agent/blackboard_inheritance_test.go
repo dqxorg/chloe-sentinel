@@ -9,7 +9,7 @@ import (
 	"time"
 
 	actool "github.com/Autumn-27/norma/tool"
-	"github.com/dqxorg/ARTEX/db"
+	"github.com/dqxorg/chloe-sentinel/db"
 )
 
 func callReadJSON(t *testing.T, tool actool.CoreTool, input string) any {

@@ -15,8 +15,8 @@ import (
 	"testing"
 	"time"
 
-	"github.com/dqxorg/ARTEX/egress"
-	"github.com/dqxorg/ARTEX/internal/testnet"
+	"github.com/dqxorg/chloe-sentinel/egress"
+	"github.com/dqxorg/chloe-sentinel/internal/testnet"
 	mproxy "github.com/lqqyt2423/go-mitmproxy/proxy"
 )
 
@@ -270,7 +270,7 @@ func TestSinkStripsAndMarks(t *testing.T) {
 	}
 	conn := &mproxy.ClientConn{}
 	conn.Id[0] = 1
-	f = flow(http.MethodConnect, "Basic YXJ0ZXgtcGFjZTphcnRleC1wYWNl", conn) // artex-pace:artex-pace
+	f = flow(http.MethodConnect, "Basic YXJ0ZXgtcGFjZTphcnRleC1wYWNl", conn) // chloe-sentinel-pace:chloe-sentinel-pace
 	s.Requestheaders(f)
 	if f.Request.Header.Get("Proxy-Authorization") != "" || markedCount(s) != 1 {
 		t.Fatalf("marker on CONNECT: header %q, marks %d", f.Request.Header.Get("Proxy-Authorization"), markedCount(s))

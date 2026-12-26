@@ -15,7 +15,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/dqxorg/ARTEX/sandbox"
+	"github.com/dqxorg/chloe-sentinel/sandbox"
 )
 
 // Through the recording proxy the sandbox dialer only opens the proxy, and

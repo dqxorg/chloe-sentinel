@@ -11,8 +11,8 @@ import (
 	"strings"
 
 	actool "github.com/Autumn-27/norma/tool"
-	"github.com/dqxorg/ARTEX/db"
-	"github.com/dqxorg/ARTEX/enrich"
+	"github.com/dqxorg/chloe-sentinel/db"
+	"github.com/dqxorg/chloe-sentinel/enrich"
 )
 
 // assetInterceptCandidates extracts the domain/IP/URL candidate strings of an
@@ -800,7 +800,7 @@ func (t *ToolSet) WorkerTools() []actool.CoreTool {
 		// Task credentials (#3): reuse user-declared test accounts, record
 		// self-registered ones so they are not forgotten.
 		t.saveTaskCredential(), t.listTaskCredentials(),
-		// Ghidra static analysis (optional sidecar; ARTEX_GHIDRA_URL). The tools
+		// Ghidra static analysis (optional sidecar; CHLOE_SENTINEL_GHIDRA_URL). The tools
 		// report "not configured" instead of failing when the service is absent.
 		t.ghidraStatus(), t.ghidraAnalyze(), t.ghidraJob(), t.ghidraFunctions(),
 		t.ghidraDecompile(), t.ghidraStrings(), t.ghidraAttackSurface(),

@@ -7,8 +7,8 @@ import (
 	"testing"
 	"time"
 
-	"github.com/dqxorg/ARTEX/enrich"
-	"github.com/dqxorg/ARTEX/intercept"
+	"github.com/dqxorg/chloe-sentinel/enrich"
+	"github.com/dqxorg/chloe-sentinel/intercept"
 )
 
 // F13: the HTTP probe of the enrich engine connects through the pinned dialer.

@@ -13,10 +13,10 @@ import (
 	"time"
 
 	actool "github.com/Autumn-27/norma/tool"
-	"github.com/dqxorg/ARTEX/db"
-	"github.com/dqxorg/ARTEX/intercept"
-	"github.com/dqxorg/ARTEX/landlock"
-	"github.com/dqxorg/ARTEX/sandbox"
+	"github.com/dqxorg/chloe-sentinel/db"
+	"github.com/dqxorg/chloe-sentinel/intercept"
+	"github.com/dqxorg/chloe-sentinel/landlock"
+	"github.com/dqxorg/chloe-sentinel/sandbox"
 )
 
 // pathScopeStore persists a task's filesystem grant requests and approvals.
@@ -162,7 +162,7 @@ func declarePathAccess(ctx context.Context, taskID int64, store pathScopeStore, 
 		return actool.Errorf("PATH_INVALID_INPUT: " + err.Error()), nil
 	}
 	if !SandboxRequired() {
-		return actool.Errorf("PATH_POLICY_UNAVAILABLE: path_access requires the worker sandbox (ARTEX_SANDBOX=required)"), nil
+		return actool.Errorf("PATH_POLICY_UNAVAILABLE: path_access requires the worker sandbox (CHLOE_SENTINEL_SANDBOX=required)"), nil
 	}
 	info, err := CurrentSandboxRunInfo(ctx)
 	if err != nil || taskID <= 0 || info.TaskID != fmt.Sprint(taskID) {

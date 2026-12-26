@@ -9,7 +9,7 @@ import (
 	"strings"
 	"testing"
 
-	pgdb "github.com/dqxorg/ARTEX/db"
+	pgdb "github.com/dqxorg/chloe-sentinel/db"
 )
 
 var errReportReadUnavailable = errors.New("report read unavailable")

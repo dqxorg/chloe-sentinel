@@ -10,8 +10,8 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/dqxorg/ARTEX/agent"
-	"github.com/dqxorg/ARTEX/intercept"
+	"github.com/dqxorg/chloe-sentinel/agent"
+	"github.com/dqxorg/chloe-sentinel/intercept"
 )
 
 // A worker's image_path is read from its run directory tasks/<id>/i<N>; the copy is

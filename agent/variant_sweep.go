@@ -10,7 +10,7 @@ import (
 	"strings"
 	"sync"
 
-	"github.com/dqxorg/ARTEX/db"
+	"github.com/dqxorg/chloe-sentinel/db"
 )
 
 // A flaw rarely has a single copy: the same helper, filter or missing check is

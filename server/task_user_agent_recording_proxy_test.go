@@ -11,9 +11,9 @@ import (
 	"testing"
 	"time"
 
-	"github.com/dqxorg/ARTEX/db"
-	"github.com/dqxorg/ARTEX/egress"
-	"github.com/dqxorg/ARTEX/traffic"
+	"github.com/dqxorg/chloe-sentinel/db"
+	"github.com/dqxorg/chloe-sentinel/egress"
+	"github.com/dqxorg/chloe-sentinel/traffic"
 )
 
 func recordingProxyTestAddr(t *testing.T) string {

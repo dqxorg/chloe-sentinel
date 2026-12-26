@@ -13,7 +13,7 @@ import (
 
 	"github.com/Autumn-27/norma/harness"
 	"github.com/Autumn-27/norma/llm"
-	"github.com/dqxorg/ARTEX/llmpool"
+	"github.com/dqxorg/chloe-sentinel/llmpool"
 )
 
 type fakeProvider struct {

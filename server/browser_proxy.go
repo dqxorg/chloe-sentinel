@@ -10,11 +10,11 @@ import (
 	"strconv"
 	"strings"
 
-	"github.com/dqxorg/ARTEX/agent"
-	"github.com/dqxorg/ARTEX/intercept"
-	"github.com/dqxorg/ARTEX/internal/managementnet"
-	"github.com/dqxorg/ARTEX/sandbox"
-	"github.com/dqxorg/ARTEX/traffic"
+	"github.com/dqxorg/chloe-sentinel/agent"
+	"github.com/dqxorg/chloe-sentinel/intercept"
+	"github.com/dqxorg/chloe-sentinel/internal/managementnet"
+	"github.com/dqxorg/chloe-sentinel/sandbox"
+	"github.com/dqxorg/chloe-sentinel/traffic"
 )
 
 // browserLookupNetIP resolves one browser target host to its addresses. It is a
@@ -131,7 +131,7 @@ func (m *Manager) browserRetestDialContext(ctx context.Context, convID int64, ta
 
 // browserTaskPinDial is the upstream policy decision for every target a
 // task's (or finding retest's) browser opens through the recording proxy. It
-// applies the task's sandbox egress policy when ARTEX_SANDBOX=required and the
+// applies the task's sandbox egress policy when CHLOE_SENTINEL_SANDBOX=required and the
 // task/conversation TargetGate for every browser hop, and refuses
 // localhost/platform/LLM hosts outright so a rendered SPA request, XHR or
 // WebSocket handshake cannot reach panel-local services or an LLM gateway.
@@ -397,7 +397,7 @@ func browserGatewayHosts(m *Manager) ([]string, error) {
 			add(p.BaseURL)
 		}
 	}
-	for _, env := range []string{"ARTEX_LLM_BASE_URL", "LLM_BASE_URL"} {
+	for _, env := range []string{"CHLOE_SENTINEL_LLM_BASE_URL", "LLM_BASE_URL"} {
 		add(os.Getenv(env))
 	}
 	return hosts, nil

@@ -5,7 +5,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/dqxorg/ARTEX/db"
+	"github.com/dqxorg/chloe-sentinel/db"
 )
 
 // add_intent wakes the workers once, after the whole batch is linked: a worker reads

@@ -4,7 +4,7 @@ import (
 	"context"
 	"sync"
 
-	"github.com/dqxorg/ARTEX/llmrec"
+	"github.com/dqxorg/chloe-sentinel/llmrec"
 )
 
 // IsRefusalStop reports whether a provider stop reason means the provider's

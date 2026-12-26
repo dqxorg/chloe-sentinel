@@ -6,7 +6,7 @@ import (
 	"slices"
 	"strings"
 
-	"github.com/dqxorg/ARTEX/db"
+	"github.com/dqxorg/chloe-sentinel/db"
 )
 
 // What one agent hands to the next has to say whether it is proven. A hypothesis

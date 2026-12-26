@@ -3,7 +3,7 @@ package server
 import (
 	"testing"
 
-	"github.com/dqxorg/ARTEX/intercept"
+	"github.com/dqxorg/chloe-sentinel/intercept"
 )
 
 func TestValidateArgvRuleReq(t *testing.T) {

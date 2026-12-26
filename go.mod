@@ -1,4 +1,4 @@
-module github.com/dqxorg/ARTEX
+module github.com/dqxorg/chloe-sentinel
 
 go 1.26.11
 

@@ -12,7 +12,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/dqxorg/ARTEX/db"
+	"github.com/dqxorg/chloe-sentinel/db"
 )
 
 // fakeSchedStore is an in-memory stand-in for the scheduler's tables: zero

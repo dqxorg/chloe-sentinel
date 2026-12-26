@@ -3,8 +3,8 @@ package server
 import (
 	"strings"
 
-	"github.com/dqxorg/ARTEX/agent"
-	"github.com/dqxorg/ARTEX/db"
+	"github.com/dqxorg/chloe-sentinel/agent"
+	"github.com/dqxorg/chloe-sentinel/db"
 )
 
 func sameLLMCredentialRoute(cfg agent.Config, provider, baseURL, proxy string) bool {

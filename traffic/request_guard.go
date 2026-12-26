@@ -9,7 +9,7 @@ import (
 	"strconv"
 	"strings"
 
-	"github.com/dqxorg/ARTEX/internal/proxyguard"
+	"github.com/dqxorg/chloe-sentinel/internal/proxyguard"
 	mproxy "github.com/lqqyt2423/go-mitmproxy/proxy"
 )
 
@@ -40,7 +40,7 @@ func (g *requestGuard) Requestheaders(f *mproxy.Flow) {
 }
 
 func refusal(status int, why string) *mproxy.Response {
-	body := "[ARTEX-PROXY: " + why + "]"
+	body := "[CHLOE-SENTINEL-PROXY: " + why + "]"
 	return &mproxy.Response{
 		StatusCode: status,
 		Header: http.Header{

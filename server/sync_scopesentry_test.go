@@ -6,7 +6,7 @@ import (
 	"testing"
 
 	"github.com/Autumn-27/norma/skill"
-	"github.com/dqxorg/ARTEX/db"
+	"github.com/dqxorg/chloe-sentinel/db"
 )
 
 func TestSelectMCPByName(t *testing.T) {

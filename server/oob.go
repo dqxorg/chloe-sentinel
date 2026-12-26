@@ -8,8 +8,8 @@ import (
 	"strconv"
 
 	actool "github.com/Autumn-27/norma/tool"
-	"github.com/dqxorg/ARTEX/agent"
-	"github.com/dqxorg/ARTEX/oob"
+	"github.com/dqxorg/chloe-sentinel/agent"
+	"github.com/dqxorg/chloe-sentinel/oob"
 )
 
 type oobLink struct {
@@ -18,8 +18,8 @@ type oobLink struct {
 }
 
 // initOOB starts the opt-in task-scoped OOB listener. It is a no-op unless
-// ARTEX_OOB_HTTP_ADDR and ARTEX_OOB_PUBLIC_BASE_URL are both configured (and
-// ARTEX_OOB_MODE is not off), so no port is opened by default. Configuration
+// CHLOE_SENTINEL_OOB_HTTP_ADDR and CHLOE_SENTINEL_OOB_PUBLIC_BASE_URL are both configured (and
+// CHLOE_SENTINEL_OOB_MODE is not off), so no port is opened by default. Configuration
 // errors disable the feature without blocking the server.
 func (m *Manager) initOOB() {
 	if m == nil {

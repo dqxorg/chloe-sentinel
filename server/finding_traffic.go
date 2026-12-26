@@ -16,10 +16,10 @@ import (
 	"unicode/utf8"
 
 	actool "github.com/Autumn-27/norma/tool"
-	"github.com/dqxorg/ARTEX/agent"
-	"github.com/dqxorg/ARTEX/db"
-	"github.com/dqxorg/ARTEX/evidence"
-	"github.com/dqxorg/ARTEX/server/perm"
+	"github.com/dqxorg/chloe-sentinel/agent"
+	"github.com/dqxorg/chloe-sentinel/db"
+	"github.com/dqxorg/chloe-sentinel/evidence"
+	"github.com/dqxorg/chloe-sentinel/server/perm"
 )
 
 func (s *Server) evidenceStore() *evidence.Store {

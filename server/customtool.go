@@ -26,14 +26,14 @@ import (
 
 	"github.com/Autumn-27/norma/permission"
 	actool "github.com/Autumn-27/norma/tool"
-	"github.com/dqxorg/ARTEX/agent"
-	"github.com/dqxorg/ARTEX/config"
-	"github.com/dqxorg/ARTEX/db"
-	"github.com/dqxorg/ARTEX/egress"
-	"github.com/dqxorg/ARTEX/guard"
-	"github.com/dqxorg/ARTEX/intercept"
-	"github.com/dqxorg/ARTEX/notify"
-	"github.com/dqxorg/ARTEX/sandbox"
+	"github.com/dqxorg/chloe-sentinel/agent"
+	"github.com/dqxorg/chloe-sentinel/config"
+	"github.com/dqxorg/chloe-sentinel/db"
+	"github.com/dqxorg/chloe-sentinel/egress"
+	"github.com/dqxorg/chloe-sentinel/guard"
+	"github.com/dqxorg/chloe-sentinel/intercept"
+	"github.com/dqxorg/chloe-sentinel/notify"
+	"github.com/dqxorg/chloe-sentinel/sandbox"
 )
 
 // This file implements the custom tool executor (docs/custom-tool-design.md). tools rows
@@ -634,7 +634,7 @@ func (s *Server) runCommandTool(ctx context.Context, key string, execRaw json.Ra
 		}
 		sresp, serr := agent.ExecInSandbox(ctx, []string{"bash", "-c", cmd}, workDir, spec.TimeoutMs, env)
 		if serr != nil {
-			res = actool.Errorf(fmt.Sprintf("sandbox command tool failed (ARTEX_SANDBOX=required, no local fallback): %v", serr))
+			res = actool.Errorf(fmt.Sprintf("sandbox command tool failed (CHLOE_SENTINEL_SANDBOX=required, no local fallback): %v", serr))
 		} else {
 			out := agent.FormatSandboxOutput(sresp.Stdout, sresp.Stderr)
 			if sresp.ExitCode != 0 || sresp.TimedOut {
@@ -702,7 +702,7 @@ func (s *Server) runScriptTool(ctx context.Context, key string, execRaw json.Raw
 		// to block symlink escape) so large scripts/params never hit argv E2BIG.
 		sresp, serr := execScriptInSandbox(ctx, key, spec.Code, rawParams, workDir, spec.TimeoutMs, sessionEnv)
 		if serr != nil {
-			err = fmt.Errorf("sandbox script tool failed (ARTEX_SANDBOX=required, no local fallback): %w", serr)
+			err = fmt.Errorf("sandbox script tool failed (CHLOE_SENTINEL_SANDBOX=required, no local fallback): %w", serr)
 		} else {
 			body = formatSandboxScriptOutput(sresp)
 			if sresp.ExitCode != 0 || sresp.TimedOut {
@@ -820,7 +820,7 @@ func (s *Server) runHTTPTool(ctx context.Context, key string, execRaw json.RawMe
 	// the tool's own proxy with a check or a pinned dialer that was skipped
 	// because another read saw the recording or global proxy.
 	toolProxy := s.chooseHTTPToolProxy(spec)
-	// ARTEX_SANDBOX=required: the request leaves from the panel process, not from
+	// CHLOE_SENTINEL_SANDBOX=required: the request leaves from the panel process, not from
 	// the task's worker container and its egress proxy. The task's egress policy,
 	// the one WebFetch enforces, applies here to the URL, to every redirect hop
 	// and to every connection (see sandboxHTTPTransport); a refusal is final,
@@ -864,7 +864,7 @@ func (s *Server) runHTTPTool(ctx context.Context, key string, execRaw json.RawMe
 	// mode too: the sandbox scope says where the panel may connect, not which
 	// targets the operator approved.
 	if proxy := toolProxy.own; proxy != "" {
-		// The proxy is a direct hop: ARTEX dials it itself, so its pin binds
+		// The proxy is a direct hop: Chloe Sentinel dials it itself, so its pin binds
 		// the addresses the approval resolved, not the name alone.
 		if res := intercept.GateRenderedURL(intercept.WithDirectHop(ctx), key, gateProxyURL(proxy)); res.Code != "" {
 			return actool.Errorf(guard.TargetBlockMessage(res)), nil
@@ -1461,8 +1461,8 @@ func execScriptInSandbox(ctx context.Context, key, code string, rawParams []byte
 	var nonce [8]byte
 	_, _ = rand.Read(nonce[:])
 	tag := hex.EncodeToString(nonce[:])
-	scriptName := ".artex-tool-" + tag + ".py"
-	paramsName := ".artex-tool-" + tag + ".json"
+	scriptName := ".chloe-sentinel-tool-" + tag + ".py"
+	paramsName := ".chloe-sentinel-tool-" + tag + ".json"
 
 	writeFile := func(name string, data []byte) error {
 		f, err := root.OpenFile(name, os.O_CREATE|os.O_EXCL|os.O_WRONLY, 0o644)

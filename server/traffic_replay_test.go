@@ -13,9 +13,9 @@ import (
 	"testing"
 	"time"
 
-	"github.com/dqxorg/ARTEX/internal/testnet"
-	"github.com/dqxorg/ARTEX/traffic"
-	"github.com/dqxorg/ARTEX/traffic/rewrite"
+	"github.com/dqxorg/chloe-sentinel/internal/testnet"
+	"github.com/dqxorg/chloe-sentinel/traffic"
+	"github.com/dqxorg/chloe-sentinel/traffic/rewrite"
 )
 
 // replayServer wires a Server like ingestServer. With traffic off,

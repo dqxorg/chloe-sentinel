@@ -9,7 +9,7 @@ import (
 	"strings"
 	"time"
 
-	"github.com/dqxorg/ARTEX/db"
+	"github.com/dqxorg/chloe-sentinel/db"
 )
 
 // Input bundles what the report needs.

@@ -12,9 +12,9 @@ import (
 	"unicode"
 	"unicode/utf8"
 
-	"github.com/dqxorg/ARTEX/cvss"
-	"github.com/dqxorg/ARTEX/db"
-	"github.com/dqxorg/ARTEX/knowledge"
+	"github.com/dqxorg/chloe-sentinel/cvss"
+	"github.com/dqxorg/chloe-sentinel/db"
+	"github.com/dqxorg/chloe-sentinel/knowledge"
 	"golang.org/x/text/unicode/norm"
 )
 

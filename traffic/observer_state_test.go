@@ -18,8 +18,8 @@ import (
 	"testing"
 	"time"
 
-	"github.com/dqxorg/ARTEX/oob"
-	"github.com/dqxorg/ARTEX/traffic/rewrite"
+	"github.com/dqxorg/chloe-sentinel/oob"
+	"github.com/dqxorg/chloe-sentinel/traffic/rewrite"
 )
 
 // parseLog notes the rows of each body query of the planner states. Before the query

@@ -8,12 +8,12 @@ import (
 	"time"
 
 	"github.com/Autumn-27/norma/llm"
-	"github.com/dqxorg/ARTEX/agent"
-	"github.com/dqxorg/ARTEX/db"
-	"github.com/dqxorg/ARTEX/llmrec"
+	"github.com/dqxorg/chloe-sentinel/agent"
+	"github.com/dqxorg/chloe-sentinel/db"
+	"github.com/dqxorg/chloe-sentinel/llmrec"
 )
 
-// Hierarchical run budgets (agent/budget.go), off unless an ARTEX_*_BUDGET_* env
+// Hierarchical run budgets (agent/budget.go), off unless an CHLOE_SENTINEL_*_BUDGET_* env
 // var is set. Every helper here is a no-op when budgetFor returns nil.
 
 const profilePricingCacheTTL = 30 * time.Second

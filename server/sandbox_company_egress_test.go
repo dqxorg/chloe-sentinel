@@ -7,7 +7,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/dqxorg/ARTEX/db"
+	"github.com/dqxorg/chloe-sentinel/db"
 )
 
 func scopeHas(list []string, want string) bool {
@@ -26,9 +26,9 @@ func scopeHas(list []string, want string) bool {
 // operator decision. The grant is now frozen at approval; later inventory
 // changes need a new operator decision.
 func TestSandboxCompanyEgressFrozenAtApproval(t *testing.T) {
-	dsn := strings.TrimSpace(os.Getenv("ARTEX_PG_DSN"))
+	dsn := strings.TrimSpace(os.Getenv("CHLOE_SENTINEL_PG_DSN"))
 	if dsn == "" {
-		t.Skip("ARTEX_PG_DSN not set")
+		t.Skip("CHLOE_SENTINEL_PG_DSN not set")
 	}
 	pg, err := db.Open(dsn)
 	if err != nil {

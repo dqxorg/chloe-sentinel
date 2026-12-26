@@ -16,16 +16,16 @@ import (
 	"sync/atomic"
 	"testing"
 
-	"github.com/dqxorg/ARTEX/archivestore"
-	pgdb "github.com/dqxorg/ARTEX/db"
-	"github.com/dqxorg/ARTEX/sandbox"
+	"github.com/dqxorg/chloe-sentinel/archivestore"
+	pgdb "github.com/dqxorg/chloe-sentinel/db"
+	"github.com/dqxorg/chloe-sentinel/sandbox"
 )
 
 func TestRemoteArchiveLifecycle(t *testing.T) {
-	if os.Getenv("ARTEX_PG_DSN") == "" {
+	if os.Getenv("CHLOE_SENTINEL_PG_DSN") == "" {
 		t.Skip("requires isolated PostgreSQL")
 	}
-	t.Setenv("ARTEX_ARCHIVE_STORAGE", "local")
+	t.Setenv("CHLOE_SENTINEL_ARCHIVE_STORAGE", "local")
 	m, err := NewManager(t.TempDir(), "")
 	if err != nil {
 		t.Fatal(err)
@@ -264,7 +264,7 @@ func TestRemoteArchiveLifecycle(t *testing.T) {
 // Once PostgreSQL has committed an archive location and checksum, a subsequent
 // queued operation must not make startup recovery resurrect the old workspace.
 func TestTaskArchiveStageRecoveryAfterCommit(t *testing.T) {
-	if os.Getenv("ARTEX_PG_DSN") == "" {
+	if os.Getenv("CHLOE_SENTINEL_PG_DSN") == "" {
 		t.Skip("requires isolated PostgreSQL")
 	}
 	m, err := NewManager(t.TempDir(), "")
@@ -355,7 +355,7 @@ func TestTaskArchiveStageRecoveryAfterCommit(t *testing.T) {
 // Failed remote cleanup can survive switching to local storage and retrying the
 // same archive ID. Its journal must never remove the newly committed local copy.
 func TestRemoteArchiveJournalPreservesLocalRetry(t *testing.T) {
-	if os.Getenv("ARTEX_PG_DSN") == "" {
+	if os.Getenv("CHLOE_SENTINEL_PG_DSN") == "" {
 		t.Skip("requires isolated PostgreSQL")
 	}
 	m, err := NewManager(t.TempDir(), "")

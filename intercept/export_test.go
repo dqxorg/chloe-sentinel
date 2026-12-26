@@ -4,7 +4,7 @@ import (
 	"context"
 	"testing"
 
-	"github.com/dqxorg/ARTEX/db"
+	"github.com/dqxorg/chloe-sentinel/db"
 )
 
 // DialGate exposes the pinned-dial fixture of target_dial_test.go to the tests

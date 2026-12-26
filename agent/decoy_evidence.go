@@ -7,7 +7,7 @@ import (
 	"slices"
 	"strings"
 
-	"github.com/dqxorg/ARTEX/db"
+	"github.com/dqxorg/chloe-sentinel/db"
 )
 
 // DecoyTrafficReader is implemented by a FindingRecorder that can tell which

@@ -10,10 +10,10 @@ import (
 	"testing"
 
 	actool "github.com/Autumn-27/norma/tool"
-	"github.com/dqxorg/ARTEX/sandbox"
+	"github.com/dqxorg/chloe-sentinel/sandbox"
 )
 
-// TestSandboxWebFetchBlocksNonScopeIP verifies that in ARTEX_SANDBOX=required
+// TestSandboxWebFetchBlocksNonScopeIP verifies that in CHLOE_SENTINEL_SANDBOX=required
 // mode WebFetch blocks requests to non-scope IPs (IMDS, arbitrary public IP,
 // and un-scoped loopback servers) while allowing explicitly scoped targets.
 func TestSandboxWebFetchBlocksNonScopeIP(t *testing.T) {

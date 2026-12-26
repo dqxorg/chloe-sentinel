@@ -4,7 +4,7 @@ import (
 	"context"
 	"strings"
 
-	"github.com/dqxorg/ARTEX/db"
+	"github.com/dqxorg/chloe-sentinel/db"
 )
 
 // RunInfo identifies WHICH run a tool call belongs to. Tool assembly only receives

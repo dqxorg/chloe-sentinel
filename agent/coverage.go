@@ -3,7 +3,7 @@ package agent
 import (
 	"log/slog"
 
-	"github.com/dqxorg/ARTEX/db"
+	"github.com/dqxorg/chloe-sentinel/db"
 )
 
 // coverageOn reports whether asset-coverage tools stay available for this task.

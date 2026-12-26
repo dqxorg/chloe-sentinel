@@ -8,8 +8,8 @@ import (
 	"net/http/httptest"
 	"testing"
 
-	"github.com/dqxorg/ARTEX/db"
-	"github.com/dqxorg/ARTEX/traffic"
+	"github.com/dqxorg/chloe-sentinel/db"
+	"github.com/dqxorg/chloe-sentinel/traffic"
 )
 
 func TestTamperHooksAPIValidationKillSwitchCRUDVersionsRollbackDryRun(t *testing.T) {
@@ -104,7 +104,7 @@ func OnRequest(req *Request) error {
 		t.Fatalf("toggle HTTP %d: %v", code, toggled)
 	}
 	if m.traffic.TamperHooks() != nil {
-		t.Fatal("expected nil TamperHooks on proxy when ARTEX_TAMPER_HOOKS_ENABLED is off")
+		t.Fatal("expected nil TamperHooks on proxy when CHLOE_SENTINEL_TAMPER_HOOKS_ENABLED is off")
 	}
 
 	// 4. Enable kill switch and reload: snapshot now holds 1 request hook.

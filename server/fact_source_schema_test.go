@@ -7,7 +7,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/dqxorg/ARTEX/agent"
+	"github.com/dqxorg/chloe-sentinel/agent"
 )
 
 // PG: on an existing database whose stored record_fact row predates the source

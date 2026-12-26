@@ -10,7 +10,7 @@ import (
 	"strings"
 	"time"
 
-	"github.com/dqxorg/ARTEX/egress"
+	"github.com/dqxorg/chloe-sentinel/egress"
 )
 
 // A host can ban this client for minutes or hours. egress.Backoff paces the

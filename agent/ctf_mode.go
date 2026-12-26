@@ -4,7 +4,7 @@ import (
 	"context"
 
 	actool "github.com/Autumn-27/norma/tool"
-	"github.com/dqxorg/ARTEX/db"
+	"github.com/dqxorg/chloe-sentinel/db"
 )
 
 // ctfUnboundFindingNote replaces the note that announces the reporter agent.

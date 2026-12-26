@@ -12,7 +12,7 @@ import (
 	"sync"
 	"time"
 
-	"github.com/dqxorg/ARTEX/db"
+	"github.com/dqxorg/chloe-sentinel/db"
 )
 
 // LogLine is one captured backend log entry exposed by the /api/logs endpoints.

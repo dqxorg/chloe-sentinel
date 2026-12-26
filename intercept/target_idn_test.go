@@ -3,7 +3,7 @@ package intercept
 import (
 	"testing"
 
-	"github.com/dqxorg/ARTEX/db"
+	"github.com/dqxorg/chloe-sentinel/db"
 )
 
 // The target side (NormalizeTarget) and the rule side

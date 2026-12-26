@@ -9,8 +9,8 @@ import (
 	"time"
 
 	"github.com/Autumn-27/norma/llm"
-	"github.com/dqxorg/ARTEX/agent"
-	"github.com/dqxorg/ARTEX/db"
+	"github.com/dqxorg/chloe-sentinel/agent"
+	"github.com/dqxorg/chloe-sentinel/db"
 )
 
 // parkAtPersistedCheckpoint parks the first mirror that reaches the given
@@ -43,7 +43,7 @@ func waitCheckpoint(t *testing.T, entered <-chan struct{}, what string) {
 // emergency stop from #2035, must not keep getting planning rounds from a
 // process whose in-memory lifecycle and engine pause barrier never saw the
 // change. The planner gate has to consult the persisted task state, not only
-// the in-memory copies. Needs PostgreSQL (ARTEX_PG_DSN); skipped without it.
+// the in-memory copies. Needs PostgreSQL (CHLOE_SENTINEL_PG_DSN); skipped without it.
 func TestPlannerRespectsPersistedTaskState(t *testing.T) {
 	for _, tc := range []struct {
 		name   string

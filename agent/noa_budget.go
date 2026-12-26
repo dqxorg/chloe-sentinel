@@ -7,7 +7,7 @@ import (
 	"iter"
 
 	"github.com/Autumn-27/norma/llm"
-	"github.com/dqxorg/ARTEX/sidequestion"
+	"github.com/dqxorg/chloe-sentinel/sidequestion"
 )
 
 // noaRequestOverhead covers request framing the input estimate does not count.

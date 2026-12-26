@@ -6,7 +6,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/dqxorg/ARTEX/agent"
+	"github.com/dqxorg/chloe-sentinel/agent"
 )
 
 // PG: on an existing database whose add_task_scope row still holds the old

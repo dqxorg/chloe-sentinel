@@ -10,8 +10,8 @@ import (
 	"testing"
 	"time"
 
-	"github.com/dqxorg/ARTEX/agent"
-	"github.com/dqxorg/ARTEX/db"
+	"github.com/dqxorg/chloe-sentinel/agent"
+	"github.com/dqxorg/chloe-sentinel/db"
 )
 
 // TestRunIntentFailLoopEmitsAskOperatorActivityAndPausesWithHandoffCause
@@ -39,7 +39,7 @@ func TestRunIntentFailLoopEmitsAskOperatorActivityAndPausesWithHandoffCause(t *t
 		case 1, 2, 3:
 			tcID = "f" + string(rune('0'+cur))
 			tcName = "Bash"
-			tcArgs = `{"command":"ls /artex-failloop-nope"}`
+			tcArgs = `{"command":"ls /chloe-sentinel-failloop-nope"}`
 		default:
 			// Never reached once the failure loop pauses the intent; kept so a
 			// regression that lets the run continue still terminates cleanly.

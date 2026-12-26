@@ -8,7 +8,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/dqxorg/ARTEX/intercept"
+	"github.com/dqxorg/chloe-sentinel/intercept"
 )
 
 func TestLeaseStatusAndWaitForLeaseTableDriven(t *testing.T) {

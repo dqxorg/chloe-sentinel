@@ -9,8 +9,8 @@ import (
 
 	actool "github.com/Autumn-27/norma/tool"
 
-	"github.com/dqxorg/ARTEX/agent"
-	"github.com/dqxorg/ARTEX/db"
+	"github.com/dqxorg/chloe-sentinel/agent"
+	"github.com/dqxorg/chloe-sentinel/db"
 )
 
 type recordingToolUsage struct {
@@ -132,7 +132,7 @@ func TestDiagnoseBashToolMissingExecutables(t *testing.T) {
 			if got.IsError != tt.wantError {
 				t.Fatalf("IsError = %v, want %v; result: %s", got.IsError, tt.wantError, got.Flatten())
 			}
-			hasMarker := strings.Contains(got.Flatten(), "[ARTEX diagnostic: missing_executable]")
+			hasMarker := strings.Contains(got.Flatten(), "[Chloe Sentinel diagnostic: missing_executable]")
 			if hasMarker != tt.wantMarker {
 				t.Fatalf("diagnostic marker present = %v, want %v; result: %s", hasMarker, tt.wantMarker, got.Flatten())
 			}

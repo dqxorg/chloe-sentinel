@@ -14,9 +14,9 @@ import (
 	"sync/atomic"
 
 	"github.com/Autumn-27/norma/llm"
-	"github.com/dqxorg/ARTEX/agent"
-	"github.com/dqxorg/ARTEX/db"
-	"github.com/dqxorg/ARTEX/intercept"
+	"github.com/dqxorg/chloe-sentinel/agent"
+	"github.com/dqxorg/chloe-sentinel/db"
+	"github.com/dqxorg/chloe-sentinel/intercept"
 )
 
 // Stall escalation: when the last finished intents on a host gave no verified fact or
@@ -26,8 +26,8 @@ import (
 // move, and nothing is stored, so the first intent that brings a result also brings the
 // normal profile back.
 const (
-	EscalationLLMProfileEnv  = "ARTEX_ESCALATION_LLM_PROFILE"  // profile id, else exact name; empty or 0 = off
-	EscalationAfterStallsEnv = "ARTEX_ESCALATION_AFTER_STALLS" // 1 to 20
+	EscalationLLMProfileEnv  = "CHLOE_SENTINEL_ESCALATION_LLM_PROFILE"  // profile id, else exact name; empty or 0 = off
+	EscalationAfterStallsEnv = "CHLOE_SENTINEL_ESCALATION_AFTER_STALLS" // 1 to 20
 
 	defaultEscalationAfterStalls = 2
 	maxEscalationAfterStalls     = 20

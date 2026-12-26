@@ -11,8 +11,8 @@ import (
 	"strings"
 	"unicode"
 
-	"github.com/dqxorg/ARTEX/db"
-	"github.com/dqxorg/ARTEX/sourceintel"
+	"github.com/dqxorg/chloe-sentinel/db"
+	"github.com/dqxorg/chloe-sentinel/sourceintel"
 )
 
 // What the source that the agents of a task read says about its live endpoints. A

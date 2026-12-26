@@ -12,7 +12,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/dqxorg/ARTEX/sandbox"
+	"github.com/dqxorg/chloe-sentinel/sandbox"
 )
 
 // ctxShellRunner is a SandboxRunner that hands the caller's context to fn so

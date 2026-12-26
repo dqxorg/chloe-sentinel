@@ -7,8 +7,8 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/dqxorg/ARTEX/intercept"
-	"github.com/dqxorg/ARTEX/sandbox"
+	"github.com/dqxorg/chloe-sentinel/intercept"
+	"github.com/dqxorg/chloe-sentinel/sandbox"
 )
 
 func TestSandboxRedirectCheck(t *testing.T) {

@@ -12,7 +12,7 @@ import (
 	"strings"
 	"testing"
 
-	pgdb "github.com/dqxorg/ARTEX/db"
+	pgdb "github.com/dqxorg/chloe-sentinel/db"
 	"github.com/klauspost/compress/zstd"
 )
 

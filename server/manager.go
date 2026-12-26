@@ -21,17 +21,17 @@ import (
 	"time"
 
 	actool "github.com/Autumn-27/norma/tool"
-	"github.com/dqxorg/ARTEX/agent"
-	"github.com/dqxorg/ARTEX/config"
-	pgdb "github.com/dqxorg/ARTEX/db"
-	"github.com/dqxorg/ARTEX/egress"
-	"github.com/dqxorg/ARTEX/enrich"
-	"github.com/dqxorg/ARTEX/guard"
-	"github.com/dqxorg/ARTEX/intercept"
-	"github.com/dqxorg/ARTEX/jepa"
-	"github.com/dqxorg/ARTEX/sandbox"
-	"github.com/dqxorg/ARTEX/traffic"
-	"github.com/dqxorg/ARTEX/traffic/rewrite"
+	"github.com/dqxorg/chloe-sentinel/agent"
+	"github.com/dqxorg/chloe-sentinel/config"
+	pgdb "github.com/dqxorg/chloe-sentinel/db"
+	"github.com/dqxorg/chloe-sentinel/egress"
+	"github.com/dqxorg/chloe-sentinel/enrich"
+	"github.com/dqxorg/chloe-sentinel/guard"
+	"github.com/dqxorg/chloe-sentinel/intercept"
+	"github.com/dqxorg/chloe-sentinel/jepa"
+	"github.com/dqxorg/chloe-sentinel/sandbox"
+	"github.com/dqxorg/chloe-sentinel/traffic"
+	"github.com/dqxorg/chloe-sentinel/traffic/rewrite"
 )
 
 // Task is one engagement: a description + goal + its own exploration store,
@@ -359,7 +359,7 @@ type Manager struct {
 	rewriteMu     sync.Mutex
 	rewriteSet    atomic.Pointer[rewrite.Set]
 	rewriteErrors rewrite.ErrorLog
-	// Capture-proxy constrained Go tampering hooks (P4.2), behind ARTEX_TAMPER_HOOKS_ENABLED.
+	// Capture-proxy constrained Go tampering hooks (P4.2), behind CHLOE_SENTINEL_TAMPER_HOOKS_ENABLED.
 	hookMu       sync.Mutex
 	hookSet      atomic.Pointer[traffic.HookSet]
 	hookLoadErrs map[int64]string
@@ -474,7 +474,7 @@ const (
 	// agent/chat) have context compaction taken over by noa, replacing the built-in compaction. Read once per run; toggling affects only runs started afterwards.
 	settingNoaCompaction = "noa_compaction"
 	// Target noise profile (off|quiet|balanced|aggressive). When stored it wins over
-	// ARTEX_NOISE_PROFILE, which stays the fallback; applied at startup and on PUT.
+	// CHLOE_SENTINEL_NOISE_PROFILE, which stays the fallback; applied at startup and on PUT.
 	settingNoiseProfile = "noise_profile"
 	// settingTriageProfile names an llm_profiles row that serves the decision-model
 	// (/v1/systemone) contract: the triage client for closed-list judgements such as
@@ -563,7 +563,7 @@ func NewManager(dir, proxyAddr string) (*Manager, error) {
 	if err != nil {
 		return nil, err
 	}
-	// An ARTEX_JEPA_* value that cannot be read stops the start, like any other
+	// An CHLOE_SENTINEL_JEPA_* value that cannot be read stops the start, like any other
 	// configuration error. Everything else about the world model fails open.
 	jepaCfg, err := jepa.FromEnv()
 	if err != nil {
@@ -581,8 +581,8 @@ func NewManager(dir, proxyAddr string) (*Manager, error) {
 	if err := os.MkdirAll(dir, 0o755); err != nil {
 		return nil, err
 	}
-	// cmd/artex runs this before the isolation self-test and fails the start on
-	// an error unless the operator opts out (ARTEX_ALLOW_UNISOLATED=1), as for the
+	// cmd/chloe-sentinel runs this before the isolation self-test and fails the start on
+	// an error unless the operator opts out (CHLOE_SENTINEL_ALLOW_UNISOLATED=1), as for the
 	// key directory. Here it covers every other way a Manager is built, and only
 	// logs: the start decision is made there.
 	if err := LockDownPrivateDataDirs(dir); err != nil {
@@ -690,7 +690,7 @@ func NewManager(dir, proxyAddr string) (*Manager, error) {
 			m.traffic = tr
 			pg.SetDecoyTrafficChecker(tr.SuspectedDecoys)
 			m.reloadRewriteRules() // in place before the proxy accepts a connection
-			m.reloadTamperHooks()  // opt-in behind ARTEX_TAMPER_HOOKS_ENABLED=1
+			m.reloadTamperHooks()  // opt-in behind CHLOE_SENTINEL_TAMPER_HOOKS_ENABLED=1
 			if err := m.traffic.SetUpstreamProxy(m.globalProxy); err != nil {
 				// Neither the stored value nor err (which quotes it) is logged: both
 				// can carry the proxy credentials.
@@ -1455,7 +1455,7 @@ func (m *Manager) targetGateEndpoints() []string {
 }
 
 // workerCommandGateEndpoints lists platform endpoints (such as configured ADB
-// device endpoints from ARTEX_ADB_ENDPOINTS) that only worker commands may name
+// device endpoints from CHLOE_SENTINEL_ADB_ENDPOINTS) that only worker commands may name
 // without target approval. They are read on every gated worker command check,
 // never stored in task_scope, and never applied to direct panel connections or
 // non-worker tools.

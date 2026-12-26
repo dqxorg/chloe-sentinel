@@ -6,8 +6,8 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/dqxorg/ARTEX/android"
-	"github.com/dqxorg/ARTEX/db"
+	"github.com/dqxorg/chloe-sentinel/android"
+	"github.com/dqxorg/chloe-sentinel/db"
 )
 
 func TestAndroidSurfaceCellsVectorsAndDeviceFlag(t *testing.T) {

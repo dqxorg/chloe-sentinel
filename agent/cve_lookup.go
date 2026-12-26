@@ -18,9 +18,9 @@ import (
 	"time"
 
 	actool "github.com/Autumn-27/norma/tool"
-	"github.com/dqxorg/ARTEX/egress"
-	"github.com/dqxorg/ARTEX/intercept"
-	"github.com/dqxorg/ARTEX/sandbox"
+	"github.com/dqxorg/chloe-sentinel/egress"
+	"github.com/dqxorg/chloe-sentinel/intercept"
+	"github.com/dqxorg/chloe-sentinel/sandbox"
 )
 
 const (
@@ -87,7 +87,7 @@ func (c *cveLookupClient) requestClient(ctx context.Context, proxy, caCert strin
 		return c.httpClient, func() {}, nil
 	}
 	transport := http.DefaultTransport.(*http.Transport).Clone()
-	// ARTEX's selected route is explicit in proxy. An empty setting means direct
+	// Chloe Sentinel's selected route is explicit in proxy. An empty setting means direct
 	// egress, so ambient HTTP(S)_PROXY variables cannot silently change routing.
 	transport.Proxy = nil
 	if proxy != "" {
@@ -174,7 +174,7 @@ func (c *cveLookupClient) lookupVia(ctx context.Context, rawID, proxy, caCert st
 		return "", err
 	}
 	if c == nil || c.httpClient == nil || c.baseURL == "" {
-		return "", errors.New("CVE lookup is unavailable while ARTEX is offline")
+		return "", errors.New("CVE lookup is unavailable while Chloe Sentinel is offline")
 	}
 
 	requestURL := c.baseURL + "/" + path
@@ -217,7 +217,7 @@ func (c *cveLookupClient) lookupVia(ctx context.Context, rawID, proxy, caCert st
 		return "", errors.New("CVE lookup request could not be prepared")
 	}
 	request.Header.Set("Accept", "application/json")
-	request.Header.Set("User-Agent", "ARTEX-cve-lookup")
+	request.Header.Set("User-Agent", "chloe-sentinel-cve-lookup")
 	if proxy != "" && caCert != "" && !SandboxRequired() {
 		proxy = RecordingProxyTaskURLFor(proxy, recordingProxyTaskID(ctx, nil), false)
 	}

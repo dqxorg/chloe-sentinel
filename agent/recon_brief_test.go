@@ -4,7 +4,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/dqxorg/ARTEX/traffic"
+	"github.com/dqxorg/chloe-sentinel/traffic"
 )
 
 func TestTaskBriefReconCovered(t *testing.T) {

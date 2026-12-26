@@ -9,7 +9,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/dqxorg/ARTEX/agent"
+	"github.com/dqxorg/chloe-sentinel/agent"
 )
 
 // An executor can write in a shared run directory while a restore walks it.
@@ -18,7 +18,7 @@ func TestShareWithExecGroupCannotChmodOutsideAsRoot(t *testing.T) {
 	if os.Geteuid() != 0 {
 		t.Skip("needs root")
 	}
-	base, err := os.MkdirTemp("", "artex-share-race-")
+	base, err := os.MkdirTemp("", "chloe-sentinel-share-race-")
 	if err != nil {
 		t.Fatal(err)
 	}

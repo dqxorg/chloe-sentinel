@@ -6,7 +6,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/dqxorg/ARTEX/db"
+	"github.com/dqxorg/chloe-sentinel/db"
 )
 
 // TestTaskScopeLabelIsHonest pins the task_scope wording while the RoE is not

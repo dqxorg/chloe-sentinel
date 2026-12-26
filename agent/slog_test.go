@@ -7,7 +7,7 @@ import (
 	"sync"
 	"testing"
 
-	"github.com/dqxorg/ARTEX/llmrec"
+	"github.com/dqxorg/chloe-sentinel/llmrec"
 )
 
 type recordCaptureHandler struct {

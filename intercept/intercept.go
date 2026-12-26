@@ -28,8 +28,8 @@ import (
 	"sync"
 	"time"
 
-	"github.com/dqxorg/ARTEX/config"
-	"github.com/dqxorg/ARTEX/db"
+	"github.com/dqxorg/chloe-sentinel/config"
+	"github.com/dqxorg/chloe-sentinel/db"
 	"golang.org/x/text/unicode/norm"
 	shsyntax "mvdan.cc/sh/v3/syntax"
 )

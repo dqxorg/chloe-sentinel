@@ -6,7 +6,7 @@ import (
 	"slices"
 	"testing"
 
-	"github.com/dqxorg/ARTEX/db"
+	"github.com/dqxorg/chloe-sentinel/db"
 )
 
 func TestArgvArityTable(t *testing.T) {

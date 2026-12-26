@@ -4,7 +4,7 @@ import (
 	"context"
 	"strconv"
 
-	"github.com/dqxorg/ARTEX/traffic"
+	"github.com/dqxorg/chloe-sentinel/traffic"
 )
 
 // reconFirstRule is code-owned and sent only while traffic is recorded, when

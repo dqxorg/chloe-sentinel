@@ -5,7 +5,7 @@ import (
 	"log"
 	"slices"
 
-	"github.com/dqxorg/ARTEX/agent"
+	"github.com/dqxorg/chloe-sentinel/agent"
 )
 
 // SeedTool only inserts new rows. Repair existing built-ins too, while keeping

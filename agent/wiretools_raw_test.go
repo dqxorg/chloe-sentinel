@@ -11,7 +11,7 @@ import (
 	"time"
 
 	actool "github.com/Autumn-27/norma/tool"
-	"github.com/dqxorg/ARTEX/wire"
+	"github.com/dqxorg/chloe-sentinel/wire"
 )
 
 type fakeTransportRecorder struct {

@@ -14,7 +14,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/dqxorg/ARTEX/server/perm"
+	"github.com/dqxorg/chloe-sentinel/server/perm"
 )
 
 // The routes requireAuth serves without a session. They must be exactly the

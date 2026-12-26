@@ -10,8 +10,8 @@ import (
 	"strconv"
 	"strings"
 
-	"github.com/dqxorg/ARTEX/agent"
-	"github.com/dqxorg/ARTEX/db"
+	"github.com/dqxorg/chloe-sentinel/agent"
+	"github.com/dqxorg/chloe-sentinel/db"
 )
 
 // rsiLessonsMode reads the shadow-mode switch:
@@ -23,7 +23,7 @@ import (
 // The flag is read per task-bundle build, so changing it needs a new task or a
 // task-agent invalidation, not a restart.
 func rsiLessonsMode() string {
-	switch strings.ToLower(strings.TrimSpace(os.Getenv("ARTEX_RSI_LESSONS"))) {
+	switch strings.ToLower(strings.TrimSpace(os.Getenv("CHLOE_SENTINEL_RSI_LESSONS"))) {
 	case "shadow":
 		return "shadow"
 	case "inject":

@@ -9,7 +9,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/dqxorg/ARTEX/db"
+	"github.com/dqxorg/chloe-sentinel/db"
 	"github.com/golang-jwt/jwt/v5"
 )
 

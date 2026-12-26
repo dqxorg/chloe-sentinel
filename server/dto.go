@@ -8,15 +8,15 @@ import (
 	"strings"
 	"time"
 
-	"github.com/dqxorg/ARTEX/cvss"
-	"github.com/dqxorg/ARTEX/db"
-	"github.com/dqxorg/ARTEX/knowledge"
-	"github.com/dqxorg/ARTEX/llmpolicy"
-	"github.com/dqxorg/ARTEX/traffic"
+	"github.com/dqxorg/chloe-sentinel/cvss"
+	"github.com/dqxorg/chloe-sentinel/db"
+	"github.com/dqxorg/chloe-sentinel/knowledge"
+	"github.com/dqxorg/chloe-sentinel/llmpolicy"
+	"github.com/dqxorg/chloe-sentinel/traffic"
 )
 
 // DTO/serialization layer: each handler emits EXACTLY the frontend's spec shapes
-// (artex/web/src/lib/types.ts). These reshape db package structs so the
+// (chloe-sentinel/web/src/lib/types.ts). These reshape db package structs so the
 // internal DB model never leaks over the API. The db structs and the frontend are
 // the canonical contracts; this file maps one onto the other.
 

@@ -15,8 +15,8 @@ import (
 	"testing"
 	"time"
 
-	"github.com/dqxorg/ARTEX/archivestore"
-	pgdb "github.com/dqxorg/ARTEX/db"
+	"github.com/dqxorg/chloe-sentinel/archivestore"
+	pgdb "github.com/dqxorg/chloe-sentinel/db"
 )
 
 // An S3-compatible endpoint that answers CreateMultipartUpload with 200 and no
@@ -25,7 +25,7 @@ import (
 // other upload error, keep the source data, and leave the process running.
 func TestReview318ArchiveWorkerSurvivesUploadPanic(t *testing.T) {
 	skipWithoutDSN(t)
-	t.Setenv("ARTEX_ARCHIVE_STORAGE", "local")
+	t.Setenv("CHLOE_SENTINEL_ARCHIVE_STORAGE", "local")
 	m, err := NewManager(t.TempDir(), "")
 	if err != nil {
 		t.Fatal(err)

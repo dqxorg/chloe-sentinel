@@ -12,7 +12,7 @@ import (
 	"go.opentelemetry.io/otel/trace"
 	"go.opentelemetry.io/otel/trace/noop"
 
-	"github.com/dqxorg/ARTEX/telemetry"
+	"github.com/dqxorg/chloe-sentinel/telemetry"
 )
 
 // offToolSpan is what startToolSpan returns while telemetry is off: ending it

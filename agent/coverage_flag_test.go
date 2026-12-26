@@ -8,7 +8,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/dqxorg/ARTEX/db"
+	"github.com/dqxorg/chloe-sentinel/db"
 )
 
 // A failed coverage-flag read stays enabled: the log says so, the worker keeps

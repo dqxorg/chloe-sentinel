@@ -7,7 +7,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/dqxorg/ARTEX/db"
+	"github.com/dqxorg/chloe-sentinel/db"
 )
 
 func makeTestNode(t *testing.T, id int64, kind, state string, payload map[string]any) *db.Node {
