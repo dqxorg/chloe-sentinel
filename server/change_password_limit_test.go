@@ -159,7 +159,7 @@ func TestChangePasswordSuccessResetsCounter(t *testing.T) {
 	}
 
 	w := httptest.NewRecorder()
-	login := httptest.NewRequest("POST", "/api/auth/login", strings.NewReader(`{"username":"Chloe Sentinel","password":"correct-horse-2"}`))
+	login := httptest.NewRequest("POST", "/api/auth/login", strings.NewReader(`{"username":"chloe-sentinel","password":"correct-horse-2"}`))
 	login.RemoteAddr = ip
 	s.authLogin(w, login)
 	if w.Code != 200 {

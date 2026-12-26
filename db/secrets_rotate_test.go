@@ -67,7 +67,7 @@ func TestRotateSecretKeyAtomicallyReencryptsAndInvalidatesSessions(t *testing.T)
 	t.Cleanup(func() { _ = d.DeleteProxyPoolEntry(poolEntry.ID) })
 
 	// A live session of any user is revoked in the rotation transaction.
-	chloeSentinel, err := d.GetUserByUsername("Chloe Sentinel")
+	chloeSentinel, err := d.GetUserByUsername("chloe-sentinel")
 	if err != nil || chloeSentinel == nil {
 		t.Fatalf("Chloe Sentinel user: %v, %v", chloeSentinel, err)
 	}

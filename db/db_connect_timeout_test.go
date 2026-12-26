@@ -237,7 +237,7 @@ func assertConnectTimeout(t *testing.T, dsn string, want time.Duration) {
 func TestWithConnectTimeoutKeywordValue(t *testing.T) {
 	// The ambient environment must not decide these cases.
 	clearPGXEnv(t)
-	const kv = "host=db.example port=5432 dbname=chloe_sentinel user=chloe-sentinel"
+	const kv = "host=db.example port=5432 dbname=chloe_sentinel user=chloe_sentinel"
 	base := pgxConnIdentity{Host: "db.example", Port: 5432, Database: "chloe_sentinel", User: "chloe_sentinel"}
 
 	// Both DSN forms get the default bound. The keyword/value pair goes at the

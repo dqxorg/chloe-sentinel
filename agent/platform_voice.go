@@ -56,7 +56,7 @@ const (
 var (
 	hookRefusalRe        = regexp.MustCompile(`(?i)blocked[ \t]+by[ \t]+hook[ \t]*:`)
 	synonymHookRefusalRe = regexp.MustCompile(`(?i)blocked[ \t]+by[ \t]+(?:platform|guard|proxy|policy|harness|sandbox|norma)[ \t]*:`)
-	platformControlRe    = regexp.MustCompile(`(?i)\[[ \t]*chloe-sentinel[ \t]+platform[ \t]+control[ \t]*,[ \t]*not[ \t]+target[ \t]+defense[ \t]*\]`)
+	platformControlRe    = regexp.MustCompile(`(?i)\[[ \t]*chloe[ \t]+sentinel[ \t]+platform[ \t]+control[ \t]*,[ \t]*not[ \t]+target[ \t]+defense[ \t]*\]`)
 	budgetReachedRe      = regexp.MustCompile(`(?i)\[[ \t]*budget[ \t]+reached[ \t]*\]`)
 	// A task-wide budget refusal must start with the banner; a banner quoted
 	// later inside another refusal (for example a lease conflict that embeds a
