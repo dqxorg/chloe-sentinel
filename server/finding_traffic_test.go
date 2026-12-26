@@ -16,11 +16,11 @@ import (
 	"time"
 	"unicode/utf8"
 
-	"github.com/Autumn-27/artex/agent"
-	"github.com/Autumn-27/artex/db"
-	"github.com/Autumn-27/artex/evidence"
-	"github.com/Autumn-27/artex/evidence/exportverify"
-	"github.com/Autumn-27/artex/traffic"
+	"github.com/dqxorg/ARTEX/agent"
+	"github.com/dqxorg/ARTEX/db"
+	"github.com/dqxorg/ARTEX/evidence"
+	"github.com/dqxorg/ARTEX/evidence/exportverify"
+	"github.com/dqxorg/ARTEX/traffic"
 )
 
 func trafficEvidenceServer(t *testing.T) (*Server, *db.RecordedFinding, func(string, string, string) *httptest.ResponseRecorder) {

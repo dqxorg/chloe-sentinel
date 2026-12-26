@@ -12,7 +12,7 @@ import (
 	"strings"
 	"time"
 
-	"github.com/Autumn-27/artex/traffic"
+	"github.com/dqxorg/ARTEX/traffic"
 )
 
 func parseTrafficTime(q url.Values, name string) (*int64, error) {

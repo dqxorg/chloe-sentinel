@@ -17,9 +17,9 @@ import (
 	"testing"
 	"testing/iotest"
 
-	"github.com/Autumn-27/artex/db"
-	"github.com/Autumn-27/artex/evidence"
 	"github.com/andybalholm/brotli"
+	"github.com/dqxorg/ARTEX/db"
+	"github.com/dqxorg/ARTEX/evidence"
 )
 
 const (

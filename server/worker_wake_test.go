@@ -7,9 +7,9 @@ import (
 	"testing"
 	"time"
 
-	"github.com/Autumn-27/artex/agent"
-	"github.com/Autumn-27/artex/db"
 	"github.com/Autumn-27/norma/llm"
+	"github.com/dqxorg/ARTEX/agent"
+	"github.com/dqxorg/ARTEX/db"
 )
 
 // idleWorkers runs n worker loops of f's task, which look again after poll when no

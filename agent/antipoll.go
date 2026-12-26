@@ -11,7 +11,7 @@ import (
 	"strconv"
 	"strings"
 
-	"github.com/Autumn-27/artex/intercept"
+	"github.com/dqxorg/ARTEX/intercept"
 )
 
 // ErrPollLoopDetected is returned when a worker repeats identical read-only

@@ -21,9 +21,9 @@ import (
 	"time"
 	"unicode/utf8"
 
-	"github.com/Autumn-27/artex/agent"
-	"github.com/Autumn-27/artex/db"
 	actool "github.com/Autumn-27/norma/tool"
+	"github.com/dqxorg/ARTEX/agent"
+	"github.com/dqxorg/ARTEX/db"
 )
 
 // Clean-room re-verification (opt-in, ARTEX_CLEAN_ROOM_RETEST). The only place

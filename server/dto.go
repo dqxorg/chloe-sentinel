@@ -8,11 +8,11 @@ import (
 	"strings"
 	"time"
 
-	"github.com/Autumn-27/artex/cvss"
-	"github.com/Autumn-27/artex/db"
-	"github.com/Autumn-27/artex/knowledge"
-	"github.com/Autumn-27/artex/llmpolicy"
-	"github.com/Autumn-27/artex/traffic"
+	"github.com/dqxorg/ARTEX/cvss"
+	"github.com/dqxorg/ARTEX/db"
+	"github.com/dqxorg/ARTEX/knowledge"
+	"github.com/dqxorg/ARTEX/llmpolicy"
+	"github.com/dqxorg/ARTEX/traffic"
 )
 
 // DTO/serialization layer: each handler emits EXACTLY the frontend's spec shapes

@@ -25,11 +25,11 @@ import (
 	"testing"
 	"time"
 
-	"github.com/Autumn-27/artex/db"
-	"github.com/Autumn-27/artex/landlock"
-	"github.com/Autumn-27/artex/sandbox"
 	"github.com/Autumn-27/norma/llm"
 	actool "github.com/Autumn-27/norma/tool"
+	"github.com/dqxorg/ARTEX/db"
+	"github.com/dqxorg/ARTEX/landlock"
+	"github.com/dqxorg/ARTEX/sandbox"
 )
 
 // realPythonRunner stands for the runner: it runs the argv of a request on this

@@ -13,10 +13,10 @@ import (
 	"testing"
 	"time"
 
-	"github.com/Autumn-27/artex/agent"
-	"github.com/Autumn-27/artex/db"
-	"github.com/Autumn-27/artex/intercept"
-	"github.com/Autumn-27/artex/traffic"
+	"github.com/dqxorg/ARTEX/agent"
+	"github.com/dqxorg/ARTEX/db"
+	"github.com/dqxorg/ARTEX/intercept"
+	"github.com/dqxorg/ARTEX/traffic"
 )
 
 // The tests here run each heuristic on a goal task and on a ctf task: the first

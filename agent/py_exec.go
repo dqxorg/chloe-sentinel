@@ -23,10 +23,10 @@ import (
 	"sync/atomic"
 	"time"
 
-	"github.com/Autumn-27/artex/sandbox"
 	"github.com/Autumn-27/norma/llm"
 	"github.com/Autumn-27/norma/permission"
 	actool "github.com/Autumn-27/norma/tool"
+	"github.com/dqxorg/ARTEX/sandbox"
 )
 
 // py_exec runs Python code in an interpreter that lives as long as the task runs,

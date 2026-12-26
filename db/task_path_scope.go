@@ -8,8 +8,8 @@ import (
 	"fmt"
 	"strings"
 
-	"github.com/Autumn-27/artex/landlock"
-	"github.com/Autumn-27/artex/sandbox"
+	"github.com/dqxorg/ARTEX/landlock"
+	"github.com/dqxorg/ARTEX/sandbox"
 	"github.com/jackc/pgx/v5/pgconn"
 )
 

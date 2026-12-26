@@ -11,9 +11,9 @@ import (
 	"sync"
 	"testing"
 
-	"github.com/Autumn-27/artex/traffic"
-	"github.com/Autumn-27/artex/wire"
 	actool "github.com/Autumn-27/norma/tool"
+	"github.com/dqxorg/ARTEX/traffic"
+	"github.com/dqxorg/ARTEX/wire"
 )
 
 type agentWAFServer struct {

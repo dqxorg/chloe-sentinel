@@ -11,7 +11,7 @@ import (
 	"strings"
 	"time"
 
-	"github.com/Autumn-27/artex/agent"
+	"github.com/dqxorg/ARTEX/agent"
 )
 
 // triageClient builds the advisory triage client from the configured profile, or

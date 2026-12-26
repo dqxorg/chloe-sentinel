@@ -27,10 +27,10 @@ import (
 	"time"
 	"unicode/utf8"
 
-	"github.com/Autumn-27/artex/db"
-	"github.com/Autumn-27/artex/egress"
-	"github.com/Autumn-27/artex/intercept"
-	"github.com/Autumn-27/artex/sandbox"
+	"github.com/dqxorg/ARTEX/db"
+	"github.com/dqxorg/ARTEX/egress"
+	"github.com/dqxorg/ARTEX/intercept"
+	"github.com/dqxorg/ARTEX/sandbox"
 
 	"github.com/miekg/dns"
 	"github.com/projectdiscovery/dnsx/libs/dnsx"

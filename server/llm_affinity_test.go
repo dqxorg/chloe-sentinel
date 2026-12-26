@@ -8,8 +8,8 @@ import (
 	"net/http/httptest"
 	"testing"
 
-	"github.com/Autumn-27/artex/db"
-	"github.com/Autumn-27/artex/llmpolicy"
+	"github.com/dqxorg/ARTEX/db"
+	"github.com/dqxorg/ARTEX/llmpolicy"
 )
 
 func TestAffinityInputCompatibility(t *testing.T) {

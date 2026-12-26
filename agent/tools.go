@@ -11,12 +11,12 @@ import (
 	"strings"
 	"time"
 
-	"github.com/Autumn-27/artex/cvss"
-	"github.com/Autumn-27/artex/db"
-	"github.com/Autumn-27/artex/intercept"
-	"github.com/Autumn-27/artex/knowledge"
 	acperm "github.com/Autumn-27/norma/permission"
 	actool "github.com/Autumn-27/norma/tool"
+	"github.com/dqxorg/ARTEX/cvss"
+	"github.com/dqxorg/ARTEX/db"
+	"github.com/dqxorg/ARTEX/intercept"
+	"github.com/dqxorg/ARTEX/knowledge"
 )
 
 // compactIntents distills intents to {id, summary, state, asset_ids, parents,

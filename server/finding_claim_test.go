@@ -5,7 +5,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/Autumn-27/artex/db"
+	"github.com/dqxorg/ARTEX/db"
 )
 
 // classifyBody applies classifyBoundBody the way assessFindingVerification

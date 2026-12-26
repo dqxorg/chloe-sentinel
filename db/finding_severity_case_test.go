@@ -5,7 +5,7 @@ import (
 	"fmt"
 	"testing"
 
-	"github.com/Autumn-27/artex/notify"
+	"github.com/dqxorg/ARTEX/notify"
 )
 
 // A model can write the severity of report_finding as "High" or " critical ".

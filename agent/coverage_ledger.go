@@ -7,8 +7,8 @@ import (
 	"regexp"
 	"strings"
 
-	"github.com/Autumn-27/artex/db"
 	actool "github.com/Autumn-27/norma/tool"
+	"github.com/dqxorg/ARTEX/db"
 )
 
 // recordCoverage writes one coverage-ledger entry (db/coverage_ledger.go). It is a

@@ -14,8 +14,8 @@ import (
 	"go.opentelemetry.io/otel/sdk/trace/tracetest"
 	"go.opentelemetry.io/otel/trace"
 
-	"github.com/Autumn-27/artex/agent"
-	"github.com/Autumn-27/artex/telemetry"
+	"github.com/dqxorg/ARTEX/agent"
+	"github.com/dqxorg/ARTEX/telemetry"
 )
 
 // captureToolSpans makes an in-memory exporter ARTEX's tracer provider for

@@ -14,7 +14,7 @@ import (
 	"testing/synctest"
 	"time"
 
-	"github.com/Autumn-27/artex/intercept"
+	"github.com/dqxorg/ARTEX/intercept"
 )
 
 // open is a profile that does not limit, for the tests of one lever.

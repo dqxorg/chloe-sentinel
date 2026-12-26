@@ -22,7 +22,7 @@ import (
 	"sync"
 	"time"
 
-	"github.com/Autumn-27/artex/traffic"
+	"github.com/dqxorg/ARTEX/traffic"
 )
 
 // The shared browser.

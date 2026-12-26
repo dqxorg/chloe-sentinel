@@ -10,7 +10,7 @@ import (
 	"errors"
 	"flag"
 	"fmt"
-	"github.com/Autumn-27/artex/internal/clihelp"
+	"github.com/dqxorg/ARTEX/internal/clihelp"
 	"io"
 	"log"
 	"log/slog"
@@ -25,14 +25,14 @@ import (
 	"syscall"
 	"time"
 
-	"github.com/Autumn-27/artex/agent"
-	"github.com/Autumn-27/artex/config"
-	"github.com/Autumn-27/artex/db"
-	"github.com/Autumn-27/artex/egress"
-	"github.com/Autumn-27/artex/internal/vedascatalog"
-	"github.com/Autumn-27/artex/sandbox"
-	"github.com/Autumn-27/artex/server"
-	"github.com/Autumn-27/artex/telemetry"
+	"github.com/dqxorg/ARTEX/agent"
+	"github.com/dqxorg/ARTEX/config"
+	"github.com/dqxorg/ARTEX/db"
+	"github.com/dqxorg/ARTEX/egress"
+	"github.com/dqxorg/ARTEX/internal/vedascatalog"
+	"github.com/dqxorg/ARTEX/sandbox"
+	"github.com/dqxorg/ARTEX/server"
+	"github.com/dqxorg/ARTEX/telemetry"
 )
 
 // configSnapshot is the single startup log line describing the effective

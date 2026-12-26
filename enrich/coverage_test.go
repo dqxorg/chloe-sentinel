@@ -13,7 +13,7 @@ import (
 	"time"
 	"unicode/utf8"
 
-	"github.com/Autumn-27/artex/db"
+	"github.com/dqxorg/ARTEX/db"
 	_ "github.com/jackc/pgx/v5/stdlib"
 )
 

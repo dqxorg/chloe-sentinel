@@ -14,7 +14,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/Autumn-27/artex/landlock"
+	"github.com/dqxorg/ARTEX/landlock"
 	"golang.org/x/sys/unix"
 )
 

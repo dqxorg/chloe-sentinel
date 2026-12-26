@@ -4,7 +4,7 @@ import (
 	"fmt"
 	"testing"
 
-	"github.com/Autumn-27/artex/db"
+	"github.com/dqxorg/ARTEX/db"
 )
 
 // chainWindowFacts builds one verified held capability that every required

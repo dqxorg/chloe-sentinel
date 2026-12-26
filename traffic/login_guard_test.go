@@ -16,7 +16,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/Autumn-27/artex/traffic/rewrite"
+	"github.com/dqxorg/ARTEX/traffic/rewrite"
 )
 
 // guardedTraffic is a store whose task 42 has the predefined accounts alice and

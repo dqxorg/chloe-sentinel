@@ -17,7 +17,7 @@ import (
 	"syscall"
 	"time"
 
-	"github.com/Autumn-27/artex/internal/managementnet"
+	"github.com/dqxorg/ARTEX/internal/managementnet"
 )
 
 // allowLocalTargets decides whether delivering messages to loopback / link-local

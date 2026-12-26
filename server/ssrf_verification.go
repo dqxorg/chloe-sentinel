@@ -10,7 +10,7 @@ import (
 	"strings"
 	"unicode"
 
-	"github.com/Autumn-27/artex/db"
+	"github.com/dqxorg/ARTEX/db"
 )
 
 const settingSSRFVerificationURL = "ssrf_verification_url"

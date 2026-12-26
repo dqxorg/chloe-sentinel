@@ -11,7 +11,7 @@ import (
 	"strings"
 	"time"
 
-	"github.com/Autumn-27/artex/cvss"
+	"github.com/dqxorg/ARTEX/cvss"
 )
 
 // MaxDerivedFindingNameRunes bounds a finding name auto-derived from summary or

@@ -5,8 +5,8 @@ import (
 	"slices"
 	"strings"
 
-	"github.com/Autumn-27/artex/intercept"
 	actool "github.com/Autumn-27/norma/tool"
+	"github.com/dqxorg/ARTEX/intercept"
 )
 
 // deferredBuiltinEnv: "1"/"true"/"on"/"yes" enables; anything else (incl. unset) = off.

@@ -10,8 +10,8 @@ import (
 	"testing"
 	"time"
 
-	"github.com/Autumn-27/artex/db"
-	"github.com/Autumn-27/artex/sandbox"
+	"github.com/dqxorg/ARTEX/db"
+	"github.com/dqxorg/ARTEX/sandbox"
 )
 
 func TestRuntimeEgressDoesNotInterpretScriptData(t *testing.T) {

@@ -9,8 +9,8 @@ import (
 	"testing"
 	"time"
 
-	"github.com/Autumn-27/artex/db"
-	"github.com/Autumn-27/artex/sandbox"
+	"github.com/dqxorg/ARTEX/db"
+	"github.com/dqxorg/ARTEX/sandbox"
 )
 
 // The proxy logs the destination as the worker sent it. A record whose host

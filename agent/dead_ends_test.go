@@ -10,8 +10,8 @@ import (
 	"testing"
 	"unicode/utf8"
 
-	"github.com/Autumn-27/artex/db"
 	"github.com/Autumn-27/norma/llm"
+	"github.com/dqxorg/ARTEX/db"
 )
 
 // named adds an intent with its own summary, ended in state.

@@ -8,8 +8,8 @@ import (
 	"runtime/debug"
 	"sync"
 
-	"github.com/Autumn-27/artex/intercept"
 	actool "github.com/Autumn-27/norma/tool"
+	"github.com/dqxorg/ARTEX/intercept"
 )
 
 // DeferredInfo carries the deferred-tools wiring an agent needs to build its

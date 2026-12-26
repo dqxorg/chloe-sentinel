@@ -17,8 +17,8 @@ import (
 	"testing"
 	"time"
 
-	"github.com/Autumn-27/artex/db"
-	"github.com/Autumn-27/artex/egress"
+	"github.com/dqxorg/ARTEX/db"
+	"github.com/dqxorg/ARTEX/egress"
 )
 
 // Use independent records for the tester (recorded responses), the defender

@@ -9,8 +9,8 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/Autumn-27/artex/db"
-	"github.com/Autumn-27/artex/sandbox"
+	"github.com/dqxorg/ARTEX/db"
+	"github.com/dqxorg/ARTEX/sandbox"
 )
 
 type networkScopeRecorder struct {

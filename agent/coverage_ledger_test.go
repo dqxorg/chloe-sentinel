@@ -9,8 +9,8 @@ import (
 	"testing"
 	"time"
 
-	"github.com/Autumn-27/artex/db"
-	"github.com/Autumn-27/artex/evidence"
+	"github.com/dqxorg/ARTEX/db"
+	"github.com/dqxorg/ARTEX/evidence"
 )
 
 func hasTool(ts *ToolSet, name string) bool {

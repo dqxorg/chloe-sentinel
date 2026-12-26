@@ -7,7 +7,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/Autumn-27/artex/landlock"
+	"github.com/dqxorg/ARTEX/landlock"
 )
 
 func TestParseExecArgs(t *testing.T) {

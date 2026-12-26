@@ -4,7 +4,7 @@ import (
 	"net"
 	"testing"
 
-	"github.com/Autumn-27/artex/internal/managementnet"
+	"github.com/dqxorg/ARTEX/internal/managementnet"
 )
 
 // TestDNSLogDialControlRefusesEveryMetadataEndpoint covers the canonical set in

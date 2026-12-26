@@ -10,9 +10,9 @@ import (
 	"strconv"
 	"strings"
 
-	"github.com/Autumn-27/artex/db"
-	"github.com/Autumn-27/artex/enrich"
 	actool "github.com/Autumn-27/norma/tool"
+	"github.com/dqxorg/ARTEX/db"
+	"github.com/dqxorg/ARTEX/enrich"
 )
 
 // assetInterceptCandidates extracts the domain/IP/URL candidate strings of an

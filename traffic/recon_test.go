@@ -13,7 +13,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/Autumn-27/artex/traffic/rewrite"
+	"github.com/dqxorg/ARTEX/traffic/rewrite"
 )
 
 // reconFeed drives a tracker as one intent of task 7.

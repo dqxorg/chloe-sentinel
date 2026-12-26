@@ -22,8 +22,8 @@ import (
 	"sync"
 	"time"
 
-	"github.com/Autumn-27/artex/egress"
-	"github.com/Autumn-27/artex/internal/proxyguard"
+	"github.com/dqxorg/ARTEX/egress"
+	"github.com/dqxorg/ARTEX/internal/proxyguard"
 	mproxy "github.com/lqqyt2423/go-mitmproxy/proxy"
 	"golang.org/x/net/http/httpguts"
 	xproxy "golang.org/x/net/proxy"

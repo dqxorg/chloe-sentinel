@@ -15,8 +15,8 @@ import (
 	"sync/atomic"
 	"time"
 
-	"github.com/Autumn-27/artex/internal/proxyguard"
-	"github.com/Autumn-27/artex/traffic/rewrite"
+	"github.com/dqxorg/ARTEX/internal/proxyguard"
+	"github.com/dqxorg/ARTEX/traffic/rewrite"
 	mproxy "github.com/lqqyt2423/go-mitmproxy/proxy"
 )
 

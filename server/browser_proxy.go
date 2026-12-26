@@ -10,11 +10,11 @@ import (
 	"strconv"
 	"strings"
 
-	"github.com/Autumn-27/artex/agent"
-	"github.com/Autumn-27/artex/intercept"
-	"github.com/Autumn-27/artex/internal/managementnet"
-	"github.com/Autumn-27/artex/sandbox"
-	"github.com/Autumn-27/artex/traffic"
+	"github.com/dqxorg/ARTEX/agent"
+	"github.com/dqxorg/ARTEX/intercept"
+	"github.com/dqxorg/ARTEX/internal/managementnet"
+	"github.com/dqxorg/ARTEX/sandbox"
+	"github.com/dqxorg/ARTEX/traffic"
 )
 
 // browserLookupNetIP resolves one browser target host to its addresses. It is a

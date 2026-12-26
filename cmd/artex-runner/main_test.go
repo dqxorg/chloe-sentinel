@@ -18,7 +18,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/Autumn-27/artex/sandbox"
+	"github.com/dqxorg/ARTEX/sandbox"
 )
 
 // With runMainEnv set, the test binary is the runner.

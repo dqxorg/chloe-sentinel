@@ -12,7 +12,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/Autumn-27/artex/sandbox"
+	"github.com/dqxorg/ARTEX/sandbox"
 )
 
 type testADBServer struct {

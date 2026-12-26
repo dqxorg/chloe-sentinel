@@ -9,11 +9,11 @@
 Keamanan ofensif multi-agent yang di-host sendiri. Planner mengeksplorasi, worker menjalankan tool sungguhan,
 dan setiap temuan tetap terikat pada aset dan lalu lintas HTTP yang membuktikannya.
 
-[![Release](https://badgen.net/github/release/BaaRai/ARTEX?label=release&color=6b34db)](https://github.com/BaaRai/ARTEX/releases)
-[![Downloads](https://img.shields.io/github/downloads/BaaRai/ARTEX/total?color=6b34db)](https://github.com/BaaRai/ARTEX/releases)
+[![Release](https://badgen.net/github/release/BaaRai/ARTEX?label=release&color=6b34db)](https://github.com/dqxorg/ARTEX/releases)
+[![Downloads](https://img.shields.io/github/downloads/BaaRai/ARTEX/total?color=6b34db)](https://github.com/dqxorg/ARTEX/releases)
 [![License](https://img.shields.io/github/license/BaaRai/ARTEX?color=6b34db)](LICENSE)
 [![X](web/public/x-badge.svg)](https://x.com/racem_m3lm)
-[![CI](https://github.com/BaaRai/ARTEX/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/BaaRai/ARTEX/actions/workflows/ci.yml)
+[![CI](https://github.com/dqxorg/ARTEX/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/dqxorg/ARTEX/actions/workflows/ci.yml)
 [![Go](https://img.shields.io/github/go-mod/go-version/BaaRai/ARTEX?color=6b34db)](go.mod)
 [![Discord](https://img.shields.io/badge/Discord-join%20the%20server-5865F2?logo=discord&logoColor=white)](https://discord.gg/VKyvMTcgXh)
 
@@ -52,7 +52,7 @@ menjustifikasinya, dan setiap aksi otonom melewati aturan scope, gerbang persetu
 ## Mulai cepat
 
 ```bash
-git clone https://github.com/BaaRai/ARTEX.git
+git clone https://github.com/dqxorg/ARTEX.git
 cd ARTEX
 cp .env.example .env            # set POSTGRES_PASSWORD, ARTEX_RUNNER_TOKEN (and optionally an LLM key)
 docker compose build artex artex-runner
@@ -394,7 +394,7 @@ worker tetap terbatas pada intent yang diklaimnya.
 ### Opsi 1: skrip instalasi sekali klik (disarankan)
 
 ```bash
-git clone https://github.com/BaaRai/ARTEX.git
+git clone https://github.com/dqxorg/ARTEX.git
 cd ARTEX
 ./install.sh
 ```
@@ -415,7 +415,7 @@ melindungi klaim first-run), atau pertahankan loopback dan gunakan reverse proxy
 Build dari checkout dengan Docker Compose:
 
 ```bash
-git clone https://github.com/BaaRai/ARTEX.git
+git clone https://github.com/dqxorg/ARTEX.git
 cd ARTEX
 cp .env.example .env            # set POSTGRES_PASSWORD, optionally ANTHROPIC_API_KEY
 docker compose build artex artex-runner
@@ -601,7 +601,7 @@ trust boundary, daftar tool, penggunaan resource dan troubleshooting.
 
 ### Opsi 3: binary siap pakai (Releases)
 
-Unduh zip untuk platformmu dari [Releases](https://github.com/BaaRai/ARTEX/releases). Isinya
+Unduh zip untuk platformmu dari [Releases](https://github.com/dqxorg/ARTEX/releases). Isinya
 `artex`, `start.sh` (`start.bat` di Windows), `skills/` dan `config.example.json`:
 
 ```bash
