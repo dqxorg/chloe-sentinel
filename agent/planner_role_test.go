@@ -10,7 +10,7 @@ import (
 	"testing"
 
 	"github.com/Autumn-27/norma/llm"
-	"github.com/dqxorg/ARTEX/db"
+	"github.com/dqxorg/chloe-sentinel/db"
 )
 
 // roleInnerHooks stands for the hooks of the server: it records the calls that

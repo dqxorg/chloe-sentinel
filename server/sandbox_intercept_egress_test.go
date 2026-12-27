@@ -7,8 +7,8 @@ import (
 	"testing"
 	"time"
 
-	"github.com/dqxorg/ARTEX/db"
-	"github.com/dqxorg/ARTEX/sandbox"
+	"github.com/dqxorg/chloe-sentinel/db"
+	"github.com/dqxorg/chloe-sentinel/sandbox"
 )
 
 // TestSandboxEgressFromTaskAllowRules covers the operator's task allow rules
@@ -16,9 +16,9 @@ import (
 // looked for an "ip" kind that the rule tables never store, so a task scoped
 // to one address could not reach it from the sandbox.
 func TestSandboxEgressFromTaskAllowRules(t *testing.T) {
-	dsn := strings.TrimSpace(os.Getenv("ARTEX_PG_DSN"))
+	dsn := strings.TrimSpace(os.Getenv("CHLOE_SENTINEL_PG_DSN"))
 	if dsn == "" {
-		t.Skip("ARTEX_PG_DSN not set")
+		t.Skip("CHLOE_SENTINEL_PG_DSN not set")
 	}
 	pg, err := db.Open(dsn)
 	if err != nil {

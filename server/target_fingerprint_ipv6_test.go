@@ -12,8 +12,8 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/dqxorg/ARTEX/db"
-	"github.com/dqxorg/ARTEX/intercept"
+	"github.com/dqxorg/chloe-sentinel/db"
+	"github.com/dqxorg/chloe-sentinel/intercept"
 )
 
 // The goal URL of an IPv6 literal carries brackets, and "]" otherwise ends a

@@ -6,7 +6,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/dqxorg/ARTEX/db"
+	"github.com/dqxorg/chloe-sentinel/db"
 )
 
 // RecordFindingTx accepts the model's severity as free text. The export already

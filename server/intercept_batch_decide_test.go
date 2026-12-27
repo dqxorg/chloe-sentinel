@@ -9,8 +9,8 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/dqxorg/ARTEX/db"
-	"github.com/dqxorg/ARTEX/intercept"
+	"github.com/dqxorg/chloe-sentinel/db"
+	"github.com/dqxorg/chloe-sentinel/intercept"
 )
 
 func TestInterceptBatchDecideHTTP(t *testing.T) {

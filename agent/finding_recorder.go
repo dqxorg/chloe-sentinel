@@ -3,7 +3,7 @@ package agent
 import (
 	"context"
 
-	"github.com/dqxorg/ARTEX/db"
+	"github.com/dqxorg/chloe-sentinel/db"
 )
 
 // FindingRecorder is injected by the host; agents never synthesize or copy

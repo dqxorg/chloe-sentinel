@@ -10,9 +10,9 @@ import (
 	"strings"
 	"time"
 
-	"github.com/dqxorg/ARTEX/db"
-	"github.com/dqxorg/ARTEX/evidence"
-	"github.com/dqxorg/ARTEX/report"
+	"github.com/dqxorg/chloe-sentinel/db"
+	"github.com/dqxorg/chloe-sentinel/evidence"
+	"github.com/dqxorg/chloe-sentinel/report"
 )
 
 func writeFindingsEvidenceZip(out io.Writer, findings []*db.DBFinding, stage string, now time.Time) error {

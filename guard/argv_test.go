@@ -6,8 +6,8 @@ import (
 	"testing"
 	"time"
 
-	"github.com/dqxorg/ARTEX/db"
-	"github.com/dqxorg/ARTEX/intercept"
+	"github.com/dqxorg/chloe-sentinel/db"
+	"github.com/dqxorg/chloe-sentinel/intercept"
 )
 
 // An argv allow rule is an allow like any other: a higher-priority deny rule

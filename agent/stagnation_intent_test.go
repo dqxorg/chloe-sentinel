@@ -8,7 +8,7 @@ import (
 	"testing"
 
 	actool "github.com/Autumn-27/norma/tool"
-	"github.com/dqxorg/ARTEX/sandbox"
+	"github.com/dqxorg/chloe-sentinel/sandbox"
 )
 
 type instantBashRunner struct{ *blockingBashRunner }

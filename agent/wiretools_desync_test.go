@@ -11,7 +11,7 @@ import (
 	"time"
 
 	actool "github.com/Autumn-27/norma/tool"
-	"github.com/dqxorg/ARTEX/traffic"
+	"github.com/dqxorg/chloe-sentinel/traffic"
 )
 
 func desyncTestServer(t *testing.T, total int, respond func(int) string) (string, <-chan string, func()) {

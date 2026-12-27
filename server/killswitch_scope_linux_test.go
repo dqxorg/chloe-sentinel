@@ -13,7 +13,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/dqxorg/ARTEX/agent"
+	"github.com/dqxorg/chloe-sentinel/agent"
 )
 
 // TestSelectTaskProcsKeepsOtherTasks checks the task scoping of the local kill

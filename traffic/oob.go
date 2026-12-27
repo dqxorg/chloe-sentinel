@@ -6,7 +6,7 @@ import (
 	"strings"
 	"unicode/utf8"
 
-	"github.com/dqxorg/ARTEX/oob"
+	"github.com/dqxorg/chloe-sentinel/oob"
 )
 
 // SetOOBStore installs the task-scoped OOB probe store. Passing nil disables

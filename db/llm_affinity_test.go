@@ -7,7 +7,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/dqxorg/ARTEX/llmpolicy"
+	"github.com/dqxorg/chloe-sentinel/llmpolicy"
 )
 
 func TestAffinityProfileRoundTrip(t *testing.T) {

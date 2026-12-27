@@ -2,7 +2,7 @@ package agent
 
 import (
 	"encoding/json"
-	"github.com/dqxorg/ARTEX/db"
+	"github.com/dqxorg/chloe-sentinel/db"
 	"strings"
 	"testing"
 )

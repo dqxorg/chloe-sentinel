@@ -6,7 +6,7 @@ import (
 	"strings"
 
 	actool "github.com/Autumn-27/norma/tool"
-	"github.com/dqxorg/ARTEX/knowledge"
+	"github.com/dqxorg/chloe-sentinel/knowledge"
 )
 
 // knowledgeLookup is a read-only taxonomy lookup shared by the planner and the

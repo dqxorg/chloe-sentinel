@@ -10,7 +10,7 @@ import (
 	"testing"
 
 	"github.com/Autumn-27/norma/llm"
-	"github.com/dqxorg/ARTEX/db"
+	"github.com/dqxorg/chloe-sentinel/db"
 	"github.com/google/uuid"
 )
 
@@ -30,9 +30,9 @@ func (p wireProvider) Stream(ctx context.Context, _ llm.CompletionRequest) iter.
 }
 
 func TestRecordKeptWhenWireBytesAreNotPostgresText(t *testing.T) {
-	dsn := os.Getenv("ARTEX_PG_DSN")
+	dsn := os.Getenv("CHLOE_SENTINEL_PG_DSN")
 	if dsn == "" {
-		t.Skip("requires isolated ARTEX_PG_DSN")
+		t.Skip("requires isolated CHLOE_SENTINEL_PG_DSN")
 	}
 	pg, err := db.Open(dsn)
 	if err != nil {

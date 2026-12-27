@@ -7,7 +7,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/dqxorg/ARTEX/llmrec"
+	"github.com/dqxorg/chloe-sentinel/llmrec"
 )
 
 // The transport is the only layer that still sees the wire bodies: norma builds

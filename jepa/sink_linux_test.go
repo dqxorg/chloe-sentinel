@@ -6,6 +6,7 @@ import (
 	"bytes"
 	"encoding/json"
 	"os"
+	"os/exec"
 	"os/signal"
 	"path/filepath"
 	"syscall"
@@ -13,9 +14,39 @@ import (
 	"time"
 )
 
+// The scenario below needs a write that fails in the middle of a record, and
+// RLIMIT_FSIZE is what gives one. That limit covers the whole process, and
+// the testing framework writes a test log next to the build output whenever
+// the test cache is on (it does not when -count=1 is given). The log is a
+// regular file, so it falls under the same limit: the flush fails with
+// "file too large", the framework exits 2, and the package is reported as
+// failed even though every test passed.
+//
+// The scenario therefore runs in a child process. The child is started
+// directly, so it gets no test log of its own, and the lowered limit dies
+// with it.
+const sinkLimitChildEnv = "CHLOE_SENTINEL_JEPA_SINK_LIMIT_CHILD"
+
 // A partial flush keeps the complete records it wrote, drops only the
 // incomplete tail, and truncates that tail before the next append.
 func TestSinkPartialFlushKeepsCompleteRecordsAndTruncatesTail(t *testing.T) {
+	if os.Getenv(sinkLimitChildEnv) == "1" {
+		sinkPartialFlushScenario(t)
+		return
+	}
+	cmd := exec.Command(os.Args[0],
+		"-test.run=^TestSinkPartialFlushKeepsCompleteRecordsAndTruncatesTail$",
+		"-test.v")
+	cmd.Env = append(os.Environ(), sinkLimitChildEnv+"=1")
+	out, err := cmd.CombinedOutput()
+	if err != nil {
+		t.Fatalf("the limited-write scenario failed in the child process: %v\n%s", err, out)
+	}
+}
+
+// sinkPartialFlushScenario is the body of the test above, run where lowering
+// RLIMIT_FSIZE can reach nothing but the archive file.
+func sinkPartialFlushScenario(t *testing.T) {
 	dir := t.TempDir()
 	root, err := os.OpenRoot(dir)
 	if err != nil {

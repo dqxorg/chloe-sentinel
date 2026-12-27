@@ -7,7 +7,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/dqxorg/ARTEX/agent"
+	"github.com/dqxorg/chloe-sentinel/agent"
 )
 
 type listedGlobalEngineLLM struct {
@@ -29,10 +29,10 @@ func llmTestServer(t *testing.T) *Server {
 
 func configureEnvOnlyEngine(t *testing.T, s *Server) {
 	t.Helper()
-	t.Setenv("ARTEX_LLM_PROVIDER", "openai")
-	t.Setenv("ARTEX_LLM_MODEL", "env-only-model")
-	t.Setenv("ARTEX_LLM_BASE_URL", "https://user:base-secret@llm.example/v1")
-	t.Setenv("ARTEX_LLM_PROXY", "http://user:proxy-secret@proxy.example:8080")
+	t.Setenv("CHLOE_SENTINEL_LLM_PROVIDER", "openai")
+	t.Setenv("CHLOE_SENTINEL_LLM_MODEL", "env-only-model")
+	t.Setenv("CHLOE_SENTINEL_LLM_BASE_URL", "https://user:base-secret@llm.example/v1")
+	t.Setenv("CHLOE_SENTINEL_LLM_PROXY", "http://user:proxy-secret@proxy.example:8080")
 	t.Setenv("ANTHROPIC_API_KEY", "")
 	t.Setenv("OPENAI_API_KEY", "sk-env-secret")
 	cfg, ok := agent.FromEnv()

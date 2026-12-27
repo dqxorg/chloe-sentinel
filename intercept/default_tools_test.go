@@ -5,7 +5,7 @@ import (
 	"slices"
 	"testing"
 
-	"github.com/dqxorg/ARTEX/db"
+	"github.com/dqxorg/chloe-sentinel/db"
 )
 
 // TestDefaultEnabledToolsCoverExecutors pins the tools that must be gated when no

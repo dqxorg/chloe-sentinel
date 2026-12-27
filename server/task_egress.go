@@ -14,8 +14,8 @@ import (
 	"strings"
 	"time"
 
-	"github.com/dqxorg/ARTEX/db"
-	"github.com/dqxorg/ARTEX/sandbox"
+	"github.com/dqxorg/chloe-sentinel/db"
+	"github.com/dqxorg/chloe-sentinel/sandbox"
 )
 
 // Bounds on the audit tail this endpoint reads. The file grows for the whole

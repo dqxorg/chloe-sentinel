@@ -9,7 +9,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/dqxorg/ARTEX/sandbox"
+	"github.com/dqxorg/chloe-sentinel/sandbox"
 )
 
 // A scope approval or revocation that lands while an http tool call is in

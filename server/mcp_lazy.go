@@ -14,9 +14,9 @@ import (
 
 	"github.com/Autumn-27/norma/permission"
 	actool "github.com/Autumn-27/norma/tool"
-	"github.com/dqxorg/ARTEX/agent"
-	"github.com/dqxorg/ARTEX/db"
-	"github.com/dqxorg/ARTEX/mcphttp"
+	"github.com/dqxorg/chloe-sentinel/agent"
+	"github.com/dqxorg/chloe-sentinel/db"
+	"github.com/dqxorg/chloe-sentinel/mcphttp"
 )
 
 // mcpClients closes the MCP connections of one run. A connection attempt can

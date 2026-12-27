@@ -8,7 +8,7 @@ import (
 	"slices"
 	"strings"
 
-	"github.com/dqxorg/ARTEX/db"
+	"github.com/dqxorg/chloe-sentinel/db"
 )
 
 // A project invariant is a fact about how the project under review works as a

@@ -9,7 +9,7 @@ import (
 	"testing"
 
 	"github.com/Autumn-27/norma/llm"
-	"github.com/dqxorg/ARTEX/llmpolicy"
+	"github.com/dqxorg/chloe-sentinel/llmpolicy"
 )
 
 // An OpenAI-compatible gateway (OpenRouter, LiteLLM, vLLM) reports a failure

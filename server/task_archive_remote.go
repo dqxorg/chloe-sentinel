@@ -9,7 +9,7 @@ import (
 	"path/filepath"
 	"strings"
 
-	pgdb "github.com/dqxorg/ARTEX/db"
+	pgdb "github.com/dqxorg/chloe-sentinel/db"
 )
 
 // An outbox bridges the local PostgreSQL transaction and object storage. Never

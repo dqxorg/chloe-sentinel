@@ -13,7 +13,7 @@ import (
 	"strings"
 	"time"
 
-	"github.com/dqxorg/ARTEX/jepa"
+	"github.com/dqxorg/chloe-sentinel/jepa"
 )
 
 // RaceBucket groups race responses by (status, skeleton, header_fp,

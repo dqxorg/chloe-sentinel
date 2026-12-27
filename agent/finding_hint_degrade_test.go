@@ -6,7 +6,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/dqxorg/ARTEX/db"
+	"github.com/dqxorg/chloe-sentinel/db"
 )
 
 // capturingRecorder stands in for the host evidence store and hands the refs it

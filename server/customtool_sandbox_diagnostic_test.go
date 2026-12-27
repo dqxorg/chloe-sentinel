@@ -6,8 +6,8 @@ import (
 	"testing"
 
 	actool "github.com/Autumn-27/norma/tool"
-	"github.com/dqxorg/ARTEX/landlock"
-	"github.com/dqxorg/ARTEX/sandbox"
+	"github.com/dqxorg/chloe-sentinel/landlock"
+	"github.com/dqxorg/chloe-sentinel/sandbox"
 )
 
 // TestFormatSandboxScriptOutputKeepsTheWarningVisible is the script path's half
@@ -15,7 +15,7 @@ import (
 // not push the worker's policy warning out of the model-visible head that
 // actool.Capture keeps.
 func TestFormatSandboxScriptOutputKeepsTheWarningVisible(t *testing.T) {
-	warning := "artex-exec-wrap: WARNING: " + landlock.DegradedNotice + " (landlock: not supported by this kernel); the command runs without filesystem confinement."
+	warning := "chloe-sentinel-exec-wrap: WARNING: " + landlock.DegradedNotice + " (landlock: not supported by this kernel); the command runs without filesystem confinement."
 	resp := sandbox.ExecResponse{
 		ExitCode: 0,
 		Stdout:   strings.Repeat("print output line\n", 3000),
@@ -39,10 +39,10 @@ func TestSandboxScriptOutputIsCapturedOnce(t *testing.T) {
 	tc := &actool.ToolContext{OutputDir: dir}
 	body := formatSandboxScriptOutput(sandbox.ExecResponse{
 		Stdout: strings.Repeat("script output line\n", 3000),
-		Stderr: "artex-exec-wrap: WARNING: " + landlock.DegradedNotice + " (...)",
+		Stderr: "chloe-sentinel-exec-wrap: WARNING: " + landlock.DegradedNotice + " (...)",
 	})
 	// The formatter keeps the full body (no spill yet) and the warning first.
-	if !strings.HasPrefix(body, "artex-exec-wrap: WARNING:") {
+	if !strings.HasPrefix(body, "chloe-sentinel-exec-wrap: WARNING:") {
 		t.Fatalf("warning not first: %.80s", body)
 	}
 	entries, err := os.ReadDir(dir)
@@ -60,7 +60,7 @@ func TestSandboxScriptOutputIsCapturedOnce(t *testing.T) {
 	if len(entries) != 1 {
 		t.Fatalf("capture spilled %d files, want exactly one", len(entries))
 	}
-	if !strings.HasPrefix(out, "artex-exec-wrap: WARNING:") {
+	if !strings.HasPrefix(out, "chloe-sentinel-exec-wrap: WARNING:") {
 		t.Fatalf("warning not first after capture: %.80s", out)
 	}
 }

@@ -5,7 +5,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/dqxorg/ARTEX/intercept"
+	"github.com/dqxorg/chloe-sentinel/intercept"
 )
 
 func TestEngineStatefulGuardFlagAndPlannerContext(t *testing.T) {

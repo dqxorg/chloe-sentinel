@@ -8,7 +8,7 @@ import (
 
 	"github.com/Autumn-27/norma/llm"
 	"github.com/Autumn-27/norma/transcript"
-	"github.com/dqxorg/ARTEX/db"
+	"github.com/dqxorg/chloe-sentinel/db"
 	"github.com/google/uuid"
 )
 
@@ -181,12 +181,12 @@ func (meteredStreamProvider) Stream(context.Context, llm.CompletionRequest) iter
 }
 
 func TestSideUsageRecordedOnceOnConsumerCancellation(t *testing.T) {
-	// Previously skipped as timing-sensitive (BaaRai/ARTEX#9). The recorder now
+	// Previously skipped as timing-sensitive (BaaRai/Chloe Sentinel#9). The recorder now
 	// decides the status at the point the consumer stops, so the result no
 	// longer depends on when the deferred finish runs.
-	dsn := os.Getenv("ARTEX_PG_DSN")
+	dsn := os.Getenv("CHLOE_SENTINEL_PG_DSN")
 	if dsn == "" {
-		t.Skip("requires isolated ARTEX_PG_DSN")
+		t.Skip("requires isolated CHLOE_SENTINEL_PG_DSN")
 	}
 	pg, err := db.Open(dsn)
 	if err != nil {

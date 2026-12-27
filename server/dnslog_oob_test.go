@@ -22,8 +22,8 @@ import (
 	"unicode/utf8"
 
 	"github.com/Autumn-27/norma/llm"
-	"github.com/dqxorg/ARTEX/agent"
-	"github.com/dqxorg/ARTEX/db"
+	"github.com/dqxorg/chloe-sentinel/agent"
+	"github.com/dqxorg/chloe-sentinel/db"
 )
 
 type encryptedDNSLogStub struct {
@@ -37,7 +37,7 @@ type encryptedDNSLogStub struct {
 
 func newEncryptedDNSLogStub(t *testing.T) (*encryptedDNSLogStub, dnslogConfigValue) {
 	t.Helper()
-	t.Setenv("ARTEX_DNSLOG_ALLOW_LOCAL", "1")
+	t.Setenv("CHLOE_SENTINEL_DNSLOG_ALLOW_LOCAL", "1")
 	st := &encryptedDNSLogStub{
 		pubKeys: map[string]*rsa.PublicKey{},
 		queued:  map[string][]json.RawMessage{},
@@ -821,7 +821,7 @@ func TestDNSLogOOBMidPollPauseAndDeleteBlockPGWrites(t *testing.T) {
 }
 
 func TestDNSLogFailedCreateClosesSessionForConcurrentPollWaiters(t *testing.T) {
-	t.Setenv("ARTEX_DNSLOG_ALLOW_LOCAL", "1")
+	t.Setenv("CHLOE_SENTINEL_DNSLOG_ALLOW_LOCAL", "1")
 	registerEntered := make(chan struct{})
 	releaseRegister := make(chan struct{})
 	var registerOnce sync.Once

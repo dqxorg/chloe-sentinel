@@ -6,7 +6,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/dqxorg/ARTEX/egress"
+	"github.com/dqxorg/chloe-sentinel/egress"
 )
 
 // remoteAddrConn reports a chosen remote address so negotiateAuth can be driven

@@ -3,8 +3,8 @@ package server
 import (
 	"strings"
 
-	"github.com/dqxorg/ARTEX/db"
-	"github.com/dqxorg/ARTEX/llmpolicy"
+	"github.com/dqxorg/chloe-sentinel/db"
+	"github.com/dqxorg/chloe-sentinel/llmpolicy"
 )
 
 // Pointers preserve omitted versus explicit settings, including legacy clients

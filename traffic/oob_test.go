@@ -10,7 +10,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/dqxorg/ARTEX/oob"
+	"github.com/dqxorg/chloe-sentinel/oob"
 )
 
 func TestOBBCorrelationEndToEndAndTaskIsolation(t *testing.T) {

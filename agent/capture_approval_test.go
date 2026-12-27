@@ -10,9 +10,9 @@ import (
 	"github.com/Autumn-27/norma/llm"
 	"github.com/Autumn-27/norma/permission"
 	"github.com/Autumn-27/norma/tool"
-	"github.com/dqxorg/ARTEX/db"
-	"github.com/dqxorg/ARTEX/guard"
-	"github.com/dqxorg/ARTEX/intercept"
+	"github.com/dqxorg/chloe-sentinel/db"
+	"github.com/dqxorg/chloe-sentinel/guard"
+	"github.com/dqxorg/chloe-sentinel/intercept"
 )
 
 func TestCaptureDeferredToolFeedback(t *testing.T) {

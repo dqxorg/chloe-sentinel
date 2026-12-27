@@ -11,7 +11,7 @@ import (
 	"strings"
 	"time"
 
-	"github.com/dqxorg/ARTEX/notify"
+	"github.com/dqxorg/chloe-sentinel/notify"
 )
 
 // This file is the channel configuration and event layer for IM delivery. Claiming

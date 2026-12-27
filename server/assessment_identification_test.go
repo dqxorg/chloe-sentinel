@@ -13,15 +13,15 @@ import (
 	"testing"
 	"time"
 
-	"github.com/dqxorg/ARTEX/config"
-	"github.com/dqxorg/ARTEX/db"
-	"github.com/dqxorg/ARTEX/egress"
-	"github.com/dqxorg/ARTEX/intercept"
-	"github.com/dqxorg/ARTEX/traffic"
+	"github.com/dqxorg/chloe-sentinel/config"
+	"github.com/dqxorg/chloe-sentinel/db"
+	"github.com/dqxorg/chloe-sentinel/egress"
+	"github.com/dqxorg/chloe-sentinel/intercept"
+	"github.com/dqxorg/chloe-sentinel/traffic"
 )
 
 const (
-	assessmentTestUA = "ARTEX-Assessment/1.0 (engagement=FS-17)"
+	assessmentTestUA = "chloe-sentinel-Assessment/1.0 (engagement=FS-17)"
 	goTestUA         = "Go-http-client/1.1"
 	legacyTestUA     = "LegacyFixture/1.2"
 )
@@ -47,7 +47,7 @@ func assessmentTaskContext(t *testing.T, id, reference string, origins ...string
 func TestAssessmentHTTPToolUserAgent(t *testing.T) {
 	prev := egress.CurrentProfile()
 	t.Cleanup(func() { egress.SetProfile(prev) })
-	t.Setenv("ARTEX_TARGET_USER_AGENT", legacyTestUA)
+	t.Setenv("CHLOE_SENTINEL_TARGET_USER_AGENT", legacyTestUA)
 	legacy, ok := egress.ProfileByName("balanced")
 	if !ok {
 		t.Fatal("balanced noise profile unavailable")
@@ -72,7 +72,7 @@ func TestAssessmentHTTPToolUserAgent(t *testing.T) {
 		want    string
 	}{
 		{name: "tagged task, noise off", ctx: tagged, want: assessmentTestUA},
-		{name: "configured without reference", ctx: base, want: "ARTEX-Assessment/1.0"},
+		{name: "configured without reference", ctx: base, want: "chloe-sentinel-Assessment/1.0"},
 		{name: "unconfigured task after tagged task", ctx: untagged, want: goTestUA},
 		{name: "unscoped editor test", ctx: context.Background(), want: goTestUA},
 		{name: "conversation ID equals configured task ID", ctx: conversation, want: goTestUA},
@@ -213,8 +213,8 @@ func TestAssessmentStartupScopesCurrentTasks(t *testing.T) {
 	if err := os.WriteFile(cfgPath, execJSON(t, cfg), 0o600); err != nil {
 		t.Fatal(err)
 	}
-	t.Setenv("ARTEX_CONFIG", cfgPath)
-	t.Setenv("ARTEX_PG_DSN", dsn)
+	t.Setenv("CHLOE_SENTINEL_CONFIG", cfgPath)
+	t.Setenv("CHLOE_SENTINEL_PG_DSN", dsn)
 	prev := egress.CurrentProfile()
 	t.Cleanup(func() { egress.SetProfile(prev) })
 	m, err := NewManager(t.TempDir(), "")

@@ -10,7 +10,7 @@ import (
 	"sync"
 	"testing"
 
-	"github.com/dqxorg/ARTEX/db"
+	"github.com/dqxorg/chloe-sentinel/db"
 )
 
 // The llm/test button must send the output cap under the key the profile is

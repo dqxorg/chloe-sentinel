@@ -9,7 +9,7 @@ import (
 	"strings"
 	"time"
 
-	"github.com/dqxorg/ARTEX/config"
+	"github.com/dqxorg/chloe-sentinel/config"
 )
 
 // nativeHTTPObserver belongs to one tool invocation. Each call of its concrete

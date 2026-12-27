@@ -3,7 +3,7 @@ package intercept
 import (
 	"testing"
 
-	"github.com/dqxorg/ARTEX/db"
+	"github.com/dqxorg/chloe-sentinel/db"
 )
 
 const customToolApproval = `^(?:create_custom_tool|update_custom_tool)$`

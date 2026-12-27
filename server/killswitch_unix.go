@@ -12,7 +12,7 @@ import (
 	"syscall"
 	"time"
 
-	"github.com/dqxorg/ARTEX/agent"
+	"github.com/dqxorg/chloe-sentinel/agent"
 )
 
 type procEntry struct {

@@ -8,7 +8,7 @@ import (
 	"strings"
 	"time"
 
-	"github.com/dqxorg/ARTEX/db"
+	"github.com/dqxorg/chloe-sentinel/db"
 	"golang.org/x/net/http/httpguts"
 )
 

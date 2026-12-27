@@ -3,13 +3,13 @@
 web/.next
 web/out
 server/webui/dist
-/artex
+/chloe-sentinel
 /data
 keys
 backups
 # Backup archives also appear under custom --output-dir directories.
-**/artex-db-*.sql.gz
-**/artex-data-*.tar.gz
+**/chloe-sentinel-db-*.sql.gz
+**/chloe-sentinel-data-*.tar.gz
 .env
 .env.*
 !.env.example

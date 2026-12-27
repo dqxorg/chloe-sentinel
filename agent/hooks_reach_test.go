@@ -11,9 +11,9 @@ import (
 	"testing"
 
 	"github.com/Autumn-27/norma/llm"
-	"github.com/dqxorg/ARTEX/db"
-	"github.com/dqxorg/ARTEX/guard"
-	"github.com/dqxorg/ARTEX/intercept"
+	"github.com/dqxorg/chloe-sentinel/db"
+	"github.com/dqxorg/chloe-sentinel/guard"
+	"github.com/dqxorg/chloe-sentinel/intercept"
 )
 
 // Every agent kind hands its tool calls to the hooks it is given, on the context

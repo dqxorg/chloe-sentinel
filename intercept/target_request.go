@@ -10,7 +10,7 @@ import (
 	"strings"
 	"time"
 
-	"github.com/dqxorg/ARTEX/db"
+	"github.com/dqxorg/chloe-sentinel/db"
 )
 
 // Block codes a target request can end with. They are carried in the

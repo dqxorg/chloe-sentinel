@@ -6,7 +6,7 @@ import (
 	"testing"
 
 	"github.com/Autumn-27/norma/harness"
-	"github.com/dqxorg/ARTEX/agent"
+	"github.com/dqxorg/chloe-sentinel/agent"
 )
 
 // A NOA budget refusal is deterministic: the engine must not rerun the intent,

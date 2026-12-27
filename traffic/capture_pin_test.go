@@ -19,7 +19,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/dqxorg/ARTEX/traffic/rewrite"
+	"github.com/dqxorg/chloe-sentinel/traffic/rewrite"
 )
 
 // releasingConn ends a pin when the pinned connection closes, as the sandbox
@@ -666,7 +666,7 @@ func TestTaskProxyURLAttributesLocalRequestsAndRejectsForgery(t *testing.T) {
 	tr, _, proxyURL := startProxy(t)
 	ctx := context.Background()
 
-	// Paced local Bash URL (artex-pace) and unpaced local WebFetch URL (artex-task).
+	// Paced local Bash URL (chloe-sentinel-pace) and unpaced local WebFetch URL (chloe-sentinel-task).
 	for _, tc := range []struct {
 		name  string
 		paced bool
@@ -716,8 +716,8 @@ func TestTaskProxyURLAttributesLocalRequestsAndRejectsForgery(t *testing.T) {
 		path string
 	}{
 		{"forged_task_sig", TaskMarkerUser, "77.00000000000000000000000000000000", "/forged-task"},
-		{"forged_pace_sig", "artex-pace", "77.deadbeef", "/forged-pace"},
-		{"plain_pace_marker", "artex-pace", "artex-pace", "/plain-pace"},
+		{"forged_pace_sig", "chloe-sentinel-pace", "77.deadbeef", "/forged-pace"},
+		{"plain_pace_marker", "chloe-sentinel-pace", "chloe-sentinel-pace", "/plain-pace"},
 	} {
 		fu := *u
 		fu.User = url.UserPassword(tc.user, tc.pass)

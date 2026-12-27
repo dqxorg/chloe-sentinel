@@ -9,7 +9,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/dqxorg/ARTEX/db"
+	"github.com/dqxorg/chloe-sentinel/db"
 )
 
 // A triage profile is a stored base_url, so the decision endpoint has to pass the

@@ -1,6 +1,6 @@
 package notify
 
-import "github.com/dqxorg/ARTEX/sourceintel"
+import "github.com/dqxorg/chloe-sentinel/sourceintel"
 
 // Sanitize returns a copy of m whose free text carries no credential.
 //

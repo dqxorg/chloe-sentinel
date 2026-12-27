@@ -13,13 +13,13 @@ import (
 	"unicode"
 	"unicode/utf8"
 
-	"github.com/dqxorg/ARTEX/db"
+	"github.com/dqxorg/chloe-sentinel/db"
 )
 
 // WorkerFullOverviewEnv restores the legacy full-graph worker launch overview
 // when set to 1/true/on/yes, allowing direct A/B comparison against the
 // default intent-scoped projection.
-const WorkerFullOverviewEnv = "ARTEX_WORKER_FULL_OVERVIEW"
+const WorkerFullOverviewEnv = "CHLOE_SENTINEL_WORKER_FULL_OVERVIEW"
 
 func workerFullOverviewEnabled() bool {
 	switch strings.ToLower(strings.TrimSpace(os.Getenv(WorkerFullOverviewEnv))) {

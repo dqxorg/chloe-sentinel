@@ -16,9 +16,9 @@ import (
 	"time"
 
 	actool "github.com/Autumn-27/norma/tool"
-	"github.com/dqxorg/ARTEX/db"
-	"github.com/dqxorg/ARTEX/evidence"
-	"github.com/dqxorg/ARTEX/traffic"
+	"github.com/dqxorg/chloe-sentinel/db"
+	"github.com/dqxorg/chloe-sentinel/evidence"
+	"github.com/dqxorg/chloe-sentinel/traffic"
 )
 
 func cite(role, rawURL string, status int, body string, headers ...string) citedExchange {

@@ -9,7 +9,7 @@ import (
 	"sync"
 	"testing"
 
-	"github.com/dqxorg/ARTEX/db"
+	"github.com/dqxorg/chloe-sentinel/db"
 )
 
 func TestCreateGoalsNilTask(t *testing.T) {

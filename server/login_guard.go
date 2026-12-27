@@ -1,8 +1,8 @@
 package server
 
 import (
-	"github.com/dqxorg/ARTEX/db"
-	"github.com/dqxorg/ARTEX/traffic"
+	"github.com/dqxorg/chloe-sentinel/db"
+	"github.com/dqxorg/chloe-sentinel/traffic"
 )
 
 // taskLogins reads the accounts stored with a task for the login guard of the

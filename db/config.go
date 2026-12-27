@@ -9,7 +9,7 @@ import (
 	"strings"
 	"time"
 
-	"github.com/dqxorg/ARTEX/llmpolicy"
+	"github.com/dqxorg/chloe-sentinel/llmpolicy"
 )
 
 // ---------- LLM profiles ----------

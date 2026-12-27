@@ -12,8 +12,8 @@ import (
 	"testing"
 
 	actool "github.com/Autumn-27/norma/tool"
-	"github.com/dqxorg/ARTEX/traffic"
-	"github.com/dqxorg/ARTEX/wire"
+	"github.com/dqxorg/chloe-sentinel/traffic"
+	"github.com/dqxorg/chloe-sentinel/wire"
 )
 
 type agentWAFServer struct {

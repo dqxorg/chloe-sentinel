@@ -4,8 +4,8 @@ import (
 	"context"
 	"testing"
 
-	"github.com/dqxorg/ARTEX/agent"
-	"github.com/dqxorg/ARTEX/db"
+	"github.com/dqxorg/chloe-sentinel/agent"
+	"github.com/dqxorg/chloe-sentinel/db"
 )
 
 // Planner quiet-mode (#79): an edge round is dropped only when BOTH hold — the

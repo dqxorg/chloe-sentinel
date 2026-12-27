@@ -10,8 +10,8 @@ import (
 	"testing"
 	"time"
 
-	"github.com/dqxorg/ARTEX/intercept"
-	"github.com/dqxorg/ARTEX/sandbox"
+	"github.com/dqxorg/chloe-sentinel/intercept"
+	"github.com/dqxorg/chloe-sentinel/sandbox"
 )
 
 // The review on ac3bcc2 asked for a matrix test covering, among other forms,

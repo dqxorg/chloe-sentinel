@@ -22,11 +22,11 @@ import (
 	"unicode/utf8"
 
 	actool "github.com/Autumn-27/norma/tool"
-	"github.com/dqxorg/ARTEX/agent"
-	"github.com/dqxorg/ARTEX/db"
+	"github.com/dqxorg/chloe-sentinel/agent"
+	"github.com/dqxorg/chloe-sentinel/db"
 )
 
-// Clean-room re-verification (opt-in, ARTEX_CLEAN_ROOM_RETEST). The only place
+// Clean-room re-verification (opt-in, CHLOE_SENTINEL_CLEAN_ROOM_RETEST). The only place
 // that marks a finding verified is update_finding_report, once the quotes of the
 // report were found in the bound responses. With the switch on, a high or
 // critical finding that gets there is held as unverified, and a retest session
@@ -57,7 +57,7 @@ var errCleanRoomTimeout = errors.New("the clean-room session reached its time li
 // cleanRoomEnabled reads the switch, off by default. It is read when a report
 // is saved, so a change needs no new task.
 func cleanRoomEnabled() bool {
-	switch strings.ToLower(strings.TrimSpace(os.Getenv("ARTEX_CLEAN_ROOM_RETEST"))) {
+	switch strings.ToLower(strings.TrimSpace(os.Getenv("CHLOE_SENTINEL_CLEAN_ROOM_RETEST"))) {
 	case "1", "true", "on", "yes":
 		return true
 	}

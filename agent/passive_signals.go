@@ -9,7 +9,7 @@ import (
 	"strings"
 	"unicode/utf8"
 
-	"github.com/dqxorg/ARTEX/traffic"
+	"github.com/dqxorg/chloe-sentinel/traffic"
 )
 
 // PassiveSignalSummary is one compact, zero-LLM vulnerability lead derived

@@ -17,11 +17,11 @@ import (
 	"sync"
 	"time"
 
-	"github.com/dqxorg/ARTEX/agent"
-	"github.com/dqxorg/ARTEX/db"
-	"github.com/dqxorg/ARTEX/intercept"
-	"github.com/dqxorg/ARTEX/sandbox"
-	"github.com/dqxorg/ARTEX/traffic"
+	"github.com/dqxorg/chloe-sentinel/agent"
+	"github.com/dqxorg/chloe-sentinel/db"
+	"github.com/dqxorg/chloe-sentinel/intercept"
+	"github.com/dqxorg/chloe-sentinel/sandbox"
+	"github.com/dqxorg/chloe-sentinel/traffic"
 	"golang.org/x/net/html"
 )
 
@@ -36,7 +36,7 @@ var (
 )
 
 func allowFingerprintExtraProbes(goal, desc string) bool {
-	switch strings.ToLower(strings.TrimSpace(os.Getenv("ARTEX_FINGERPRINT_PROBES"))) {
+	switch strings.ToLower(strings.TrimSpace(os.Getenv("CHLOE_SENTINEL_FINGERPRINT_PROBES"))) {
 	case "1", "true", "on", "yes":
 		return true
 	case "0", "false", "off", "no":

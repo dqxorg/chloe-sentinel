@@ -14,8 +14,8 @@ import (
 	"time"
 
 	"github.com/Autumn-27/norma/llm"
-	"github.com/dqxorg/ARTEX/agent"
-	"github.com/dqxorg/ARTEX/db"
+	"github.com/dqxorg/chloe-sentinel/agent"
+	"github.com/dqxorg/chloe-sentinel/db"
 )
 
 type dreamerFixtureProvider struct {
@@ -1443,7 +1443,7 @@ func TestDreamerLongTextsStayWithinLimits(t *testing.T) {
 	for name, text := range map[string]string{
 		"three-byte characters": strings.Repeat("\u6f22", 1450), // within 1500 characters, over 4096 bytes
 		"four-byte characters":  strings.Repeat("\U0001F512", 3000),
-		"data marker":           strings.Repeat("ARTEX_DATA ", 400),
+		"data marker":           strings.Repeat("CHLOE_DATA ", 400),
 		"escaped by JSON":       strings.Repeat("<", 4000),
 		"control characters":    strings.Repeat("\x01", 4000),
 	} {
@@ -1451,7 +1451,7 @@ func TestDreamerLongTextsStayWithinLimits(t *testing.T) {
 			task := newTask(t)
 			worker := strings.Repeat("<", 128)
 			if name == "data marker" {
-				worker = strings.Repeat("ARTEX_DATA", 12) // over 128 bytes once neutralised
+				worker = strings.Repeat("CHLOE_DATA", 12) // over 128 bytes once neutralised
 			}
 			first := mustDreamerActivity(t, task, db.Activity{Kind: "tool_result", Worker: worker, Detail: text})
 			fact := mustDreamerFact(t, task, map[string]any{"summary": text, "confidence": "observed", "source": text, "provenance": text, "provenance_note": text + "end"})

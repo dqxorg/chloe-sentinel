@@ -18,12 +18,12 @@ import (
 	"sync"
 	"time"
 
-	"github.com/dqxorg/ARTEX/agent"
-	"github.com/dqxorg/ARTEX/db"
-	"github.com/dqxorg/ARTEX/egress"
-	"github.com/dqxorg/ARTEX/guard"
-	"github.com/dqxorg/ARTEX/jepa"
-	"github.com/dqxorg/ARTEX/traffic"
+	"github.com/dqxorg/chloe-sentinel/agent"
+	"github.com/dqxorg/chloe-sentinel/db"
+	"github.com/dqxorg/chloe-sentinel/egress"
+	"github.com/dqxorg/chloe-sentinel/guard"
+	"github.com/dqxorg/chloe-sentinel/jepa"
+	"github.com/dqxorg/chloe-sentinel/traffic"
 )
 
 const (
@@ -421,7 +421,7 @@ func jepaHoldMessage(adv jepa.Advice) string {
 	if adv.Code == jepa.CodePredictedBlock {
 		expects = "the target to refuse this request"
 	}
-	return fmt.Sprintf("[ARTEX platform advisory, not target defense] The world model held this call back once: it expects %s "+
+	return fmt.Sprintf("[Chloe Sentinel platform advisory, not target defense] The world model held this call back once: it expects %s "+
 		"(code %s, p_noop %.2f, p_block %.2f, uncertainty %.2f). The call was not sent. This is a prediction, not a rule and not a finding: "+
 		"send the same call again and it runs.", expects, adv.Code, adv.Score.PNoop, adv.Score.PBlock, adv.Score.Uncertainty)
 }

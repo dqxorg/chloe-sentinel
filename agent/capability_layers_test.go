@@ -6,7 +6,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/dqxorg/ARTEX/db"
+	"github.com/dqxorg/chloe-sentinel/db"
 )
 
 // The longest path the hops allow is within the limit, and the scope layers never

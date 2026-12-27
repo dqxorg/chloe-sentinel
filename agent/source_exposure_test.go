@@ -12,8 +12,8 @@ import (
 	"testing"
 	"time"
 
-	"github.com/dqxorg/ARTEX/db"
-	"github.com/dqxorg/ARTEX/sourceintel"
+	"github.com/dqxorg/chloe-sentinel/db"
+	"github.com/dqxorg/chloe-sentinel/sourceintel"
 )
 
 // exposureTask gives the test a task of its own in the shared registry, and a

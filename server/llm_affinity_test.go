@@ -8,8 +8,8 @@ import (
 	"net/http/httptest"
 	"testing"
 
-	"github.com/dqxorg/ARTEX/db"
-	"github.com/dqxorg/ARTEX/llmpolicy"
+	"github.com/dqxorg/chloe-sentinel/db"
+	"github.com/dqxorg/chloe-sentinel/llmpolicy"
 )
 
 func TestAffinityInputCompatibility(t *testing.T) {
@@ -267,10 +267,10 @@ func TestProfileAffinityReadFailureStatus(t *testing.T) {
 
 func TestEnvAffinityDefaultsOff(t *testing.T) {
 	skipWithoutDSN(t)
-	t.Setenv("ARTEX_LLM_PROVIDER", "openai")
-	t.Setenv("ARTEX_LLM_MODEL", "env-affinity-test")
-	t.Setenv("ARTEX_LLM_BASE_URL", "https://tokenhub.tencentmaas.com/v1")
-	t.Setenv("ARTEX_LLM_PROXY", "")
+	t.Setenv("CHLOE_SENTINEL_LLM_PROVIDER", "openai")
+	t.Setenv("CHLOE_SENTINEL_LLM_MODEL", "env-affinity-test")
+	t.Setenv("CHLOE_SENTINEL_LLM_BASE_URL", "https://tokenhub.tencentmaas.com/v1")
+	t.Setenv("CHLOE_SENTINEL_LLM_PROXY", "")
 	t.Setenv("OPENAI_API_KEY", "test-key")
 	m, err := NewManager(t.TempDir(), "")
 	if err != nil {

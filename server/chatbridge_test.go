@@ -10,8 +10,8 @@ import (
 	"testing"
 	"time"
 
-	"github.com/dqxorg/ARTEX/chatbridge"
-	"github.com/dqxorg/ARTEX/db"
+	"github.com/dqxorg/chloe-sentinel/chatbridge"
+	"github.com/dqxorg/chloe-sentinel/db"
 )
 
 // fakeBridgeTransport is an in-memory chat app. The runner tests use their

@@ -17,15 +17,15 @@ import (
 // or `go build` fails in the image with "no required module provides package"
 // while every local build and test still passes.
 func TestSandboxDockerfilesCopyEveryModulePackageTheyBuild(t *testing.T) {
-	const module = "github.com/dqxorg/ARTEX"
+	const module = "github.com/dqxorg/chloe-sentinel"
 	cases := []struct {
 		dockerfile string
 		roots      []string
 	}{
-		{"Dockerfile.runner", []string{"cmd/artex-runner"}},
-		{"Dockerfile.egress-proxy", []string{"cmd/artex-egress-proxy"}},
-		{"Dockerfile.worker", []string{"cmd/artex-exec-wrap", "cmd/artex-nmap", "cmd/artex-adb-relay", "cmd/artex-adb-broker", "cmd/artex-adb", "cmd/artex-android-surface"}},
-		{"Dockerfile.mcp-rea", []string{"cmd/artex-mcp-bridge", "cmd/artex-exec-wrap", "cmd/artex-adb-broker", "cmd/artex-adb"}},
+		{"Dockerfile.runner", []string{"cmd/chloe-sentinel-runner"}},
+		{"Dockerfile.egress-proxy", []string{"cmd/chloe-sentinel-egress-proxy"}},
+		{"Dockerfile.worker", []string{"cmd/chloe-sentinel-exec-wrap", "cmd/chloe-sentinel-nmap", "cmd/chloe-sentinel-adb-relay", "cmd/chloe-sentinel-adb-broker", "cmd/chloe-sentinel-adb", "cmd/chloe-sentinel-android-surface"}},
+		{"Dockerfile.mcp-rea", []string{"cmd/chloe-sentinel-mcp-bridge", "cmd/chloe-sentinel-exec-wrap", "cmd/chloe-sentinel-adb-broker", "cmd/chloe-sentinel-adb"}},
 	}
 	for _, tc := range cases {
 		t.Run(tc.dockerfile, func(t *testing.T) {

@@ -12,14 +12,14 @@ import (
 	"strconv"
 	"time"
 
-	"github.com/dqxorg/ARTEX/db"
-	"github.com/dqxorg/ARTEX/traffic"
-	"github.com/dqxorg/ARTEX/traffic/rewrite"
+	"github.com/dqxorg/chloe-sentinel/db"
+	"github.com/dqxorg/chloe-sentinel/traffic"
+	"github.com/dqxorg/chloe-sentinel/traffic/rewrite"
 )
 
 // --- capture-proxy constrained Go tampering hooks (P4.2) ---
 // Global configuration, operator/admin only, never exposed as an agent tool.
-// Execution is opt-in behind ARTEX_TAMPER_HOOKS_ENABLED=1 (off by default).
+// Execution is opt-in behind CHLOE_SENTINEL_TAMPER_HOOKS_ENABLED=1 (off by default).
 
 type tamperHookReq struct {
 	Name     string           `json:"name"`
@@ -131,7 +131,7 @@ func (m *Manager) tamperHookDTO(row db.TrafficTamperHook) tamperHookDTO {
 }
 
 // reloadTamperHooks compiles enabled hooks into an immutable snapshot and swaps
-// it onto the capture proxy. When ARTEX_TAMPER_HOOKS_ENABLED is off (default),
+// it onto the capture proxy. When CHLOE_SENTINEL_TAMPER_HOOKS_ENABLED is off (default),
 // zero hooks are loaded and the proxy receives nil (baseline fast path).
 func (m *Manager) reloadTamperHooks() {
 	m.hookMu.Lock()

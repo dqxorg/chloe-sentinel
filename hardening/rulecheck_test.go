@@ -7,8 +7,8 @@ import (
 	"strconv"
 	"testing"
 
-	"github.com/dqxorg/ARTEX/db"
-	"github.com/dqxorg/ARTEX/intercept"
+	"github.com/dqxorg/chloe-sentinel/db"
+	"github.com/dqxorg/chloe-sentinel/intercept"
 )
 
 // parseHardeningRules extracts the [hardening] INSERT tuples directly from

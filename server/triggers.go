@@ -3,7 +3,7 @@ package server
 import (
 	"net/http"
 
-	"github.com/dqxorg/ARTEX/db"
+	"github.com/dqxorg/chloe-sentinel/db"
 )
 
 // ---------- P3 agent triggers (custom agents only) ----------

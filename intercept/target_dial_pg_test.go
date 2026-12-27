@@ -11,7 +11,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/dqxorg/ARTEX/db"
+	"github.com/dqxorg/chloe-sentinel/db"
 )
 
 // Step 2.1 against PostgreSQL: a connection no pin covers at the dial opens or

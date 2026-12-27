@@ -13,8 +13,8 @@ import (
 	"time"
 
 	"github.com/Autumn-27/norma/llm"
-	"github.com/dqxorg/ARTEX/agent"
-	"github.com/dqxorg/ARTEX/db"
+	"github.com/dqxorg/chloe-sentinel/agent"
+	"github.com/dqxorg/chloe-sentinel/db"
 )
 
 // thenFailingProvider runs one command, then every model call fails with err.
@@ -81,7 +81,7 @@ func TestUnfinishedIntentLeavesAnAutomaticCheckpoint(t *testing.T) {
 	} {
 		t.Run(name, func(t *testing.T) {
 			if name == "sweep loop" {
-				t.Setenv("ARTEX_GATE_CONSTANT_STRICT", "1") // without it a sweep ends no run in Turbo mode
+				t.Setenv("CHLOE_SENTINEL_GATE_CONSTANT_STRICT", "1") // without it a sweep ends no run in Turbo mode
 			}
 			f := newTargetScopeFixture(t)
 			task := f.newTask(t)

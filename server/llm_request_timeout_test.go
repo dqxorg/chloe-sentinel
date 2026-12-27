@@ -11,9 +11,9 @@ import (
 	"time"
 
 	"github.com/Autumn-27/norma/llm"
-	"github.com/dqxorg/ARTEX/agent"
-	"github.com/dqxorg/ARTEX/db"
-	"github.com/dqxorg/ARTEX/llmpool"
+	"github.com/dqxorg/chloe-sentinel/agent"
+	"github.com/dqxorg/chloe-sentinel/db"
+	"github.com/dqxorg/chloe-sentinel/llmpool"
 )
 
 func TestConnectionConfirmsProfileTimeout(t *testing.T) {
@@ -577,7 +577,7 @@ func TestProfileChatCacheRejectsLateBuild(t *testing.T) {
 }
 
 func TestConfigFromProfileRequestTimeout(t *testing.T) {
-	t.Setenv("ARTEX_LLM_RESPONSE_HEADER_TIMEOUT", "45s")
+	t.Setenv("CHLOE_SENTINEL_LLM_RESPONSE_HEADER_TIMEOUT", "45s")
 	cases := []struct {
 		seconds    int
 		want       time.Duration

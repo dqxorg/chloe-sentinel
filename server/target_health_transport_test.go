@@ -14,8 +14,8 @@ import (
 	"testing"
 	"time"
 
-	"github.com/dqxorg/ARTEX/sandbox"
-	"github.com/dqxorg/ARTEX/traffic"
+	"github.com/dqxorg/chloe-sentinel/sandbox"
+	"github.com/dqxorg/chloe-sentinel/traffic"
 )
 
 func TestTargetHealthEgressAuditFeedsTransportHealth(t *testing.T) {

@@ -8,7 +8,7 @@ import (
 	"fmt"
 	"slices"
 
-	"github.com/dqxorg/ARTEX/sidequestion"
+	"github.com/dqxorg/chloe-sentinel/sidequestion"
 	"github.com/google/uuid"
 )
 

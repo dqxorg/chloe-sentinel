@@ -9,9 +9,9 @@ import (
 	"sync/atomic"
 	"testing"
 
-	"github.com/dqxorg/ARTEX/agent"
-	"github.com/dqxorg/ARTEX/db"
-	"github.com/dqxorg/ARTEX/sandbox"
+	"github.com/dqxorg/chloe-sentinel/agent"
+	"github.com/dqxorg/chloe-sentinel/db"
+	"github.com/dqxorg/chloe-sentinel/sandbox"
 )
 
 func setTestSandboxRequired(t *testing.T) {
@@ -60,7 +60,7 @@ func TestFingerprintTargetSandboxBlocksUnscopedLoopbackWithGateOff(t *testing.T)
 		t.Fatalf("unexpected error: %v", err)
 	}
 	if hits.Load() != 0 {
-		t.Fatalf("internal loopback target was reached %d times despite ARTEX_SANDBOX=required", hits.Load())
+		t.Fatalf("internal loopback target was reached %d times despite CHLOE_SENTINEL_SANDBOX=required", hits.Load())
 	}
 }
 

@@ -11,7 +11,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/dqxorg/ARTEX/db"
+	"github.com/dqxorg/chloe-sentinel/db"
 )
 
 // Step 1.9: every redirect hop of a platform-owned client goes through the gate.

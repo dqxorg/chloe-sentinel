@@ -28,16 +28,16 @@
 # Named volumes persist across rebuilds. /app/skills is seeded from the image's
 # baked skills the first time the volume is created; later image skill updates do
 # not overwrite it. Inspect or refresh the volumes from the host with, e.g.:
-#   docker compose -f docker-compose.yml -f docker-compose.desktop.yml cp artex:/app/data ./data
-#   docker compose -f docker-compose.yml -f docker-compose.desktop.yml cp ./skills/. artex:/app/skills
+#   docker compose -f docker-compose.yml -f docker-compose.desktop.yml cp chloe-sentinel:/app/data ./data
+#   docker compose -f docker-compose.yml -f docker-compose.desktop.yml cp ./skills/. chloe-sentinel:/app/skills
 services:
-  artex:
-    # The base file already passes ARTEX_FRAME_ANCESTORS into the artex
+  chloe-sentinel:
+    # The base file already passes CHLOE_SENTINEL_FRAME_ANCESTORS into the chloe-sentinel
     # service, but the overlay is also used on its own in the desktop flow;
     # forward it explicitly so the embedding allowlist is never silently lost.
     environment:
-      ARTEX_FRAME_ANCESTORS: ${ARTEX_FRAME_ANCESTORS:-}
-    # Overrides the base artex bind mounts by container path: these three named
+      CHLOE_SENTINEL_FRAME_ANCESTORS: ${CHLOE_SENTINEL_FRAME_ANCESTORS:-}
+    # Overrides the base chloe-sentinel bind mounts by container path: these three named
     # volumes replace ./data, ./keys and ./skills. pgdata and everything else are
     # inherited from the base file unchanged.
     volumes:
@@ -45,7 +45,7 @@ services:
       - keys:/app/keys
       - skills:/app/skills
 
-  artex-runner:
+  chloe-sentinel-runner:
     # The runner shares the panel's skills volume read-only into every worker.
     volumes:
       - skills:/app/skills:ro

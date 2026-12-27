@@ -3,7 +3,7 @@ package server
 import (
 	"testing"
 
-	"github.com/dqxorg/ARTEX/db"
+	"github.com/dqxorg/chloe-sentinel/db"
 )
 
 func TestAssetLabelBracketsIPv6WithPort(t *testing.T) {

@@ -7,8 +7,8 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/dqxorg/ARTEX/agent"
-	"github.com/dqxorg/ARTEX/traffic"
+	"github.com/dqxorg/chloe-sentinel/agent"
+	"github.com/dqxorg/chloe-sentinel/traffic"
 )
 
 func recordUnowned(t *testing.T, s *Server, e traffic.ExternalExchange) {

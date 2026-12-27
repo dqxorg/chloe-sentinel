@@ -13,7 +13,7 @@ import (
 
 	"github.com/Autumn-27/norma/skill"
 
-	"github.com/dqxorg/ARTEX/db"
+	"github.com/dqxorg/chloe-sentinel/db"
 )
 
 type skillUsageCaptureDriver struct {

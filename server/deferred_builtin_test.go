@@ -13,10 +13,10 @@ import (
 	"testing"
 
 	"github.com/Autumn-27/norma/llm"
-	"github.com/dqxorg/ARTEX/agent"
-	"github.com/dqxorg/ARTEX/db"
-	"github.com/dqxorg/ARTEX/intercept"
-	"github.com/dqxorg/ARTEX/traffic"
+	"github.com/dqxorg/chloe-sentinel/agent"
+	"github.com/dqxorg/chloe-sentinel/db"
+	"github.com/dqxorg/chloe-sentinel/intercept"
+	"github.com/dqxorg/chloe-sentinel/traffic"
 )
 
 // specialisedTools are the tools that the option defers: those named here and every
@@ -84,8 +84,8 @@ func TestDeferredBuiltinToolsInWorkerRuns(t *testing.T) {
 	}
 	g.m.traffic = tr // the traffic and wire tools need the capture
 	// Configured, so that the ghidra_* tools are in every list.
-	t.Setenv("ARTEX_GHIDRA_URL", "http://127.0.0.1:9")
-	t.Setenv("ARTEX_TOOL_RAG", "")
+	t.Setenv("CHLOE_SENTINEL_GHIDRA_URL", "http://127.0.0.1:9")
+	t.Setenv("CHLOE_SENTINEL_TOOL_RAG", "")
 	wireTools(g.m.pg, g.s.buildDomainReg(), g.m.TrafficEnabled)
 
 	type run struct {
@@ -96,7 +96,7 @@ func TestDeferredBuiltinToolsInWorkerRuns(t *testing.T) {
 	}
 	work := func(option, summary string, calls ...scriptedCall) run {
 		t.Helper()
-		t.Setenv("ARTEX_DEFERRED_BUILTIN_TOOLS", option)
+		t.Setenv("CHLOE_SENTINEL_DEFERRED_BUILTIN_TOOLS", option)
 		p := &requestLog{toolScript: &toolScript{calls: calls, results: make(chan string, len(calls)+1)}}
 		if _, err := task.Store.AddIntent(map[string]any{"summary": summary}, 1, nil, "planner"); err != nil {
 			t.Fatal(err)
@@ -159,7 +159,7 @@ func TestDeferredBuiltinToolsInWorkerRuns(t *testing.T) {
 	if other := work("on", "decompile the native library of the app"); other.tools != on.tools {
 		t.Error("option on: the lists of two workers differ")
 	}
-	t.Setenv("ARTEX_TOOL_RAG", "on")
+	t.Setenv("CHLOE_SENTINEL_TOOL_RAG", "on")
 	if other := work("on", "decompile the native library of the app"); other.tools != on.tools {
 		t.Error("option on with tool RAG: the list depends on the intent")
 	}

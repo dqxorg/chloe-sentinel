@@ -6,11 +6,11 @@ import (
 	"strings"
 
 	actool "github.com/Autumn-27/norma/tool"
-	"github.com/dqxorg/ARTEX/intercept"
+	"github.com/dqxorg/chloe-sentinel/intercept"
 )
 
 // deferredBuiltinEnv: "1"/"true"/"on"/"yes" enables; anything else (incl. unset) = off.
-const deferredBuiltinEnv = "ARTEX_DEFERRED_BUILTIN_TOOLS"
+const deferredBuiltinEnv = "CHLOE_SENTINEL_DEFERRED_BUILTIN_TOOLS"
 
 // Norma's own text beside the names tells the model to prefer its core tools.
 const deferredBuiltinNote = "\n\n**Specialised built-in tools**: the built-in tools named in <available-deferred-tools> belong to your normal toolset. When the work fits one (a scanner output file, an APK or a source tree, a native binary, recorded traffic to compare, a CVE or CWE id), use it instead of doing the same by hand: load what you need once with SearchExtraTools (query \"select:NAME_A,NAME_B\"), then call it with ExecuteExtraTool."

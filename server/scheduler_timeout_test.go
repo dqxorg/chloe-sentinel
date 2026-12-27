@@ -3,7 +3,7 @@ package server
 import (
 	"testing"
 
-	"github.com/dqxorg/ARTEX/db"
+	"github.com/dqxorg/chloe-sentinel/db"
 )
 
 // Tasks time out in deadline order, not in id order: a task created later with

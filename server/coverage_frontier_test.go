@@ -4,7 +4,7 @@ import (
 	"context"
 	"testing"
 
-	"github.com/dqxorg/ARTEX/db"
+	"github.com/dqxorg/chloe-sentinel/db"
 )
 
 // runPlannerLoop starts the planner loop of task and stops it when the test ends.

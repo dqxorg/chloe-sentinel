@@ -3,7 +3,7 @@ package server
 import (
 	"net/http"
 
-	"github.com/dqxorg/ARTEX/server/perm"
+	"github.com/dqxorg/chloe-sentinel/server/perm"
 )
 
 // apiMux is the /api/ mux plus the permission recorded for each pattern.

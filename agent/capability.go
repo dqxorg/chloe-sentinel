@@ -11,7 +11,7 @@ import (
 	"sync/atomic"
 
 	actool "github.com/Autumn-27/norma/tool"
-	"github.com/dqxorg/ARTEX/db"
+	"github.com/dqxorg/chloe-sentinel/db"
 )
 
 var capabilityStrictOverride atomic.Int32 // 0=env, 1=shadow(false), 2=strict(true)
@@ -37,7 +37,7 @@ func capabilityStrictEnabled() bool {
 	case 2:
 		return true
 	default:
-		return os.Getenv("ARTEX_CAPABILITY_STRICT") == "1"
+		return os.Getenv("CHLOE_SENTINEL_CAPABILITY_STRICT") == "1"
 	}
 }
 

@@ -5,7 +5,7 @@ import (
 	"slices"
 	"testing"
 
-	"github.com/dqxorg/ARTEX/internal/managementnet"
+	"github.com/dqxorg/chloe-sentinel/internal/managementnet"
 )
 
 // TestNeverListCoversEveryMetadataEndpoint checks the whole shared list at once

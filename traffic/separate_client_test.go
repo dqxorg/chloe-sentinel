@@ -9,7 +9,7 @@ import (
 	"sync"
 	"testing"
 
-	"github.com/dqxorg/ARTEX/egress"
+	"github.com/dqxorg/chloe-sentinel/egress"
 	mproxy "github.com/lqqyt2423/go-mitmproxy/proxy"
 )
 

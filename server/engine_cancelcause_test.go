@@ -6,7 +6,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/dqxorg/ARTEX/agent"
+	"github.com/dqxorg/chloe-sentinel/agent"
 )
 
 func TestWaitBlocksUntilDetachedInflightEnds(t *testing.T) {

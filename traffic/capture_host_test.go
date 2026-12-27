@@ -18,10 +18,10 @@ import (
 	"testing"
 	"time"
 
-	"github.com/dqxorg/ARTEX/egress"
-	"github.com/dqxorg/ARTEX/internal/testnet"
-	"github.com/dqxorg/ARTEX/sandbox"
-	"github.com/dqxorg/ARTEX/traffic/rewrite"
+	"github.com/dqxorg/chloe-sentinel/egress"
+	"github.com/dqxorg/chloe-sentinel/internal/testnet"
+	"github.com/dqxorg/chloe-sentinel/sandbox"
+	"github.com/dqxorg/chloe-sentinel/traffic/rewrite"
 	mproxy "github.com/lqqyt2423/go-mitmproxy/proxy"
 )
 

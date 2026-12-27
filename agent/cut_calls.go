@@ -22,7 +22,7 @@ import (
 // a marked call and says why.
 
 const (
-	cutCallKey   = "artex_cut_off_call"
+	cutCallKey   = "chloe_sentinel_cut_off_call"
 	cutByLimit   = "output token limit"
 	cutByStream  = "the reply was interrupted"
 	cutCallBegin = 200 // characters kept of what was received

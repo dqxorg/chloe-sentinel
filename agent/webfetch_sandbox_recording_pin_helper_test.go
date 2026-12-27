@@ -4,8 +4,8 @@ import (
 	"net"
 	"testing"
 
-	"github.com/dqxorg/ARTEX/internal/testnet"
-	"github.com/dqxorg/ARTEX/traffic"
+	"github.com/dqxorg/chloe-sentinel/internal/testnet"
+	"github.com/dqxorg/chloe-sentinel/traffic"
 )
 
 // registerRealRecordingProxy starts a recording proxy and registers it as the

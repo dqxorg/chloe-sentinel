@@ -20,7 +20,7 @@ import (
 	"slices"
 	"sort"
 
-	"github.com/dqxorg/ARTEX/db"
+	"github.com/dqxorg/chloe-sentinel/db"
 )
 
 // cgNode is the minimal node view the cold-graph algorithms need.
