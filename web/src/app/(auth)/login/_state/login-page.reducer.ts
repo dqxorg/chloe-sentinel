@@ -1,6 +1,12 @@
 import { mergePatch, setSlice } from "@/lib/reducers/slice";
 
+// The panel has one local account: the break-glass account the database is
+// seeded with. The backend looks the account up by this name, so it is the
+// account name and not the product's display name.
+export const DEFAULT_ACCOUNT = "CHLOE-SENTINEL";
+
 export type LoginForm = {
+  username: string;
   password: string;
   agreed: boolean;
 };
@@ -34,7 +40,7 @@ export type LoginPageAction =
   | { type: "submitFinished" };
 
 export const initialLoginPageState: LoginPageState = {
-  form: { password: "", agreed: false },
+  form: { username: DEFAULT_ACCOUNT, password: "", agreed: false },
   terms: { open: false, readToEnd: false },
   status: { checking: true, submitting: false, error: "" },
 };

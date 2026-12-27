@@ -21,7 +21,7 @@ import { initialLoginPageState, loginPageReducer } from "./_state/login-page.red
 export default function LoginPage() {
   const router = useRouter();
   const [state, dispatch] = useReducer(loginPageReducer, initialLoginPageState);
-  const { password, agreed } = state.form;
+  const { username, password, agreed } = state.form;
   const { open: termsOpen, readToEnd } = state.terms;
   const { checking, submitting: loading, error } = state.status;
   const termsBodyRef = useRef<HTMLDivElement>(null);
@@ -69,7 +69,7 @@ export default function LoginPage() {
     }
     dispatch({ type: "submitStarted" });
     try {
-      const { token } = await api.login("Chloe Sentinel", password);
+      const { token } = await api.login(username.trim(), password);
       auth.setToken(token);
       window.location.replace("/function/tasks");
     } catch {
@@ -125,7 +125,13 @@ export default function LoginPage() {
           <form onSubmit={handleSubmit} className="flex flex-col gap-4">
             <div className="space-y-1.5">
               <Label htmlFor="username">{t("Username")}</Label>
-              <Input id="username" value="Chloe Sentinel" readOnly className="bg-muted text-muted-foreground" />
+              <Input
+                id="username"
+                value={username}
+                onChange={(e) => dispatch({ type: "formChanged", patch: { username: e.target.value } })}
+                autoComplete="username"
+                spellCheck={false}
+              />
             </div>
             <div className="space-y-1.5">
               <Label htmlFor="password">{t("Password")}</Label>
@@ -159,7 +165,7 @@ export default function LoginPage() {
               </Label>
             </div>
             {error && <p className="text-sm text-destructive">{error}</p>}
-            <Button type="submit" className="w-full" disabled={loading || !password || !agreed}>
+            <Button type="submit" className="w-full" disabled={loading || !username.trim() || !password || !agreed}>
               {loading ? t("Signing in...") : t("Sign in")}
             </Button>
           </form>
