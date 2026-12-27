@@ -312,7 +312,7 @@ func TestPrincipalNotSetByRequest(t *testing.T) {
 		r.AddCookie(&http.Cookie{Name: "chloeSentinel_token", Value: chloeSentinelTok})
 		r.Header.Set("Content-Type", "application/json")
 	}
-	body := `{"id":1,"user_id":1,"username":"chloe-sentinel","approver":"chloe-sentinel","principal":{"UserID":1,"Username":"chloe-sentinel"}}`
+	body := `{"id":1,"user_id":1,"username":"CHLOE-SENTINEL","approver":"chloe-sentinel","principal":{"UserID":1,"Username":"chloe-sentinel"}}`
 	query := "?token=" + chloeSentinelTok + "&access_token=" + chloeSentinelTok + "&username=Chloe Sentinel&user_id=1"
 
 	for _, bearer := range []string{"", aliceTok} {

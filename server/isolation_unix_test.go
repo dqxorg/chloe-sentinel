@@ -179,13 +179,13 @@ func TestIsolationSpecUsesTheDSNHosts(t *testing.T) {
 	}{
 		{"postgres://chloe_sentinel:pw@db.internal:6543/chloe_sentinel?sslmode=disable", "db.internal:6543"},
 		{"postgres://chloe_sentinel:pw@db1.internal:6543,db2.internal:6544/chloe_sentinel?sslmode=prefer", "db1.internal:6543 db2.internal:6544"},
-		{"host=10.20.30.40 port=5433 user=chloe-sentinel password=pw dbname=chloe_sentinel", "10.20.30.40:5433"},
-		{"host=/var/run/postgresql user=chloe-sentinel dbname=chloe_sentinel", "/var/run/postgresql:5432"},
+		{"host=10.20.30.40 port=5433 user=chloe_sentinel password=pw dbname=chloe_sentinel", "10.20.30.40:5433"},
+		{"host=/var/run/postgresql user=chloe_sentinel dbname=chloe_sentinel", "/var/run/postgresql:5432"},
 	} {
 		var got []string
 		for _, db := range isolationSpec(p, IsolationTargets{DSN: c.dsn}).DB {
 			got = append(got, fmt.Sprintf("%s:%d", db.Host, db.Port))
-			if db.User != "chloe-sentinel" || db.Database != "chloe-sentinel" {
+			if db.User != "chloe_sentinel" || db.Database != "chloe_sentinel" {
 				t.Errorf("%s: user %q database %q", c.dsn, db.User, db.Database)
 			}
 		}
@@ -292,7 +292,7 @@ func TestIsolationSpecHasNoPassword(t *testing.T) {
 			t.Errorf("%s missing from the unreadable files %v", want, spec.Unreadable)
 		}
 	}
-	if len(spec.DB) != 1 || spec.DB[0].Host != "postgres" || spec.DB[0].Port != 5432 || spec.DB[0].User != "chloe-sentinel" || spec.DB[0].Database != "chloe-sentinel" {
+	if len(spec.DB) != 1 || spec.DB[0].Host != "postgres" || spec.DB[0].Port != 5432 || spec.DB[0].User != "chloe_sentinel" || spec.DB[0].Database != "chloe_sentinel" {
 		t.Fatalf("db = %+v", spec.DB)
 	}
 	if spec.UID != 10001 || spec.GID != 10002 || spec.ServerPID != os.Getpid() {

@@ -95,5 +95,5 @@ CREATE INDEX IF NOT EXISTS idx_user_sessions_expires ON user_sessions (expires_a
 -- auth.password_hash, and a copy here would go stale as soon as the password
 -- changes. The change that moves login onto this table moves the hash with it.
 INSERT INTO users (username, display_name, source, is_break_glass)
-VALUES ('chloe-sentinel', 'Chloe Sentinel', 'local', TRUE)
+VALUES ('CHLOE-SENTINEL', 'Chloe Sentinel', 'local', TRUE)
 ON CONFLICT ((lower(username))) DO NOTHING;

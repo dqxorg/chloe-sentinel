@@ -39,7 +39,7 @@ func rerunUsersMigration(t *testing.T, d *DB, dsn string) *DB {
 
 func mustBreakGlass(t *testing.T, d *DB) *User {
 	t.Helper()
-	u, err := d.GetUserByUsername("chloe-sentinel")
+	u, err := d.GetUserByUsername("CHLOE-SENTINEL")
 	if err != nil {
 		t.Fatal(err)
 	}
