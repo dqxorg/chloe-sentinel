@@ -30,6 +30,9 @@ and maintain the changes that matter to us here.
    - PostgreSQL identity `artex` → `chloe_sentinel` (role, database, DSN user and path).
    - The break-glass account is `CHLOE-SENTINEL` (upstream's was the uppercase `ARTEX`), in the
      code, the `0029_users.sql` seed and the tests.
+   - The console's login form sends that account name, and the username field is editable
+     instead of pinned. Upstream pinned the field to `ARTEX`, which was its account name; the
+     rename had left the display name there, so every login failed with 401.
    - The data-envelope marker stem is `CHLOE_DATA` (upstream's `ARTEX_DATA`): same width, so the
      per-part caps still cut the same text. Its neutralised form is
      `chloe-data-marker-removed`.
