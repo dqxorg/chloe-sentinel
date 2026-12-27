@@ -28,9 +28,12 @@ cat > "$tmp/chloe-sentinel" <<'FAKE'
 cd "$(dirname "$0")" || exit 1
 n=$(($(cat runs 2>/dev/null || echo 0) + 1))
 echo "$n" > runs
+# The trap goes up before pid.$n is published: the test sends SIGTERM as soon
+# as it sees that file, and a signal that arrives before the trap is installed
+# kills the fake without its event, which reads as a failed test.
+trap 'echo "run $n got SIGTERM" >> events; exit 0' TERM
 echo "$$" > "pid.$n"
 [ "$n" -le "$(cat crashes)" ] && exit 1
-trap 'echo "run $n got SIGTERM" >> events; exit 0' TERM
 while :; do sleep 0.1; done
 FAKE
 chmod +x "$tmp/chloe-sentinel"

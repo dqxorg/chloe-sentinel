@@ -39,13 +39,18 @@ and maintain the changes that matter to us here.
    - Bot handles `@artex-bot` → `@chloe-sentinel-bot`, Telegram `Artex_Bot` → `Chloe_Sentinel_Bot`.
    - Repository URLs, release badges, release-check API and the UI release link now point at
      `github.com/dqxorg/chloe-sentinel`.
-2. **One upstream bug fixed.** `jepa/sink_linux_test.go` forces a partial archive write by
-   lowering the process-wide `RLIMIT_FSIZE`. The testing framework writes a test log next to
-   the build output whenever the test cache is on — which is the case in CI, where `go test`
-   runs without `-count=1` — and that log is a regular file under the same limit. Its flush
-   failed with `file too large`, the framework exited 2, and the `jepa` package was reported
-   as failed although every test had passed. The scenario now runs in a child process, which
-   has no test log of its own, so the lowered limit cannot outlive it.
+2. **Two upstream bugs fixed.**
+   - `jepa/sink_linux_test.go` forces a partial archive write by lowering the process-wide
+     `RLIMIT_FSIZE`. The testing framework writes a test log next to the build output whenever
+     the test cache is on — which is the case in CI, where `go test` runs without `-count=1` —
+     and that log is a regular file under the same limit. Its flush failed with `file too
+     large`, the framework exited 2, and the `jepa` package was reported as failed although
+     every test had passed. The scenario now runs in a child process, which has no test log
+     of its own, so the lowered limit cannot outlive it.
+   - `scripts/test-start-sh.sh` published the fake supervisor's pid file before installing its
+     `SIGTERM` trap. The test sends `SIGTERM` as soon as it sees that file, so a signal landing
+     in the gap killed the fake without its event and the test failed at random on a loaded
+     runner. The trap now goes up before the pid file is published.
 3. **Fork policy** (this file) and the banner at the top of `README.md`.
 
 `CHANGELOG.md` is intentionally left as upstream wrote it: it is the historical release record
