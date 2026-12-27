@@ -186,7 +186,7 @@ func TestCVELookupToolFramesUntrustedRecord(t *testing.T) {
 		t.Fatal(err)
 	}
 	text := result.Flatten()
-	if !strings.Contains(text, "field=cve_lookup") || !strings.Contains(text, lookupRecord) || !strings.Contains(text, "[[END_CHLOE_SENTINEL_DATA nonce=") {
+	if !strings.Contains(text, "field=cve_lookup") || !strings.Contains(text, lookupRecord) || !strings.Contains(text, "[[END_CHLOE_DATA nonce=") {
 		t.Fatalf("CVE data is not fully framed: %q", text)
 	}
 }
@@ -201,18 +201,18 @@ func TestCVELookupToolKeepsEnvelopeWhenRecordIsLarge(t *testing.T) {
 		t.Fatal(err)
 	}
 	text := result.Flatten()
-	if !strings.Contains(text, `"record_included":false`) || !strings.Contains(text, "[[END_CHLOE_SENTINEL_DATA nonce=") {
+	if !strings.Contains(text, `"record_included":false`) || !strings.Contains(text, "[[END_CHLOE_DATA nonce=") {
 		t.Fatalf("large-result envelope was lost: %q", text)
 	}
 }
 
 func TestCVELookupToolCapsRenderedEnvelopeAfterNeutralization(t *testing.T) {
-	record := `{"cveMetadata":{"cveId":"CVE-2025-23296"},"description":"` + strings.Repeat("CHLOE_SENTINEL_DATA ", 800) + `"}`
+	record := `{"cveMetadata":{"cveId":"CVE-2025-23296"},"description":"` + strings.Repeat("CHLOE_DATA ", 1300) + `"}`
 	if len(record) >= cveLookupMaxToolRecordBytes {
 		t.Fatalf("fixture raw record is too large: %d bytes", len(record))
 	}
 	text := cveLookupResult(dataEnvelope{nonce: "fixed"}, "CVE-2025-23296", record).Flatten()
-	if !strings.Contains(text, `"record_included":false`) || !strings.Contains(text, "[[END_CHLOE_SENTINEL_DATA nonce=fixed]]") {
+	if !strings.Contains(text, `"record_included":false`) || !strings.Contains(text, "[[END_CHLOE_DATA nonce=fixed]]") {
 		t.Fatalf("rendered-result cap lost the complete envelope: %q", text)
 	}
 }

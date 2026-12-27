@@ -27,7 +27,7 @@ import (
 
 func TestValidateEnvRejectsForbiddenPatternsAndOversizedValues(t *testing.T) {
 	forbidden := []string{
-		"CHLOE_SENTINEL_PG_DSN", "CHLOE_SENTINEL_RUNNER_TOKEN", "chloeSentinel_secret",
+		"CHLOE_SENTINEL_PG_DSN", "CHLOE_SENTINEL_RUNNER_TOKEN", "chloe_sentinel_secret",
 		"OPENAI_API_KEY", "JWT_KEY", "AUTH_TOKEN", "DB_PASSWORD", "CLIENT_SECRET",
 		"PGHOST", "PGPASSWORD", "PGUSER",
 		"AWS_ACCESS_KEY_ID", "GCP_PROJECT", "AZURE_CLIENT_ID",

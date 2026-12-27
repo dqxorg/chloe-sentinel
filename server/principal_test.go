@@ -309,7 +309,7 @@ func TestPrincipalNotSetByRequest(t *testing.T) {
 			"Remote-User", "X-Auth-Request-User", "X-Auth-Request-Email", "X-Principal", "X-Webauth-User", "X-Forwarded-Email"} {
 			r.Header.Set(name, chloeSentinelUsername)
 		}
-		r.AddCookie(&http.Cookie{Name: "chloeSentinel_token", Value: chloeSentinelTok})
+		r.AddCookie(&http.Cookie{Name: "chloe_sentinel_token", Value: chloeSentinelTok})
 		r.Header.Set("Content-Type", "application/json")
 	}
 	body := `{"id":1,"user_id":1,"username":"CHLOE-SENTINEL","approver":"chloe-sentinel","principal":{"UserID":1,"Username":"chloe-sentinel"}}`

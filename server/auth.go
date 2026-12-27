@@ -726,7 +726,7 @@ func (s *Server) approver(r *http.Request) string {
 // carry reusable session credentials, including for SSE. A cookie is never a
 // session either: the browser attaches cookies to requests a foreign page makes,
 // while a bearer token is put there by the caller. The console sends the bearer
-// header on every API call; its chloeSentinel_token cookie only tells the Next.js
+// header on every API call; its chloe_sentinel_token cookie only tells the Next.js
 // route guard (web/src/proxy.ts) that a login happened.
 func parseBearerToken(header string) string {
 	scheme, rest, ok := strings.Cut(strings.TrimSpace(header), " ")

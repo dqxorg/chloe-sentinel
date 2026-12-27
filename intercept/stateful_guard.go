@@ -38,7 +38,7 @@ const (
 
 	DefaultLeaseWait     = 120 * time.Second
 	MaxLeaseWait         = 300 * time.Second
-	leaseSummaryMaxRunes = 160
+	leaseSummaryMaxRunes = 192
 )
 
 // StatefulGuardEnabled reports whether the stateful target guard is enabled

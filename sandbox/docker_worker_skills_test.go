@@ -112,15 +112,15 @@ func TestWorkerMountsRunnerSkillsBindReadOnly(t *testing.T) {
 
 func TestWorkerMountsRunnerSkillsVolumeReadOnly(t *testing.T) {
 	volume := []mountPair{
-		{Type: "volume", Name: "chloeSentinel_skills", Source: "/var/lib/docker/volumes/chloeSentinel_skills/_data", Destination: "/app/skills"},
+		{Type: "volume", Name: "chloe_sentinel_skills", Source: "/var/lib/docker/volumes/chloe_sentinel_skills/_data", Destination: "/app/skills"},
 	}
 	for name, hostConfig := range map[string]map[string]any{
-		"HostConfig.Mounts": {"Mounts": []map[string]any{{"Type": "volume", "Source": "chloeSentinel_skills", "Target": "/app/skills", "ReadOnly": true}}},
-		"HostConfig.Binds":  {"Binds": []string{"chloeSentinel_skills:/app/skills:ro"}},
+		"HostConfig.Mounts": {"Mounts": []map[string]any{{"Type": "volume", "Source": "chloe_sentinel_skills", "Target": "/app/skills", "ReadOnly": true}}},
+		"HostConfig.Binds":  {"Binds": []string{"chloe_sentinel_skills:/app/skills:ro"}},
 	} {
 		t.Run(name, func(t *testing.T) {
 			got := skillsBinds(workerBindsForInspect(t, map[string]any{"Mounts": volume, "HostConfig": hostConfig}))
-			if want := []string{"chloeSentinel_skills:/app/skills:ro"}; !slices.Equal(got, want) {
+			if want := []string{"chloe_sentinel_skills:/app/skills:ro"}; !slices.Equal(got, want) {
 				t.Fatalf("worker skills binds = %q, want %q", got, want)
 			}
 		})
@@ -131,7 +131,7 @@ func TestWorkerMountsRunnerSkillsVolumeReadOnly(t *testing.T) {
 // no proof the whole volume is mounted, so the worker keeps the image's skills.
 func TestWorkerSkipsRunnerSkillsVolumeWithoutMountSpec(t *testing.T) {
 	got := skillsBinds(workerBinds(t, []mountPair{
-		{Type: "volume", Name: "chloeSentinel_data", Source: "/var/lib/docker/volumes/chloeSentinel_data/_data", Destination: "/app/skills"},
+		{Type: "volume", Name: "chloe_sentinel_data", Source: "/var/lib/docker/volumes/chloe_sentinel_data/_data", Destination: "/app/skills"},
 	}))
 	if len(got) != 0 {
 		t.Fatalf("worker skills binds = %q, want none without HostConfig.Mounts or HostConfig.Binds", got)
@@ -151,10 +151,10 @@ func TestWorkerKeepsImageSkillsWithoutRunnerMount(t *testing.T) {
 func TestWorkerSkipsRunnerSkillsVolumeSubpath(t *testing.T) {
 	got := skillsBinds(workerBindsForInspect(t, map[string]any{
 		"Mounts": []mountPair{
-			{Type: "volume", Name: "chloeSentinel_data", Source: "/var/lib/docker/volumes/chloeSentinel_data/_data", Destination: "/app/skills"},
+			{Type: "volume", Name: "chloe_sentinel_data", Source: "/var/lib/docker/volumes/chloe_sentinel_data/_data", Destination: "/app/skills"},
 		},
 		"HostConfig": map[string]any{"Mounts": []map[string]any{{
-			"Type": "volume", "Source": "chloeSentinel_data", "Target": "/app/skills", "ReadOnly": true,
+			"Type": "volume", "Source": "chloe_sentinel_data", "Target": "/app/skills", "ReadOnly": true,
 			"VolumeOptions": map[string]any{"Subpath": "skills"},
 		}}},
 	}))
@@ -185,7 +185,7 @@ func TestWorkerSkipsRunnerSkillsInChloeSentinelDirs(t *testing.T) {
 }
 
 func TestWorkerSkipsRunnerSkillsBindInSystemDirs(t *testing.T) {
-	for _, src := range []string{"/etc", "/etc/chloe-sentinel/skills", "/root/.ssh/skills", "/run/skills", "/var/run/skills", "/proc/1/root", "/sys/kernel", "/dev/shm/skills", "/var/lib/docker/volumes/chloeSentinel_data/_data", "/var"} {
+	for _, src := range []string{"/etc", "/etc/chloe-sentinel/skills", "/root/.ssh/skills", "/run/skills", "/var/run/skills", "/proc/1/root", "/sys/kernel", "/dev/shm/skills", "/var/lib/docker/volumes/chloe_sentinel_data/_data", "/var"} {
 		t.Run(src, func(t *testing.T) {
 			got := skillsBinds(workerBinds(t, []mountPair{
 				{Type: "bind", Source: src, Destination: "/app/skills"},
@@ -227,8 +227,8 @@ func TestWorkerSkipsRunnerSkillsBindInRootHome(t *testing.T) {
 // a relative bind source would be read as a volume name.
 func TestWorkerSkipsRunnerSkillsWithoutAbsoluteSource(t *testing.T) {
 	for name, m := range map[string]mountPair{
-		"volume empty":    {Type: "volume", Name: "chloeSentinel_skills"},
-		"volume relative": {Type: "volume", Name: "chloeSentinel_skills", Source: "volumes/chloeSentinel_skills/_data"},
+		"volume empty":    {Type: "volume", Name: "chloe_sentinel_skills"},
+		"volume relative": {Type: "volume", Name: "chloe_sentinel_skills", Source: "volumes/chloe_sentinel_skills/_data"},
 		"bind empty":      {Type: "bind"},
 		"bind relative":   {Type: "bind", Source: "skills"},
 	} {
@@ -236,7 +236,7 @@ func TestWorkerSkipsRunnerSkillsWithoutAbsoluteSource(t *testing.T) {
 			m.Destination = "/app/skills"
 			got := skillsBinds(workerBindsForInspect(t, map[string]any{
 				"Mounts":     []mountPair{m},
-				"HostConfig": map[string]any{"Binds": []string{"chloeSentinel_skills:/app/skills:ro"}},
+				"HostConfig": map[string]any{"Binds": []string{"chloe_sentinel_skills:/app/skills:ro"}},
 			}))
 			if len(got) != 0 {
 				t.Fatalf("worker skills binds = %q, want none for source %q", got, m.Source)

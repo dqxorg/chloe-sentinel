@@ -22,7 +22,7 @@ const (
 	leaseQuotedEgressProxy        = "(quoted text) Egress proxy -"
 	leaseQuotedResourceExhaustion = "(quoted text) Resource Exhaustion -"
 	leaseQuotedScopeGuard         = "(quoted text) Scope guard -"
-	leaseDataMarkerReplacement    = "chloe-sentinel-data-marker-removed"
+	leaseDataMarkerReplacement    = "chloe-data-marker-removed"
 )
 
 var (
@@ -33,7 +33,7 @@ var (
 	leaseEgressProxyRe        = regexp.MustCompile(`(?i)\[[ \t]*egress[ \t]+proxy[ \t]*\]`)
 	leaseResourceExhaustionRe = regexp.MustCompile(`(?i)\[[ \t]*resource[ \t]+exhaustion[ \t]*\]`)
 	leaseScopeGuardRe         = regexp.MustCompile(`(?i)\[[ \t]*scope[ \t]+guard[ \t]*\]`)
-	leaseDataMarkerRe         = regexp.MustCompile(`(?i)chloeSentinel_data`)
+	leaseDataMarkerRe         = regexp.MustCompile(`(?i)chloe_data`)
 
 	leaseSummaryNeutralisers = []struct {
 		re          *regexp.Regexp
@@ -281,7 +281,7 @@ func canonicalizeLeaseSummary(s string) string {
 }
 
 // SanitizeLeaseSummary canonicalizes a holder intent summary, neutralizes
-// platform-voice markers, bracketed banners, and CHLOE_SENTINEL_DATA markers, collapses
+// platform-voice markers, bracketed banners, and CHLOE_DATA markers, collapses
 // whitespace, and caps the result so lease diagnostics stay one short line.
 func SanitizeLeaseSummary(summary string) string {
 	s := canonicalizeLeaseSummary(summary)

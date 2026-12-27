@@ -150,7 +150,7 @@ func TestApplyLandlockHint(t *testing.T) {
 // the request boundary: a retried command may not smuggle CHLOE_SENTINEL_LANDLOCK into
 // the exec, because every CHLOE_SENTINEL_* name is a validation error.
 func TestExecEnvCannotChangeThePolicy(t *testing.T) {
-	for _, name := range []string{"CHLOE_SENTINEL_LANDLOCK", "chloeSentinel_landlock"} {
+	for _, name := range []string{"CHLOE_SENTINEL_LANDLOCK", "chloe_sentinel_landlock"} {
 		req := ExecRequest{Argv: []string{"id"}, Env: map[string]string{name: LandlockOff}}
 		err := ValidateExecRequest(&req)
 		if !errors.Is(err, ErrBadRequest) {

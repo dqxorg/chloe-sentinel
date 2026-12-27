@@ -39,7 +39,7 @@ func isolateTimeoutTestDB(t *testing.T) {
 	if err != nil {
 		t.Fatalf("parse PostgreSQL DSN: %v", err)
 	}
-	dbName := fmt.Sprintf("chloeSentinel_tc_%d_%d_%d", os.Getpid(), time.Now().Unix()%100000, timeoutTestDBSeq.Add(1))
+	dbName := fmt.Sprintf("chloe_sentinel_tc_%d_%d_%d", os.Getpid(), time.Now().Unix()%100000, timeoutTestDBSeq.Add(1))
 	isoURL := *u
 	isoURL.Path = "/" + dbName
 	adminURL := *u

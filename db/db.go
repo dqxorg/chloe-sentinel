@@ -113,7 +113,7 @@ func DSN() (dsn, source string, err error) {
 }
 
 // SuffixTestDatabase rewrites the CHLOE_SENTINEL_PG_DSN environment variable so its
-// database name carries the given suffix (chloe-sentinel -> chloeSentinel_agent). Called from
+// database name carries the given suffix (chloe-sentinel -> chloe_sentinel_agent). Called from
 // package TestMain functions so every go test package runs against its own
 // database: parallel package processes then cannot contend on the same tables
 // (the under-load deadlock family, #80). No-op when CHLOE_SENTINEL_PG_DSN is unset —

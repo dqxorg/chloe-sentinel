@@ -550,11 +550,11 @@ func TestLineLongEmojiLinkKeepsTitle(t *testing.T) {
 	// 36 units of prefix + 2,417 emoji = a 4,870-unit tail (2,453 runes). A
 	// rune count would think 2,447 units remain for the body; there are 30.
 	m.Items[0].DetailURL = "https://chloe-sentinel.local/" + strings.Repeat("🍎", 2417)
-	if got := utf16Size(detailPrefix + m.Items[0].DetailURL); got != 4870 {
-		t.Fatalf("test setup: tail is %d units, want 4870", got)
+	if got := utf16Size(detailPrefix + m.Items[0].DetailURL); got != 4879 {
+		t.Fatalf("test setup: tail is %d units, want 4879", got)
 	}
 	title := markdownTitle(m)
-	if utf16Size(title) <= lineTextLimit-4870 {
+	if utf16Size(title) <= lineTextLimit-4879 {
 		t.Fatalf("test setup: title (%d units) must not fit in the 30 units the old code left", utf16Size(title))
 	}
 	text, _ := lineText(m)

@@ -648,8 +648,8 @@ func TestObservationBlindspotsBoundedSizeAndTruncationNoDB(t *testing.T) {
 		}
 	})
 
-	t.Run("adversarial CHLOE_SENTINEL_DATA marker spam stays within byte cap", func(t *testing.T) {
-		spam := strings.Repeat("CHLOE_SENTINEL_DATA_", 12)
+	t.Run("adversarial CHLOE_DATA marker spam stays within byte cap", func(t *testing.T) {
+		spam := strings.Repeat("CHLOE_DATA_", 12)
 		env := newDataEnvelope()
 		block := renderObservationBlindspots([]ObservationBlindspot{{
 			FactID:   1,
