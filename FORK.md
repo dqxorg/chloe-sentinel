@@ -28,6 +28,11 @@ and maintain the changes that matter to us here.
    - Helm chart `deploy/helm/artex` → `deploy/helm/chloe-sentinel` (chart name, helper templates
      `chloe-sentinel.labels` / `.selector` / `.fullname`, label prefixes).
    - PostgreSQL identity `artex` → `chloe_sentinel` (role, database, DSN user and path).
+   - The break-glass account is `CHLOE-SENTINEL` (upstream's was the uppercase `ARTEX`), in the
+     code, the `0029_users.sql` seed and the tests.
+   - The data-envelope marker stem is `CHLOE_DATA` (upstream's `ARTEX_DATA`): same width, so the
+     per-part caps still cut the same text. Its neutralised form is
+     `chloe-data-marker-removed`.
    - Internal wire contracts renamed: `_artexExchangeId` → `_chloeSentinelExchangeId` (HAR),
      `__artex_enc` → `__chloe_sentinel_enc` (sealed envelope), `__artex-exec-drop` →
      `__chloe-sentinel-exec-drop`, `__artex-isolation-probe` → `__chloe-sentinel-isolation-probe`.
