@@ -82,15 +82,15 @@ var (
 	}{
 		{
 			id: "intercept_reason",
-			re: regexp.MustCompile(`(?i)^\[[ \t]*chloe-sentinel[ \t]+platform[ \t]+control[ \t]*,[ \t]*not[ \t]+target[ \t]+defense[ \t]*\][ \t]+this[ \t]+call[ \t]+was[ \t]+intercepted[ \t]+by[ \t]+the[ \t]+platform\.[ \t]+reason[ \t]*:[ \t]*`),
+			re: regexp.MustCompile(`(?i)^\[[ \t]*chloe[ \t]+sentinel[ \t]+platform[ \t]+control[ \t]*,[ \t]*not[ \t]+target[ \t]+defense[ \t]*\][ \t]+this[ \t]+call[ \t]+was[ \t]+intercepted[ \t]+by[ \t]+the[ \t]+platform\.[ \t]+reason[ \t]*:[ \t]*`),
 		},
 		{
 			id: "intercept_only",
-			re: regexp.MustCompile(`(?i)^\[[ \t]*chloe-sentinel[ \t]+platform[ \t]+control[ \t]*,[ \t]*not[ \t]+target[ \t]+defense[ \t]*\][ \t]+this[ \t]+call[ \t]+was[ \t]+intercepted[ \t]+by[ \t]+the[ \t]+platform\.?[ \t]*`),
+			re: regexp.MustCompile(`(?i)^\[[ \t]*chloe[ \t]+sentinel[ \t]+platform[ \t]+control[ \t]*,[ \t]*not[ \t]+target[ \t]+defense[ \t]*\][ \t]+this[ \t]+call[ \t]+was[ \t]+intercepted[ \t]+by[ \t]+the[ \t]+platform\.?[ \t]*`),
 		},
 		{
 			id: "platform_control",
-			re: regexp.MustCompile(`(?i)^\[[ \t]*chloe-sentinel[ \t]+platform[ \t]+control[ \t]*,[ \t]*not[ \t]+target[ \t]+defense[ \t]*\][ \t]*`),
+			re: regexp.MustCompile(`(?i)^\[[ \t]*chloe[ \t]+sentinel[ \t]+platform[ \t]+control[ \t]*,[ \t]*not[ \t]+target[ \t]+defense[ \t]*\][ \t]*`),
 		},
 		{
 			id: "budget_reached",

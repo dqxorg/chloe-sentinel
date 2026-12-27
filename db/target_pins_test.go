@@ -89,7 +89,7 @@ func approveTarget(t *testing.T, d *DB, scope TargetScopeRef, host string, port 
 	if !created {
 		t.Fatalf("a request for %s:%d was already open", host, port)
 	}
-	pin, ok, err := d.ResolveTargetRequest(id, true, "chloe-sentinel", "198.51.100.9")
+	pin, ok, err := d.ResolveTargetRequest(id, true, "Chloe Sentinel", "198.51.100.9")
 	if err != nil || !ok || pin == nil {
 		t.Fatalf("approve %s:%d: pin=%+v ok=%v err=%v", host, port, pin, ok, err)
 	}
@@ -248,11 +248,11 @@ func TestTargetRequestNewRowAfterDecision(t *testing.T) {
 	if again, made := openTargetRequest(t, d, scope, "app.example.com", 443, "203.0.113.7"); made || again != first {
 		t.Fatalf("second call got id=%d created=%v, want to attach to %d", again, made, first)
 	}
-	if pin, ok, err := d.ResolveTargetRequest(first, false, "chloe-sentinel", "198.51.100.9"); err != nil || !ok || pin != nil {
+	if pin, ok, err := d.ResolveTargetRequest(first, false, "Chloe Sentinel", "198.51.100.9"); err != nil || !ok || pin != nil {
 		t.Fatalf("deny: pin=%+v ok=%v err=%v", pin, ok, err)
 	}
 	// A second decision on the same row is refused and changes nothing.
-	if _, ok, err := d.ResolveTargetRequest(first, true, "chloe-sentinel", "198.51.100.9"); err != nil || ok {
+	if _, ok, err := d.ResolveTargetRequest(first, true, "Chloe Sentinel", "198.51.100.9"); err != nil || ok {
 		t.Fatalf("second decision: ok=%v err=%v, want refused", ok, err)
 	}
 	if pins, err := d.ListTargetPins(scope); err != nil || len(pins) != 0 {
@@ -284,7 +284,7 @@ func TestCloseTargetRequestsOnlyClosesPendingTargetsInScope(t *testing.T) {
 	other := TargetScopeRef{TaskID: targetTask(t, d, TaskCreateOptions{}).ID}
 	closed, _ := openTargetRequest(t, d, scope, "close.example.com", 443, "203.0.113.7")
 	decided, _ := openTargetRequest(t, d, scope, "decided.example.com", 443, "203.0.113.8")
-	if _, ok, err := d.ResolveTargetRequest(decided, false, "chloe-sentinel", "198.51.100.9"); err != nil || !ok {
+	if _, ok, err := d.ResolveTargetRequest(decided, false, "Chloe Sentinel", "198.51.100.9"); err != nil || !ok {
 		t.Fatalf("pre-decide row: ok=%v err=%v", ok, err)
 	}
 	otherID, _ := openTargetRequest(t, d, other, "other.example.com", 443, "203.0.113.9")
@@ -345,7 +345,7 @@ FOR EACH ROW EXECUTE FUNCTION test_refuse_target_pin()`); err != nil {
 	}
 
 	id, _ := openTargetRequest(t, d, scope, host, 443, "203.0.113.99")
-	if pin, ok, err := d.ResolveTargetRequest(id, true, "chloe-sentinel", "198.51.100.9"); err == nil || ok || pin != nil {
+	if pin, ok, err := d.ResolveTargetRequest(id, true, "Chloe Sentinel", "198.51.100.9"); err == nil || ok || pin != nil {
 		t.Fatalf("approval with a failing pin insert: pin=%+v ok=%v err=%v, want an error", pin, ok, err)
 	}
 	row, err := d.GetInterceptPending(id)
@@ -361,7 +361,7 @@ FOR EACH ROW EXECUTE FUNCTION test_refuse_target_pin()`); err != nil {
 	if _, err := d.Exec(`DROP TRIGGER test_refuse_target_pin ON target_pins`); err != nil {
 		t.Fatal(err)
 	}
-	if pin, ok, err := d.ResolveTargetRequest(id, true, "chloe-sentinel", "198.51.100.9"); err != nil || !ok || pin == nil || pin.Version != 2 {
+	if pin, ok, err := d.ResolveTargetRequest(id, true, "Chloe Sentinel", "198.51.100.9"); err != nil || !ok || pin == nil || pin.Version != 2 {
 		t.Fatalf("approval after the failure was removed: pin=%+v ok=%v err=%v", pin, ok, err)
 	}
 }
@@ -379,7 +379,7 @@ func TestResolveTargetRequestRefusesApprovalAfterTaskGateDisabled(t *testing.T) 
 		t.Fatalf("disable target gate: task=%+v err=%v", updated, err)
 	}
 
-	if pin, ok, err := d.ResolveTargetRequest(id, true, "chloe-sentinel", "198.51.100.9"); !errors.Is(err, ErrTargetGateDisabled) || ok || pin != nil {
+	if pin, ok, err := d.ResolveTargetRequest(id, true, "Chloe Sentinel", "198.51.100.9"); !errors.Is(err, ErrTargetGateDisabled) || ok || pin != nil {
 		t.Fatalf("late approval: pin=%+v ok=%v err=%v, want ErrTargetGateDisabled", pin, ok, err)
 	}
 	detail, err := d.GetInterceptDetail(id)
@@ -423,7 +423,7 @@ func TestResolveTargetRequestWaitsForTaskGateLock(t *testing.T) {
 	done := make(chan resolveResult, 1)
 	go func() {
 		close(started)
-		pin, ok, err := d.ResolveTargetRequest(id, true, "chloe-sentinel", "198.51.100.9")
+		pin, ok, err := d.ResolveTargetRequest(id, true, "Chloe Sentinel", "198.51.100.9")
 		done <- resolveResult{pin: pin, ok: ok, err: err}
 	}()
 	<-started
@@ -1045,7 +1045,7 @@ func TestResolveInterceptByRecordsApprover(t *testing.T) {
 		return id
 	}
 	id := create()
-	if ok, err := d.ResolveInterceptBy(id, "allowed", "allow", "user approved execution", "human", "chloe-sentinel", "198.51.100.9"); err != nil || !ok {
+	if ok, err := d.ResolveInterceptBy(id, "allowed", "allow", "user approved execution", "human", "Chloe Sentinel", "198.51.100.9"); err != nil || !ok {
 		t.Fatalf("resolve: ok=%v err=%v", ok, err)
 	}
 	got, err := d.GetInterceptDetail(id)
@@ -1080,7 +1080,7 @@ func TestTargetPinRefusesEmptyAddressList(t *testing.T) {
 		if !created {
 			t.Fatalf("%s: the request was not created", name)
 		}
-		pin, ok, err := d.ResolveTargetRequest(id, true, "chloe-sentinel", "198.51.100.9")
+		pin, ok, err := d.ResolveTargetRequest(id, true, "Chloe Sentinel", "198.51.100.9")
 		if !errors.Is(err, ErrTargetPinEmpty) || ok || pin != nil {
 			t.Fatalf("%s: approval of an empty address list: pin=%+v ok=%v err=%v, want ErrTargetPinEmpty", name, pin, ok, err)
 		}
@@ -1091,7 +1091,7 @@ func TestTargetPinRefusesEmptyAddressList(t *testing.T) {
 		if pins, err := d.ListTargetPins(scope); err != nil || len(pins) != 0 {
 			t.Fatalf("%s: pins after the refused approval = %+v, %v; want none", name, pins, err)
 		}
-		if _, ok, err := d.ResolveTargetRequest(id, false, "chloe-sentinel", "198.51.100.9"); err != nil || !ok {
+		if _, ok, err := d.ResolveTargetRequest(id, false, "Chloe Sentinel", "198.51.100.9"); err != nil || !ok {
 			t.Fatalf("%s: denying the request: ok=%v err=%v", name, ok, err)
 		}
 	}
@@ -1099,7 +1099,7 @@ func TestTargetPinRefusesEmptyAddressList(t *testing.T) {
 	// The key has a pin with addresses: an empty request does not re-issue it.
 	v1 := approveTarget(t, d, scope, host, 443, "203.0.113.7")
 	id, _ := openTargetRequest(t, d, scope, host, 443)
-	if pin, ok, err := d.ResolveTargetRequest(id, true, "chloe-sentinel", "198.51.100.9"); !errors.Is(err, ErrTargetPinEmpty) || ok || pin != nil {
+	if pin, ok, err := d.ResolveTargetRequest(id, true, "Chloe Sentinel", "198.51.100.9"); !errors.Is(err, ErrTargetPinEmpty) || ok || pin != nil {
 		t.Fatalf("empty request on a pinned key: pin=%+v ok=%v err=%v, want ErrTargetPinEmpty", pin, ok, err)
 	}
 	pins, err := d.ListTargetPins(scope)
@@ -1107,7 +1107,7 @@ func TestTargetPinRefusesEmptyAddressList(t *testing.T) {
 		t.Fatalf("pins = %+v, %v; want v1 active and untouched", pins, err)
 	}
 	// Blank entries are dropped from a list that has addresses.
-	if _, ok, err := d.ResolveTargetRequest(id, false, "chloe-sentinel", "198.51.100.9"); err != nil || !ok {
+	if _, ok, err := d.ResolveTargetRequest(id, false, "Chloe Sentinel", "198.51.100.9"); err != nil || !ok {
 		t.Fatal(ok, err)
 	}
 	v2 := approveTarget(t, d, scope, host, 443, "", "203.0.113.8")

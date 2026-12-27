@@ -296,7 +296,7 @@ var (
 	waitQuotedPlatformVoiceMarkers = []string{
 		"(quoted text) blocked by hook -",
 		"(quoted text) blocked by platform notice -",
-		"(quoted text) chloe-sentinel platform control -",
+		"(quoted text) Chloe Sentinel platform control -",
 		"(quoted text) budget reached -",
 		"(quoted text) egress proxy -",
 		"(quoted text) resource exhaustion -",
