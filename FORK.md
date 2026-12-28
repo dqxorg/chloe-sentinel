@@ -60,6 +60,8 @@ and maintain the changes that matter to us here.
    defence that closes it, plus incident-response runbooks.
    [`docs/SECURITY-AUDIT.md`](docs/SECURITY-AUDIT.md) records what this fork connects to, the
    supply-chain posture of the code it was built from, the findings and how they were handled.
+   `scripts/seed-playbook-templates.py` loads the playbook's scenarios into the console as task
+   templates, so an operator picks a scenario instead of copying it out of a document.
 
 `CHANGELOG.md` is intentionally left as upstream wrote it: it is the historical release record
 of the upstream project and is not rewritten to point at this fork. The translated READMEs,

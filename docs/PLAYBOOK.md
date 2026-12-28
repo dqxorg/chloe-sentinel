@@ -113,6 +113,24 @@ authorisation header removed, a 200 where a 403 was expected. The console's
 clean-room retest reproduces a recorded exchange in a separate session; use it
 before you call a high or critical finding verified.
 
+### 0.8 Loading the playbook into the console
+
+The scenarios are also **task templates**, so you pick one instead of copying
+text out of a document. The seeder parses this file — the playbook stays the
+single source of truth — and creates one template per scenario:
+
+```bash
+CHLOE_SENTINEL_URL=http://127.0.0.1:1234 \
+CHLOE_SENTINEL_USER=CHLOE-SENTINEL \
+scripts/seed-playbook-templates.py
+```
+
+It asks for the account password, is safe to run twice (existing templates are
+left alone), and prints what it created. After that the templates are in the
+task form's template picker on the **Tasks** page: choose one, pick the scope,
+and run it. `--dry-run` prints what would be created without touching the
+console.
+
 ---
 
 ## Part 1 — Preflight: make the deployment safe before testing anything
