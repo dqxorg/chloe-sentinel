@@ -20,7 +20,7 @@ script in the same pull request.
 | --- | --- | --- | --- |
 | 0:00 to 0:08 | Chloe Sentinel logo and console screenshot | Install Chloe Sentinel in three commands | Chloe Sentinel is self-hosted and installs with Docker Compose. |
 | 0:08 to 0:20 | Requirement card | Docker Desktop or Docker Engine, Compose v2, buildx. An LLM key is optional at install time. | You need Docker with Compose v2 and buildx. PostgreSQL comes with the stack. |
-| 0:20 to 0:38 | Terminal: clone, enter, copy env | `git clone`, `cd Chloe Sentinel`, `cp .env.example .env` | Clone the repository and create your environment file. |
+| 0:20 to 0:38 | Terminal: clone, enter, copy env | `git clone`, `cd chloe-sentinel`, `cp .env.example .env` | Clone the repository and create your environment file. |
 | 0:38 to 0:48 | Editor open on `.env`, cursor on `POSTGRES_PASSWORD` | Set `POSTGRES_PASSWORD` and `CHLOE_SENTINEL_RUNNER_TOKEN` | Set a database password and the runner token. Add an LLM key here or later in the UI. |
 | 0:48 to 1:05 | Terminal: compose build, compose up, compose ps | `docker compose build chloe-sentinel chloe-sentinel-runner`, `docker compose --profile build-only build chloe-sentinel-worker chloe-sentinel-egress-proxy`, `docker compose up -d`, `docker compose ps` | Build the stack images — the second command builds the sandbox images the runner starts per task. Three containers come up: Chloe Sentinel, its runner and PostgreSQL. |
 | 1:05 to 1:20 | Terminal: log grep, then browser at localhost:8787 | `docker compose logs chloe-sentinel \| grep "Setup token"` | The logs print a one-time setup token. Open localhost port 8787 and paste it. |
@@ -32,7 +32,7 @@ script in the same pull request.
 
 ```bash
 git clone https://github.com/dqxorg/chloe-sentinel.git
-cd Chloe Sentinel
+cd chloe-sentinel
 cp .env.example .env
 # edit .env: POSTGRES_PASSWORD=change-me-please, and after CHLOE_SENTINEL_RUNNER_TOKEN= paste what
 # `openssl rand -hex 32` prints in a shell (Compose runs no command it finds in .env)

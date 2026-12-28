@@ -58,7 +58,7 @@ justify it, and every autonomous action passes through scope rules, approval gat
 
 ```bash
 git clone https://github.com/dqxorg/chloe-sentinel.git
-cd Chloe Sentinel
+cd chloe-sentinel
 cp .env.example .env            # set POSTGRES_PASSWORD, CHLOE_SENTINEL_RUNNER_TOKEN (and optionally an LLM key)
 docker compose build chloe-sentinel chloe-sentinel-runner
 docker compose --profile build-only build chloe-sentinel-worker chloe-sentinel-egress-proxy
@@ -76,6 +76,10 @@ printed at startup:
 ```bash
 docker compose logs chloe-sentinel | grep "Setup token"
 ```
+
+> **New here?** [`docs/USER-MANUAL.md`](docs/USER-MANUAL.md) is the step-by-step book: start the
+> panel, set the admin password, connect the model, write the scope, run a task, read the
+> finding, retest.
 
 > **On Docker Desktop for Windows or macOS**, add the Desktop overlay so agent isolation holds:
 > run the two build commands above, then start with
@@ -400,7 +404,7 @@ worker remains confined to the intent it claimed.
 
 ```bash
 git clone https://github.com/dqxorg/chloe-sentinel.git
-cd Chloe Sentinel
+cd chloe-sentinel
 ./install.sh
 ```
 
@@ -421,7 +425,7 @@ Build from a checkout with Docker Compose:
 
 ```bash
 git clone https://github.com/dqxorg/chloe-sentinel.git
-cd Chloe Sentinel
+cd chloe-sentinel
 cp .env.example .env            # set POSTGRES_PASSWORD, optionally ANTHROPIC_API_KEY
 docker compose build chloe-sentinel chloe-sentinel-runner
 docker compose --profile build-only build chloe-sentinel-worker chloe-sentinel-egress-proxy
@@ -1111,7 +1115,7 @@ when the database holds encrypted secrets and no key is available.
 Daily cron example (03:20, operator crontab):
 
 ```
-20 3 * * * cd /path/to/Chloe Sentinel && scripts/backup.sh --with-data >> backups/backup.log 2>&1
+20 3 * * * cd /path/to/chloe-sentinel && scripts/backup.sh --with-data >> backups/backup.log 2>&1
 ```
 
 ### Updating and upgrading
@@ -1158,7 +1162,7 @@ Your data is unaffected: `./data`, the `pgdata` volume and `./skills` are not pa
 #### Option 1: one-click update script
 
 ```bash
-cd Chloe Sentinel
+cd chloe-sentinel
 ./update.sh
 ```
 
@@ -1169,7 +1173,7 @@ frontend static assets, then recompile `./chloe-sentinel`; restart the process f
 #### Option 2: Docker (Compose or GHCR image)
 
 ```bash
-cd Chloe Sentinel
+cd chloe-sentinel
 git pull
 docker compose build chloe-sentinel chloe-sentinel-runner
 docker compose --profile build-only build chloe-sentinel-worker chloe-sentinel-egress-proxy

@@ -32,7 +32,7 @@ add it later in the UI.
 
 ```bash
 git clone https://github.com/dqxorg/chloe-sentinel.git
-cd Chloe Sentinel
+cd chloe-sentinel
 ./install.sh
 ```
 
@@ -50,7 +50,7 @@ docker compose logs chloe-sentinel | grep "Setup token"
 
 ```bash
 git clone https://github.com/dqxorg/chloe-sentinel.git
-cd Chloe Sentinel
+cd chloe-sentinel
 [ -f .env ] || cp .env.example .env   # set POSTGRES_PASSWORD, optionally an LLM key
 # set CHLOE_SENTINEL_RUNNER_TOKEN too: Compose refuses to start while it is empty
 # (openssl rand -hex 32)

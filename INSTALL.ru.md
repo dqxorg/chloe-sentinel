@@ -24,7 +24,7 @@ Chloe Sentinel предназначен для самостоятельного 
 
 ```bash
 git clone https://github.com/dqxorg/chloe-sentinel.git
-cd Chloe Sentinel
+cd chloe-sentinel
 ./install.sh
 ```
 
@@ -40,7 +40,7 @@ docker compose logs chloe-sentinel | grep "Setup token"
 
 ```bash
 git clone https://github.com/dqxorg/chloe-sentinel.git
-cd Chloe Sentinel
+cd chloe-sentinel
 [ -f .env ] || cp .env.example .env   # обязательно задайте POSTGRES_PASSWORD и при необходимости ключ LLM
 # также задайте CHLOE_SENTINEL_RUNNER_TOKEN: Compose откажется запускаться, пока переменная пуста
 # (openssl rand -hex 32)
