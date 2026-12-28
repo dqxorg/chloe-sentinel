@@ -123,7 +123,9 @@ ensure_docker(){
   warn "docker not detected"
   case "$(uname -s)" in
     Linux)
-      if [ "$(ask 'Install Docker automatically? (y/n)' y)" = y ]; then
+      # The default is no: installing Docker means running a script fetched over
+      # the network as root. Say yes only when you have read what it does.
+      if [ "$(ask 'Install Docker automatically? (y/n)' n)" = y ]; then
         install_docker_linux
         sudo usermod -aG docker "$USER" || true
         if [ "$need_compose" != "0" ]; then
@@ -156,7 +158,20 @@ install_docker_linux(){
   fi
   case "$id" in
     ubuntu|debian|raspbian|centos|fedora|rhel|sles)
-      curl -fsSL https://get.docker.com | sh
+      # get.docker.com is a remote script that this installer runs as root. It is
+      # downloaded to a file first and its digest is printed, so the exact bytes
+      # that ran can be audited afterwards; it is not piped straight into a shell.
+      local script
+      script="$(mktemp)"
+      if ! curl -fsSL -o "$script" https://get.docker.com; then
+        rm -f "$script"
+        die "could not download https://get.docker.com"
+      fi
+      if command -v sha256sum >/dev/null 2>&1; then
+        info "get.docker.com sha256: $(sha256sum "$script" | cut -d' ' -f1)"
+      fi
+      sh "$script"
+      rm -f "$script"
       return ;;
   esac
   command -v apt-get >/dev/null 2>&1 \

@@ -55,6 +55,11 @@ and maintain the changes that matter to us here.
      in the gap killed the fake without its event and the test failed at random on a loaded
      runner. The trap now goes up before the pid file is published.
 3. **Fork policy** (this file) and the banner at the top of `README.md`.
+4. **Two documents added for this fork.** [`docs/PLAYBOOK.md`](docs/PLAYBOOK.md) is the operator
+   playbook: every attack scenario with the goal to paste, the evidence it must produce and the
+   defence that closes it, plus incident-response runbooks.
+   [`docs/SECURITY-AUDIT.md`](docs/SECURITY-AUDIT.md) records what this fork connects to, the
+   supply-chain posture of the code it was built from, the findings and how they were handled.
 
 `CHANGELOG.md` is intentionally left as upstream wrote it: it is the historical release record
 of the upstream project and is not rewritten to point at this fork. The translated READMEs,

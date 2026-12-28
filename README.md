@@ -1316,6 +1316,13 @@ Operational security properties:
 - **Untrusted tool output**: framed as data for every agent by default (prompt-injection boundary).
 - **Release integrity**: SHA-256 sums, CycloneDX SBOM and GitHub build provenance attestations for
   release archives.
+- **Outbound connections**: a fresh install makes no outbound request until an operator configures
+  a provider; the web-search backend, the update check and every notification channel are off by
+  default. What this fork can reach, and how it was checked, is in
+  [`docs/SECURITY-AUDIT.md`](docs/SECURITY-AUDIT.md).
+- **Scenarios**: the attack and defence playbook — every scenario with the goal to paste, the
+  evidence it must produce and the control that closes it — is in
+  [`docs/PLAYBOOK.md`](docs/PLAYBOOK.md).
 
 ---
 
