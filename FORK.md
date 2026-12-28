@@ -68,6 +68,11 @@ and maintain the changes that matter to us here.
    accounting. [`docs/LLM-PROVIDERS.md`](docs/LLM-PROVIDERS.md) explains the wiring, the
    allowlist the panel needs for a private model address, and the limits of the emulated tool
    calling.
+6. **Local deployment without Compose.** `scripts/run-runner.sh` runs the sandbox runner
+   against the host's Docker daemon, so the panel and the runner are host processes and only
+   the workers are containers. [`docs/LOCAL-RUN.md`](docs/LOCAL-RUN.md) covers the build, the
+   images, the `.env` this mode needs, the traffic-capture chain and what to check after a
+   start.
 
 `CHANGELOG.md` is intentionally left as upstream wrote it: it is the historical release record
 of the upstream project and is not rewritten to point at this fork. The translated READMEs,
