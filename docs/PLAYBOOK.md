@@ -128,7 +128,38 @@ slash in a URL would otherwise look like a path), an IPv4-mapped IPv6 range
 obeys the IPv4 `/16` floor, a bare TLD or public suffix is refused, and an
 IP range written with a dash (`1.2.3.4-5`) is refused — use CIDR.
 
-### 0.6 The task template
+### 0.6 How the scope is enforced
+
+The scope is not a filter applied afterwards; it is the permission the agent
+runs with. The chain, end to end:
+
+1. **You write the scope** on a company. The panel stores it as
+   `task_scope` rows marked `approved_by_operator = true` — set only through
+   the operator API/UI or by naming a company when the task is created.
+2. **The task inherits it** as its sandbox egress policy. Rows the *agent*
+   adds itself (a discovered asset, an expanded range) are coverage-only:
+   `approved_by_operator = false`, and they grant no egress.
+3. **Every tool that reaches the network is checked** — Bash, `WebFetch`, the
+   http tools and the shared browser all go through the sandbox dialer, which
+   checks the destination on every URL, on **every redirect hop** and on
+   every pinned dial. A name that resolves to loopback or a metadata address
+   is refused at the last moment, after DNS rebinding.
+4. **A destination outside the policy is refused**; with the target gate on, a
+   gated call instead **pauses for your approval** and waits.
+5. **A task with no approved scope denies all egress by default.** That is
+   the answer to "how do they use a scoped tool": they cannot, until someone
+   with the operator account writes the scope and attaches the company to the
+   task.
+
+Two consequences worth remembering:
+
+- the scope encodes **authorisation**, and the console trusts whoever holds
+  the account — a scope does not stop a deliberate operator, it stops an
+  agent from wandering;
+- the agent cannot widen its own boundary. If it discovers a new host, that
+  host is recorded but unreachable until you approve it.
+
+### 0.7 The task template
 
 ```
 Goal: <one sentence, the objective>
@@ -145,7 +176,7 @@ Two flags matter more than the goal text:
 - **Coverage mode** — trades cost for breadth. Use it for a first sweep of a
   wide scope, then switch back to goal mode for anything that needs care.
 
-### 0.7 What counts as evidence here
+### 0.8 What counts as evidence here
 
 A finding is only worth anything if a reader can replay it. Require, in every
 finding: the request (method, path, headers, body) and the response (status,
@@ -155,7 +186,7 @@ authorisation header removed, a 200 where a 403 was expected. The console's
 clean-room retest reproduces a recorded exchange in a separate session; use it
 before you call a high or critical finding verified.
 
-### 0.8 Loading the playbook into the console
+### 0.9 Loading the playbook into the console
 
 The scenarios are also **task templates**, so you pick one instead of copying
 text out of a document. The seeder parses this file — the playbook stays the
@@ -1234,6 +1265,56 @@ AGPL-3.0 §13: if other users interact with a modified Chloe Sentinel over a
 network, offer them the corresponding source. Our GitHub repository is that
 offer. Keep the upstream licence, the upstream attribution and the record of
 modifications intact — see [`FORK.md`](../FORK.md).
+
+### IR-09 · You are the target of someone else's scan
+
+You notice traffic that identifies an autonomous pentest tool and you want to
+know what it did, what it took, and how to stop it.
+
+**1. Confirm what you are seeing.** The strings a scan leaves, and where each
+one shows up:
+
+| Fingerprint | Where you see it | Whose request |
+|---|---|---|
+| `O=mitmproxy, CN=mitmproxy` as the TLS issuer | the certificate your server was presented | the tool's recording proxy intercepting your TLS |
+| `Go-http-client/1.1` as the User-Agent | your access log | the tool's own HTTP requests, when no custom UA is set |
+| `artex-update-check`, `artex-proxy-check`, `ARTEX-cve-lookup` | your access log | only if the tool's operator pointed those probes at you — the update check goes to a release API and the CVE lookup to a vulnerability database, not to a target |
+| `X-ARTEX-HAR-*` headers, `filename="artex-traffic.har"` | a HAR export | the panel, not your server |
+| `__artex-exec-drop`, `__artex-isolation-probe` | a process listing | inside the tool's own worker |
+
+The **MITM CA issuer** is the most reliable signal: a server that presents
+certificates signed by a proxy CA was scanned by a tool that decrypts traffic,
+and that is worth treating as a deliberate intrusion attempt rather than noise.
+In this fork the same signals read `chloe-sentinel-*`; the MITM CA is still
+`mitmproxy`, because that is what upstream's proxy is.
+
+**2. Work out what actually succeeded.** A scan is not a breach. From your
+logs, separate:
+
+- requests that returned `401`/`403` — the tool tried and was refused;
+- requests that returned `200` on administrative paths — the tool got in;
+- credential attempts, then successes — the tool cracked or reused something;
+- writes, uploads, or `PUT`/`DELETE` — the tool changed something;
+- data volume and destination — the tool sends what it observes to its model
+  provider, so your content may have left your network in the prompts.
+
+**3. Preserve.** Keep the raw access logs, the TLS session records and the
+WAF logs before rotating anything. You need them to scope the exposure, and
+the tool's own audit trail (tasks, traffic capture, findings) is the other
+half of the story — if the operator is someone you know, ask them for the
+export.
+
+**4. Contain, in this order.** Block the source addresses; rate-limit or WAF
+the paths that were hit; rotate any credential the scan actually obtained;
+check for persistence (a new account, a key, a scheduled job, a modified
+file). A scan that read your data is an incident; a scan that got `403`
+everywhere is a nuisance with a paper trail.
+
+**5. Decide about the operator.** If it was authorised, the scope they used
+should match what they touched — compare the hosts in their task scope with
+the hosts in your logs. A mismatch means they went out of scope: that is a
+conversation with them, and it is the one thing the target gate is supposed
+to have prevented.
 
 ---
 
