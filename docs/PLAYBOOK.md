@@ -202,7 +202,17 @@ It asks for the account password, is safe to run twice (existing templates are
 left alone), and prints what it created. After that the templates are in the
 task form's template picker on the **Tasks** page: choose one, pick the scope,
 and run it. `--dry-run` prints what would be created without touching the
-console.
+console, and `--update` refreshes templates whose content no longer matches
+the playbook.
+
+### 0.10 The model behind the agent
+
+The agent's turns come from an **LLM profile** — a provider, a model, a base
+URL and a key — and the panel contacts nothing until you configure one. If you
+want the model to run inside a **local OpenCode server** rather than against a
+provider directly, `scripts/opencode-llm-bridge.py` adapts OpenCode's session
+API to the Anthropic Messages API the console speaks. See
+[`LLM-PROVIDERS.md`](LLM-PROVIDERS.md).
 
 ---
 
