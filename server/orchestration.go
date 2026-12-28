@@ -635,6 +635,7 @@ func (s *Server) seedOrchestrationTools() {
 	s.seedWorkerReadToolsUnbind()  // list_facts/list_companies/list_worker_traces unbound from worker's defaults (one-time)
 	s.seedWorkerReadbackRebind()   // repairs an old migration's wrong removal: re-binds search_all_worker_traces/get_worker_trace/node_detail back onto worker (one-time)
 	s.seedTaskCredentialBindings() // save/list_task_credential onto worker + pentest (one-time, #3)
+	s.seedPentestCrossTaskReads()  // cross-task read tools onto pentest (one-time)
 	s.healListTaskCredentialsSchema()
 	s.healToolSchemaRequired()
 	s.seedAutoReportFindingBinding()
@@ -1086,6 +1087,32 @@ func (s *Server) seedPlannerDefaultBindings() {
 	if err := s.m.pg.AddAgentToToolBinding("planner", []string{"report_finding"}); err != nil {
 		log.Printf("[planner] report_finding default binding failed: %v", err)
 		return
+	}
+	_ = s.m.pg.SetSetting(flag, "true")
+}
+
+// seedPentestCrossTaskReads gives the pentest agent the cross-task read tools
+// ONCE (guarded by a settings flag).
+//
+// The pentest agent runs in a conversation as often as in a task, and the
+// task-scoped reads (list_findings, list_task_credentials) refuse to run
+// without an exploration store. The panel's own refusal names the way out —
+// "switch to a cross-task read tool that takes a task_id" — so the tools that
+// way exist in the catalogue but were bound to other agents only. A pentest
+// agent that cannot read the findings of an earlier task has to re-probe the
+// target to learn what is already known, which is both slower and noisier at
+// the target than reading the record.
+func (s *Server) seedPentestCrossTaskReads() {
+	const flag = "pentest_cross_task_reads_v1"
+	if v, _, _ := s.m.pg.GetSetting(flag); v == "true" {
+		return
+	}
+	tools := []string{"list_task_findings", "get_task_node_detail", "get_task_graph"}
+	for _, name := range tools {
+		if err := s.m.pg.AddAgentToToolBinding("pentest", []string{name}); err != nil {
+			log.Printf("[pentest] %s default binding failed: %v", name, err)
+			return
+		}
 	}
 	_ = s.m.pg.SetSetting(flag, "true")
 }
