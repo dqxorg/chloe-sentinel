@@ -74,17 +74,59 @@ mode for the rest **only on a host you are willing to lose**.
 
 ### 0.5 Scope syntax
 
-The scope lines accept three forms, and refuse the sloppy ones:
+The scope is the list of things a task may touch, and it is your authorisation
+boundary: the scope you approve becomes the task's **approved egress**, so
+hosts inside it are contacted without a prompt, while a host outside it stops
+at the target gate and waits for you. You write the scope as one line per
+entry, and each line is parsed into one of four forms.
 
-| Form | Example | Rule |
+| Form | Example | What it covers |
 |---|---|---|
-| Domain | `example.com` | matches the registrable domain and its assets |
-| Wildcard domain | `*.example.com` | registrable domains only, one label deep |
-| IP | `10.20.0.7` | a single host |
-| CIDR | `10.20.0.0/16` | IPv4 must be `/16` or narrower, IPv6 `/32` or narrower |
+| Domain | `example.com` | the registrable domain and every asset under it |
+| Wildcard domain | `*.example.com` | the bug-bounty spelling of "this domain and its subdomains" |
+| IP | `10.20.0.7` | that one host |
+| CIDR | `10.20.0.0/16` | the range 10.20.0.0 – 10.20.255.255 |
 
-Broader prefixes are rejected on purpose: a `/8` scope is how a pentest
-accidentally becomes an internet-wide scan.
+**"Registrable domain"** is the part you can actually register: `example.com`,
+not `www.example.com` (a subdomain) and not `example.co.uk` (a public suffix
+— anyone can register under `co.uk`). The console uses the Public Suffix List
+to tell them apart. Because assets are matched on the registrable domain,
+`example.com` already covers `api.example.com` and `staging.example.com`.
+
+**The wildcard** is how bug-bounty scopes are usually written, and it means
+exactly what a plain domain rule means: `*.example.com` is folded to
+`example.com` and covers the domain and every subdomain under it, at any
+depth. It is accepted only on a registrable domain — a deeper wildcard such
+as `*.api.example.com` is refused, because no rule covers "the subdomains of
+a subdomain" on its own.
+
+**The floors**: an IPv4 range must be `/16` or narrower (65,536 addresses at
+the most) and an IPv6 range `/32` or narrower. `10.0.0.0/8` is refused — it
+is 16 million addresses, which is how a pentest turns into an internet-wide
+scan and outgrows the authorisation it was given.
+
+**Worked example.** You are authorised to test `https://app.example.com`, its
+API at `api.example.com`, and one host on a customer network:
+
+```
+example.com
+10.20.0.7
+```
+
+You are not authorised for the whole of `10.20.0.0/16`, so you do not write
+it — you write the single IP you may touch. If the whole /16 *is* authorised,
+write `10.20.0.0/16` once, and nothing broader.
+
+**Where you type it**: **Assets → Add company** (or *Edit* / *Append asset
+scope*), one line per entry. The task form then picks that company, and the
+scope becomes the task's approved egress. What the **agent** discovers on its
+own is *not* approved: those rows stay coverage-only until you approve them,
+so a discovery never quietly widens the boundary.
+
+The rules the parser enforces, in short: a CIDR is read before a domain (a
+slash in a URL would otherwise look like a path), an IPv4-mapped IPv6 range
+obeys the IPv4 `/16` floor, a bare TLD or public suffix is refused, and an
+IP range written with a dash (`1.2.3.4-5`) is refused — use CIDR.
 
 ### 0.6 The task template
 
