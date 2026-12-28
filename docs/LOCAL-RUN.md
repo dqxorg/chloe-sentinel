@@ -51,6 +51,11 @@ It needs the images above and the same `CHLOE_SENTINEL_RUNNER_TOKEN` as the
 panel. The panel then starts one worker container per task, with the egress
 proxy in front of it.
 
+The panel keeps its key files (`secret.key`, `jwt.key`) next to its own
+binary, in `<<SECRET-opaque-23418b4bc9>>`. The runner is told that path so it
+can refuse to bind it into a worker; `scripts/run-runner.sh` finds it by
+looking for the panel binary under `dist/`.
+
 ### `.env` for this mode
 
 ```

@@ -38,10 +38,21 @@ export CHLOE_SENTINEL_RUNNER_ADDR="${CHLOE_SENTINEL_RUNNER_ADDR:-127.0.0.1:8789}
 export DOCKER_SOCK="${DOCKER_SOCK:-/var/run/docker.sock}"
 export CHLOE_SENTINEL_WORKSPACE_ROOT="${CHLOE_SENTINEL_WORKSPACE_ROOT:-$PWD/data/tasks}"
 export CHLOE_SENTINEL_AUDIT_ROOT="${CHLOE_SENTINEL_AUDIT_ROOT:-$PWD/data/egress-audit}"
-export CHLOE_SENTINEL_HOST_KEYS_ROOT="${CHLOE_SENTINEL_HOST_KEYS_ROOT:-$PWD/keys}"
 export CHLOE_SENTINEL_WORKER_IMAGE="${CHLOE_SENTINEL_WORKER_IMAGE:-chloe-sentinel-worker:local}"
 export CHLOE_SENTINEL_EGRESS_PROXY_IMAGE="${CHLOE_SENTINEL_EGRESS_PROXY_IMAGE:-chloe-sentinel-egress-proxy:local}"
 export CHLOE_SENTINEL_CAPTURE_UPSTREAM="${CHLOE_SENTINEL_CAPTURE_UPSTREAM:-}"
+
+# The panel keeps its keys next to its own binary, not in the repo root, so the
+# runner looks there to know which paths it must refuse to bind into a worker.
+if [ -z "${CHLOE_SENTINEL_HOST_KEYS_ROOT:-}" ]; then
+  panel_bin="$(find dist -maxdepth 3 -type f -perm -u+x -name 'chloe-sentinel' 2>/dev/null | sort | head -1)"
+  if [ -n "$panel_bin" ]; then
+    keys_dir="$(cd "$(dirname "$panel_bin")" && pwd)/keys"
+    export CHLOE_SENTINEL_HOST_KEYS_ROOT="$keys_dir"
+  else
+    export CHLOE_SENTINEL_HOST_KEYS_ROOT="$PWD/keys"
+  fi
+fi
 
 mkdir -p "$CHLOE_SENTINEL_WORKSPACE_ROOT" "$CHLOE_SENTINEL_AUDIT_ROOT"
 
