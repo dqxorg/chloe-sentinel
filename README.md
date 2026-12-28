@@ -1323,6 +1323,9 @@ Operational security properties:
 - **Scenarios**: the attack and defence playbook — every scenario with the goal to paste, the
   evidence it must produce and the control that closes it — is in
   [`docs/PLAYBOOK.md`](docs/PLAYBOOK.md).
+- **The model behind the agent**: which providers exist, how a profile is configured, and how to
+  run the model inside a local OpenCode server instead of calling a provider directly — is in
+  [`docs/LLM-PROVIDERS.md`](docs/LLM-PROVIDERS.md).
 
 ---
 

@@ -62,6 +62,12 @@ and maintain the changes that matter to us here.
    supply-chain posture of the code it was built from, the findings and how they were handled.
    `scripts/seed-playbook-templates.py` loads the playbook's scenarios into the console as task
    templates, so an operator picks a scenario instead of copying it out of a document.
+5. **One script added for this fork.** `scripts/opencode-llm-bridge.py` adapts a local
+   OpenCode server's session API to the Anthropic Messages API the console speaks, so a model
+   profile can run its turns inside OpenCode — with OpenCode's provider, key and cost
+   accounting. [`docs/LLM-PROVIDERS.md`](docs/LLM-PROVIDERS.md) explains the wiring, the
+   allowlist the panel needs for a private model address, and the limits of the emulated tool
+   calling.
 
 `CHANGELOG.md` is intentionally left as upstream wrote it: it is the historical release record
 of the upstream project and is not rewritten to point at this fork. The translated READMEs,
