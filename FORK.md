@@ -73,6 +73,12 @@ and maintain the changes that matter to us here.
    the workers are containers. [`docs/LOCAL-RUN.md`](docs/LOCAL-RUN.md) covers the build, the
    images, the `.env` this mode needs, the traffic-capture chain and what to check after a
    start.
+7. **An operator manual.** [`docs/USER-MANUAL.md`](docs/USER-MANUAL.md) is the step-by-step
+   book: start the panel, set the admin password, connect the model, write the scope, run a
+   task, read and retest the finding, and the settings that matter — with the errors an
+   operator actually hits and what each one means. The rebrand had also left the repository
+   directory in shell commands as `Chloe Sentinel` (upstream's was `artex`); those are now
+   `chloe-sentinel`.
 
 `CHANGELOG.md` is intentionally left as upstream wrote it: it is the historical release record
 of the upstream project and is not rewritten to point at this fork. The translated READMEs,

@@ -52,7 +52,7 @@ menjustifikasinya, dan setiap aksi otonom melewati aturan scope, gerbang persetu
 
 ```bash
 git clone https://github.com/dqxorg/chloe-sentinel.git
-cd Chloe Sentinel
+cd chloe-sentinel
 cp .env.example .env            # set POSTGRES_PASSWORD, CHLOE_SENTINEL_RUNNER_TOKEN (and optionally an LLM key)
 docker compose build chloe-sentinel chloe-sentinel-runner
 docker compose --profile build-only build chloe-sentinel-worker chloe-sentinel-egress-proxy
@@ -394,7 +394,7 @@ worker tetap terbatas pada intent yang diklaimnya.
 
 ```bash
 git clone https://github.com/dqxorg/chloe-sentinel.git
-cd Chloe Sentinel
+cd chloe-sentinel
 ./install.sh
 ```
 
@@ -415,7 +415,7 @@ Build dari checkout dengan Docker Compose:
 
 ```bash
 git clone https://github.com/dqxorg/chloe-sentinel.git
-cd Chloe Sentinel
+cd chloe-sentinel
 cp .env.example .env            # set POSTGRES_PASSWORD, optionally ANTHROPIC_API_KEY
 docker compose build chloe-sentinel chloe-sentinel-runner
 docker compose --profile build-only build chloe-sentinel-worker chloe-sentinel-egress-proxy
@@ -1037,7 +1037,7 @@ ketika database menyimpan secret terenkripsi dan tidak ada key yang tersedia.
 Contoh cron harian (03:20, crontab operator):
 
 ```
-20 3 * * * cd /path/to/Chloe Sentinel && scripts/backup.sh --with-data >> backups/backup.log 2>&1
+20 3 * * * cd /path/to/chloe-sentinel && scripts/backup.sh --with-data >> backups/backup.log 2>&1
 ```
 
 ### Memperbarui dan meningkatkan versi
@@ -1084,7 +1084,7 @@ Datamu tidak terpengaruh: `./data`, volume `pgdata` dan `./skills` bukan bagian 
 #### Opsi 1: skrip update sekali klik
 
 ```bash
-cd Chloe Sentinel
+cd chloe-sentinel
 ./update.sh
 ```
 
@@ -1095,7 +1095,7 @@ aset statis frontend, lalu mengompilasi ulang `./chloe-sentinel`; restart proses
 #### Opsi 2: Docker (Compose atau image GHCR)
 
 ```bash
-cd Chloe Sentinel
+cd chloe-sentinel
 git pull
 docker compose build chloe-sentinel chloe-sentinel-runner
 docker compose --profile build-only build chloe-sentinel-worker chloe-sentinel-egress-proxy

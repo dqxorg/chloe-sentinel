@@ -24,7 +24,7 @@ Chloe Sentinel はセルフホスト型です。サポートされているセ�
 
 ```bash
 git clone https://github.com/dqxorg/chloe-sentinel.git
-cd Chloe Sentinel
+cd chloe-sentinel
 ./install.sh
 ```
 
@@ -40,7 +40,7 @@ docker compose logs chloe-sentinel | grep "Setup token"
 
 ```bash
 git clone https://github.com/dqxorg/chloe-sentinel.git
-cd Chloe Sentinel
+cd chloe-sentinel
 [ -f .env ] || cp .env.example .env   # POSTGRES_PASSWORD を必ず変更し、必要に応じて LLM キーを設定してください
 # CHLOE_SENTINEL_RUNNER_TOKEN も設定してください（空のままだと Compose は起動を拒否します）
 # (openssl rand -hex 32)
