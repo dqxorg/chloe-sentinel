@@ -138,6 +138,8 @@ def api(url, token, path, payload=None, method=None):
 def main():
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument("--dry-run", action="store_true", help="parse and print, create nothing")
+    ap.add_argument("--update", action="store_true",
+                    help="rewrite templates whose content no longer matches the playbook")
     ap.add_argument("--url", default=os.environ.get("CHLOE_SENTINEL_URL", "http://127.0.0.1:1234"))
     ap.add_argument("--user", default=os.environ.get("CHLOE_SENTINEL_USER", "CHLOE-SENTINEL"))
     args = ap.parse_args()
@@ -167,17 +169,27 @@ def main():
     status, existing = api(args.url, token, "/api/task-templates")
     if isinstance(existing, dict):
         existing = existing.get("templates") or []
-    names = {t.get("name") for t in (existing or []) if isinstance(t, dict)}
+    by_name = {t.get("name"): t for t in (existing or []) if isinstance(t, dict)}
 
-    created, skipped = 0, 0
+    created, updated, skipped = 0, 0, 0
     for t in templates:
-        if t["name"] in names:
-            skipped += 1
+        old = by_name.get(t["name"])
+        if old is not None:
+            if not args.update:
+                skipped += 1
+                continue
+            if old.get("goal") == t["goal"] and old.get("description") == t["description"]:
+                skipped += 1
+                continue
+            api(args.url, token, "/api/task-templates/%s" % old.get("id"),
+                {"name": t["name"], "description": t["description"], "goal": t["goal"]},
+                method="PATCH")
+            updated += 1
             continue
         api(args.url, token, "/api/task-templates",
             {"name": t["name"], "description": t["description"], "goal": t["goal"]})
         created += 1
-    print("created %d templates, %d already existed" % (created, skipped))
+    print("created %d templates, updated %d, %d left alone" % (created, updated, skipped))
 
     status, after = api(args.url, token, "/api/task-templates")
     if isinstance(after, dict):

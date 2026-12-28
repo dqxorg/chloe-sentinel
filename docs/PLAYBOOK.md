@@ -236,7 +236,7 @@ it, and the defence section that closes it.
 **Preconditions** — the registrable domain is in scope; a task with the search
 backend enabled.
 **Run** — `Goal: enumerate the public subdomains, certificates and cloud
-assets of example.com using passive sources only; no direct connection to any
+assets of the scope's domain using passive sources only; no direct connection to any
 host.`
 **Evidence** — a subdomain list, each with its source (CT log, passive DNS),
 and an asset row for every name.
@@ -291,7 +291,7 @@ test any third-party host.`
 #### DNS-01 · Zone transfer
 **Goal** — read the whole zone.
 **Run** — `Goal: attempt an AXFR of the authoritative nameservers for
-example.com; report the zone if it succeeds, the exact error if not.`
+the scope's domain; report the zone if it succeeds, the exact error if not.`
 **Evidence** — the AXFR response (full zone or the REFUSED/SOA error).
 **Pass** — transfer refused on every authoritative server.
 **Defence** — DEF-DNS-01.
