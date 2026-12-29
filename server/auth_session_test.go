@@ -111,6 +111,28 @@ func (m *memSessions) GetUserByUsername(name string) (*db.User, error) {
 	return out, err
 }
 
+// GetUserByUsernameOrDisplayName mirrors the database lookup: the username
+// first, then the display name.
+func (m *memSessions) GetUserByUsernameOrDisplayName(name string) (*db.User, error) {
+	u, err := m.GetUserByUsername(name)
+	if err != nil || u != nil {
+		return u, err
+	}
+	m.mu.Lock()
+	defer m.mu.Unlock()
+	if m.err != nil {
+		return nil, m.err
+	}
+	lower := strings.ToLower(strings.TrimSpace(name))
+	for _, candidate := range m.users {
+		if strings.ToLower(strings.TrimSpace(candidate.DisplayName)) == lower {
+			c := *candidate
+			return &c, nil
+		}
+	}
+	return nil, nil
+}
+
 // userByID returns the user with id; m.mu is held.
 func (m *memSessions) userByID(id int64) *db.User {
 	for _, u := range m.users {

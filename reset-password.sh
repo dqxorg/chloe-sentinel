@@ -2,7 +2,8 @@
 # =============================================================================
 # Chloe Sentinel admin password reset script
 #
-# The login username is fixed as Chloe Sentinel; the password is stored as a bcrypt hash on
+# The login username is the break-glass account, CHLOE-SENTINEL (its display name,
+# "Chloe Sentinel", is accepted as an alias); the password is stored as a bcrypt hash on
 # the Chloe Sentinel row of the users table (in the auth.password_hash setting on a database
 # from before that table, which the server moves at its next start). The same
 # transaction increments auth.password_version and revokes the account's sessions.

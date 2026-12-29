@@ -371,6 +371,7 @@ const chloeSentinelUsername = "CHLOE-SENTINEL"
 // Server so tests can run login without PostgreSQL.
 type sessionStore interface {
 	GetUserByUsername(username string) (*db.User, error)
+	GetUserByUsernameOrDisplayName(name string) (*db.User, error)
 	CreateSession(id string, userID int64, expiresAt time.Time, userAgent, clientIP string) (*db.UserSession, error)
 	GetSession(id string) (*db.UserSession, error)
 	TouchSession(id string) (bool, error)
@@ -1241,7 +1242,7 @@ func (s *Server) login(w http.ResponseWriter, r *http.Request) {
 	var u *db.User
 	if name := strings.TrimSpace(req.Username); possibleUsername(name) {
 		var err error
-		if u, err = store.GetUserByUsername(name); err != nil {
+		if u, err = store.GetUserByUsernameOrDisplayName(name); err != nil {
 			logSessionStoreError("user lookup", err)
 			writeErr(w, 503, errDataSourceUnavailable)
 			return

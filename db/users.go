@@ -172,6 +172,29 @@ func (d *DB) GetUserByUsername(username string) (*User, error) {
 	return d.getUser(`SELECT `+userCols+` FROM users WHERE lower(username)=lower($1)`, strings.TrimSpace(username))
 }
 
+// GetUserByUsernameOrDisplayName matches the username first and falls back to
+// the display name.
+//
+// The product's display name and the account name differ here: the console
+// shows "Chloe Sentinel" everywhere, while the break-glass account is
+// "CHLOE-SENTINEL". A login that carries the name the operator can see
+// should reach the same account as one that carries the account name, rather
+// than fail with a message that names neither. The password is still
+// required, and only one account can hold a local password, so this widens no
+// one's reach: it removes a footgun the rename introduced.
+func (d *DB) GetUserByUsernameOrDisplayName(name string) (*User, error) {
+	name = strings.TrimSpace(name)
+	if name == "" {
+		return nil, nil
+	}
+	if u, err := d.GetUserByUsername(name); err != nil {
+		return nil, err
+	} else if u != nil {
+		return u, nil
+	}
+	return d.getUser(`SELECT `+userCols+` FROM users WHERE lower(display_name)=lower($1) ORDER BY id LIMIT 1`, name)
+}
+
 // SetUserPassword stores a new bcrypt hash; an empty hash clears the local
 // password. A user from an identity provider cannot get one
 // (ErrUserInvalid, users_password_local_only). It does not revoke sessions:
