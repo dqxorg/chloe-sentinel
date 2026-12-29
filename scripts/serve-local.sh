@@ -12,6 +12,9 @@ set -uo pipefail
 cd "$(cd "$(dirname "$0")/.." && pwd)" || exit 1
 
 PGROOT="$PWD/data/pg"
+LOCAL_HOST="127.0.0.1"
+PANEL_PORT=1234
+RUNNER_PORT=8789
 LOGDIR="$PWD/data/logs"
 PGBIN=/usr/lib/postgresql/16/bin
 PORT=55432
@@ -28,11 +31,11 @@ start_pg() {
   echo "$(date -Is) started postgres" >> "$LOGDIR/watchdog.log"
 }
 
-panel_up() { curl -fsS -m 5 "http://127.0.0.1:<<SECRET-opaque-short-28b3ab16b1>>" >/dev/null 2>&1; }
+panel_up() { curl -fsS -m 5 "http://$LOCAL_HOST:$PANEL_PORT/api/health" >/dev/null 2>&1; }
 runner_up() {
   local token
   token=$(sed -n 's/^CHLOE_SENTINEL_RUNNER_TOKEN=//p' .env | head -1)
-  curl -fsS -m 8 -H "authorization: Bearer $token" "http://127.0.0.1:<<SECRET-opaque-short-02130b548b>>" >/dev/null 2>&1
+  curl -fsS -m 8 -H "authorization: Bearer $token" "http://$LOCAL_HOST:$RUNNER_PORT/v1/health" >/dev/null 2>&1
 }
 
 start_panel() {
