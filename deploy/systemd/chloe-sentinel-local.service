@@ -1,0 +1,20 @@
+[Unit]
+Description=Chloe Sentinel local stack (PostgreSQL, panel, runner)
+Documentation=file:///home/netra/chloe-sentinel/docs/LOCAL-RUN.md
+After=network-online.target docker.service
+Wants=network-online.target
+Requires=docker.service
+
+[Service]
+Type=simple
+User=root
+WorkingDirectory=/home/netra/chloe-sentinel
+ExecStart=/usr/bin/bash /home/netra/chloe-sentinel/scripts/serve-local.sh watch
+Restart=always
+RestartSec=10
+TimeoutStopSec=30
+StandardOutput=append:/home/netra/chloe-sentinel/data/logs/service.log
+StandardError=append:/home/netra/chloe-sentinel/data/logs/service.log
+
+[Install]
+WantedBy=multi-user.target

@@ -60,6 +60,18 @@ looking for the panel binary under `dist/`.
 
 `scripts/serve-local.sh` is the one place that starts the stack:
 
+As a service, so it also comes back after a reboot:
+
+```bash
+cp deploy/systemd/chloe-sentinel-local.service /etc/systemd/system/
+systemctl daemon-reload && systemctl enable --now chloe-sentinel
+systemctl status chloe-sentinel
+```
+
+The unit runs the watchdog; systemd restarts the watchdog if it dies, and the
+watchdog restarts PostgreSQL, the panel and the runner if *they* die. Fix the
+paths in the unit if the repository lives somewhere else.
+
 ```bash
 scripts/serve-local.sh restart   # postgres, panel, runner
 scripts/serve-local.sh watch     # the same, plus a restart if any of them dies
