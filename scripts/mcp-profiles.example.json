@@ -1,0 +1,11 @@
+{
+  "browser": {
+    "image": "chloe-sentinel-mcp-browser:local",
+    "command": "/usr/local/bin/playwright-mcp",
+    "args": ["--headless", "--browser", "chromium"],
+    "env": {
+      "PLAYWRIGHT_BROWSERS_PATH": "/home/exec/.cache/ms-playwright"
+    },
+    "memory_mib": 2048
+  }
+}

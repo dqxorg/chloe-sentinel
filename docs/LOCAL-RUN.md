@@ -56,6 +56,68 @@ binary, in `<<SECRET-opaque-23418b4bc9>>`. The runner is told that path so it
 can refuse to bind it into a worker; `scripts/run-runner.sh` finds it by
 looking for the panel binary under `dist/`.
 
+### Keeping it up, and keeping it off /tmp
+
+`scripts/serve-local.sh` is the one place that starts the stack:
+
+```bash
+scripts/serve-local.sh restart   # postgres, panel, runner
+scripts/serve-local.sh watch     # the same, plus a restart if any of them dies
+scripts/serve-local.sh stop
+```
+
+It keeps **PostgreSQL, the panel and the runner** in the repository's `data/`
+directory — `data/pg` for the database, `data/logs` for the logs — never in
+`/tmp`. A host that clears `/tmp` on a schedule (a tmpfiles timer, a
+housekeeping script) will otherwise take the database and the logs with it,
+and the panel comes back against an empty schema.
+
+The database needs one piece of hardening after `initdb`, because the panel's
+isolation self-test refuses to start when an agent process can reach the
+database without the server's password:
+
+```
+# data/pg/data/pg_hba.conf
+host    chloe_sentinel  chloe_sentinel  127.0.0.1/32            scram-sha-256
+host    chloe_sentinel  chloe_sentinel  ::1/128                 scram-sha-256
+```
+
+### The browser MCP
+
+In `CHLOE_SENTINEL_SANDBOX=required` the panel **refuses** to start a stdio
+MCP server — it must not run agent-controlled local processes — and says so:
+*"configure an administrator MCP runtime profile on the runner; discovery takes
+place in a task"*. A browser MCP therefore belongs to the runner:
+
+```bash
+cp scripts/mcp-profiles.example.json data/mcp-profiles.json
+# in .env:
+CHLOE_SENTINEL_MCP_PROFILES_FILE=$PWD/data/mcp-profiles.json
+```
+
+The profile names an image, an absolute command inside it and its memory
+limit; the runner starts it as a container beside the worker, so the browser
+never runs on the panel. The image needs the Playwright MCP server and
+Chromium:
+
+```dockerfile
+FROM node:<<SECRET-opaque-short-49d7328bb4>>@sha256:<<SECRET-opaque-hex-dacef2d36b>>
+RUN apt-get update && apt-get install -y --no-install-recommends ca-certificates \
+    && rm -rf /var/lib/apt/lists/* \
+    && npm install -g @playwright/mcp \
+    && npx --yes playwright install --with-deps chromium \
+    && rm -rf /var/lib/apt/lists/*
+RUN mkdir -p /home/exec/.cache \
+    && cp -a /root/.cache/ms-playwright /home/exec/.cache/ms-playwright \
+    && chown -R 10001:10001 /home/exec/.cache
+ENV PLAYWRIGHT_BROWSERS_PATH=/home/exec/.cache/ms-playwright
+USER 10001:10001
+ENTRYPOINT ["/usr/local/bin/playwright-mcp"]
+```
+
+Enable the **browser** row under **System → MCP** as well: the panel needs to
+know the server exists, and the runner needs the profile that starts it.
+
 ### `.env` for this mode
 
 ```
