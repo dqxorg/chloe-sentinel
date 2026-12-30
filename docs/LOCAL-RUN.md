@@ -109,26 +109,50 @@ CHLOE_SENTINEL_MCP_PROFILES_FILE=$PWD/data/mcp-profiles.json
 
 The profile names an image, an absolute command inside it and its memory
 limit; the runner starts it as a container beside the worker, so the browser
-never runs on the panel. The image needs the Playwright MCP server and
-Chromium:
+never runs on the panel.
 
-```dockerfile
-FROM node:<<SECRET-opaque-short-49d7328bb4>>@sha256:<<SECRET-opaque-hex-dacef2d36b>>
-RUN apt-get update && apt-get install -y --no-install-recommends ca-certificates \
-    && rm -rf /var/lib/apt/lists/* \
-    && npm install -g @playwright/mcp \
-    && npx --yes playwright install --with-deps chromium \
-    && rm -rf /var/lib/apt/lists/*
-RUN mkdir -p /home/exec/.cache \
-    && cp -a /root/.cache/ms-playwright /home/exec/.cache/ms-playwright \
-    && chown -R 10001:10001 /home/exec/.cache
-ENV PLAYWRIGHT_BROWSERS_PATH=/home/exec/.cache/ms-playwright
-USER 10001:10001
-ENTRYPOINT ["/usr/local/bin/playwright-mcp"]
+The image needs three things, and the last two are easy to miss:
+
+1. The Playwright MCP server and Chromium.
+2. **`chloe-sentinel-mcp-bridge` and `chloe-sentinel-exec-wrap`.** The runner
+   starts every MCP container with its own bridge binary
+   (`chloe-sentinel-mcp-bridge --serve <name>`), and every exec it runs goes
+   through the wrapper. An image without them starts and dies at once: the
+   container is "not running" (HTTP 409), or the call exits 127.
+3. **The browsers outside `/home/exec`.** The runner mounts `/home/exec` as a
+   tmpfs, so browsers installed there disappear at run time. They belong in
+   `/opt/ms-playwright`, at the revision the MCP server's own
+   `playwright-core` expects — a browser installed by a different Playwright
+   version fails to launch ("expected revision X, only Y exists").
+
+`deploy/docker/Dockerfile.mcp-browser` is the image that satisfies all three;
+`data/build-mcp-browser-image.sh` builds it and keeps a tarball in
+`data/images`, so the watchdog can restore it after a prune. The bridge and
+the wrapper are built on the host first (`go build ./cmd/...`), because the Go
+build image is not always available offline.
+
+```bash
+bash data/build-mcp-browser-image.sh   # image + tarball
+cp scripts/mcp-profiles.example.json data/mcp-profiles.json   # then point it at the image
+```
+
+```json
+{
+  "browser": {
+    "image": "chloe-sentinel-mcp-browser:local",
+    "command": "/usr/local/bin/playwright-mcp",
+    "args": ["--headless", "--browser", "chromium"],
+    "env": { "PLAYWRIGHT_BROWSERS_PATH": "/opt/ms-playwright" },
+    "memory_mib": 2048
+  }
+}
 ```
 
 Enable the **browser** row under **System → MCP** as well: the panel needs to
-know the server exists, and the runner needs the profile that starts it.
+know the server exists, and the runner needs the profile that starts it. The
+panel's discovery of a stdio MCP in `required` sandbox mode only happens
+*inside a task* ("task-scoped stdio MCP requires task context"), so an empty
+tool cache before the first task is expected.
 
 ### `.env` for this mode
 

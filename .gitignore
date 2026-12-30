@@ -82,3 +82,9 @@ benchmark-results/
 
 # ignore local docker compose override
 /docker-compose.override.yml
+
+# the host-built MCP bridge binary (build artefacts, never committed)
+deploy/docker/build/
+
+# the engagement handoff note is client-specific: never committed
+NOTES_*.md
