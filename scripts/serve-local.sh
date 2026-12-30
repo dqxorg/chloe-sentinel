@@ -102,10 +102,20 @@ case "${1:-restart}" in
   stop) stop_all ;;
   watch)
     echo "$(date -Is) watchdog started" >> "$LOGDIR/watchdog.log"
+    pg_fail=0
     panel_fail=0
     runner_fail=0
     while true; do
       restore_images
+      # PostgreSQL: it is not busy in the way the panel is, but a probe can
+      # still time out under load, so it is restarted only after several
+      # failures in a row.
+      if pg_up; then
+        pg_fail=0
+      else
+        pg_fail=$((pg_fail + 1))
+        [ "$pg_fail" -ge 3 ] && { pg_fail=0; start_pg; }
+      fi
       # The panel and the runner: alive is enough; a probe that fails while
       # they are busy must not restart them.
       if panel_proc; then
