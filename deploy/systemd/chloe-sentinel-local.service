@@ -1,3 +1,5 @@
+# A local example: edit the paths below to the checkout's location.
+#   systemctl enable --now chloe-sentinel-local.service
 [Unit]
 Description=Chloe Sentinel local stack (PostgreSQL, panel, runner)
 Documentation=file:///home/netra/chloe-sentinel/docs/LOCAL-RUN.md

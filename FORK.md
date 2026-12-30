@@ -79,6 +79,20 @@ and maintain the changes that matter to us here.
    operator actually hits and what each one means. The rebrand had also left the repository
    directory in shell commands as `Chloe Sentinel` (upstream's was `artex`); those are now
    `chloe-sentinel`.
+8. **A stack that stays up, and a browser the tasks can use.**
+   - `scripts/serve-local.sh` is the watchdog for the local stack (PostgreSQL, panel, runner).
+     It judges liveness by the **process**, not by a health probe: while a task runs, the
+     panel and the runner are busy and a probe that times out would restart them and kill the
+     task's worker mid-flight. It also restores a missing image from its tarball in
+     `data/images`, and it keeps every piece of state inside the repository — a `/tmp`
+     cleanup once took the database with it.
+   - `deploy/systemd/chloe-sentinel-local.service` puts that stack under systemd, so it comes
+     back after a reboot.
+   - `deploy/docker/Dockerfile.mcp-browser` is the image for the browser MCP: the Playwright
+     MCP server, Chromium at the revision the server's own `playwright-core` expects, and the
+     `chloe-sentinel-mcp-bridge` / `chloe-sentinel-exec-wrap` binaries the runner needs to
+     start and to call it. `skills/browser/SKILL.md` teaches the agents to use it (the
+     `mcps:` frontmatter is what unlocks the server for a task).
 
 `CHANGELOG.md` is intentionally left as upstream wrote it: it is the historical release record
 of the upstream project and is not rewritten to point at this fork. The translated READMEs,

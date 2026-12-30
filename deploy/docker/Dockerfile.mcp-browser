@@ -1,0 +1,41 @@
+# The browser MCP container image.
+#
+# The runner starts every task-scoped stdio MCP server with its own bridge
+# binary (`chloe-sentinel-mcp-bridge --serve <name>`), so an MCP image must
+# carry that binary — the worker image does not have it. The bridge then runs
+# the administrator profile's command (here: Playwright's MCP server) as its
+# child over stdio. Every exec also runs through chloe-sentinel-exec-wrap, so
+# that binary must be in the image too.
+#
+# The runner mounts /home/exec as a tmpfs, so the browsers live outside it:
+# they are installed into /opt/ms-playwright, at the revision the MCP
+# server's own playwright-core expects (a different revision fails to launch).
+#
+# The bridge and the wrapper are built on the host (deploy/docker/build/)
+# because the Go build image is not available offline here.
+FROM chloe-sentinel-mcp-browser:local
+
+# The base image ends as the executor user; the setup steps need root.
+USER root
+
+COPY deploy/docker/build/chloe-sentinel-mcp-bridge /usr/local/bin/chloe-sentinel-mcp-bridge
+COPY deploy/docker/build/chloe-sentinel-exec-wrap /usr/local/bin/chloe-sentinel-exec-wrap
+RUN chmod 0755 /usr/local/bin/chloe-sentinel-mcp-bridge /usr/local/bin/chloe-sentinel-exec-wrap
+
+# The executor identity the runner uses for MCP containers (uid 10001) comes
+# with the base image; the workspace must exist and belong to it.
+RUN mkdir -p /workspace \
+    && chown 10001:10001 /workspace \
+    && find / -xdev -perm /6000 -type f -exec chmod a-s {} +
+
+# The browsers are installed with the MCP server's bundled playwright-core,
+# so the revision always matches the server that launches them.
+RUN PLAYWRIGHT_BROWSERS_PATH=/opt/ms-playwright \
+    node /usr/local/lib/node_modules/@playwright/mcp/node_modules/playwright-core/cli.js install chromium \
+    && find /opt/ms-playwright -maxdepth 1 -name 'chromium*' -exec chmod -R a+rX {} +
+
+ENV PLAYWRIGHT_BROWSERS_PATH=/opt/ms-playwright
+ENV PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD=1
+ENV HOME=/home/exec
+WORKDIR /workspace
+USER 10001:10001
