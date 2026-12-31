@@ -1,0 +1,21 @@
+# The monthly re-measurement of the watched addresses.
+#
+# The timer is installed but NOT enabled: the watch opens connections to the
+# watched addresses, so it runs only while the engagement that authorises
+# them is live.
+#
+#   systemctl enable --now chloe-sentinel-watch.timer
+#
+# The result of every run is appended to data/logs/watch-<set>.log and the
+# snapshots are kept under data/watch/<set>/.
+[Unit]
+Description=Monthly watch of the assessed addresses
+
+[Timer]
+OnCalendar=*-*-01 04:17:00
+RandomizedDelaySec=30m
+Persistent=true
+Unit=chloe-sentinel-watch.service
+
+[Install]
+WantedBy=timers.target
